@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xenith Radio: a race engineer you can talk to</title>
+<meta name="description" content="James is an AI race engineer for iRacing on Windows. Talk to him about your laps, fuel and pace, and he answers from your own driving. In development.">
+<meta name="theme-color" content="#f0f0f0">
+<link rel="canonical" href="https://cooooked.github.io/Xenith-Radio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Xenith Radio: a race engineer you can talk to">
+<meta property="og:description" content="James is an AI race engineer for iRacing. He answers from your own driving.">
+<meta property="og:url" content="https://cooooked.github.io/Xenith-Radio/">
+<meta property="og:image" content="https://cooooked.github.io/Xenith-Radio/assets/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
+<header>
+  <a class="mark" href="#main"><svg aria-hidden="true"><use href="#mark"/></svg>Xenith Radio</a>
+  <a href="#app">The app</a>
+  <a href="#does">What James does</a>
+  <a href="#data">Your data</a>
+  <a class="pill" href="#try">Try it</a>
+</header>
+<main id="main">
+<div class="hero" id="hero">
+  <div>
+    <h1>A race engineer you can talk to</h1>
+    <p class="lead">James rides along in iRacing. Ask him about your fuel, your pace or the corner you keep getting wrong, and he answers out loud from your own driving.</p>
+    <p class="go"><a class="pill" href="#try">Ask to try it</a><a class="pill quiet" href="#app">See the app</a></p>
+    <p class="small">For Windows. In development and not on sale yet.</p>
+  </div>
+  <div class="stage"><div class="screen"><div id="james"></div>
+    <div class="said"><p class="you">Where am I losing time?</p><p>Most of it goes at Ascari, three tenths a lap. You usually brake 14 metres earlier there than on your best lap.</p></div>
+  </div></div>
+</div>
+
+<section class="app" id="app">
+  <h2 class="top">One window. <span>Talk, look back, and decide what he can use.</span></h2>
+  <div class="show">
+    <div class="tabs" role="tablist" aria-label="Screens of the app" aria-orientation="vertical">
+      <button role="tab" id="t1" aria-controls="shot" aria-selected="true" data-src="assets/app-james.webp" data-alt="The James page: a question about losing time, his answer about Ascari, and the driver's best lap at Monza"><b>Talk</b><span>Press Start and speak normally. There are no set phrases to learn, and you can type instead.</span></button>
+      <button role="tab" id="t2" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-sessions.webp" data-alt="The Sessions page: best lap, typical lap, clean laps, and the three corners that cost the most time"><b>Look back</b><span>Every session you’ve driven, with the corners that cost you the most and why.</span></button>
+      <button role="tab" id="t3" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-control.webp" data-alt="Settings: switches for live iRacing data and recorded laps, each saying what leaves the PC"><b>Decide</b><span>A switch for each thing James can use. Each one says what leaves your PC, and he can’t change them himself.</span></button>
+    </div>
+    <div class="stage shot" id="shot" role="tabpanel" aria-labelledby="t1"><img src="assets/app-james.webp" width="2048" height="1280" alt="The James page: a question about losing time, his answer about Ascari, and the driver's best lap at Monza"></div>
+  </div>
+  <p class="small">Pictures of the current preview with real laps in it. The driver’s name is changed.</p>
+</section>
+
+<section id="does">
+  <h2 class="top">What James does. <span>And where he’s still being proven.</span></h2>
+  <div class="does">
+    <div><h3>Answers while you drive</h3><p>Fuel, tyres, gaps, lap times and flags come straight from iRacing’s own live data.</p></div>
+    <div><h3>Finds where the time goes</h3><p>He compares your normal lap with your best one, corner by corner: braking, speed and throttle.</p></div>
+    <div><h3>Compares cars and days</h3><p>Ask which car you were quicker in. He finds the sessions, and tells you when there aren’t enough clean laps to be sure.</p></div>
+    <div><h3>Speaks up in a race</h3><p>He follows every car on track and decides for himself what’s worth telling you. You choose how often he talks.</p><em>Built, but not yet tried in a real race.</em></div>
+    <div><h3>Records your laps</h3><p>Recording starts when you get in the car and stops when you get out.</p><em>New, and still being tested.</em></div>
+    <div><h3>Plays your music</h3><p>Ask for a song or a playlist without leaving the car.</p></div>
+  </div>
+</section>
+
+<section class="data" id="data">
+  <h2 class="top">Your data. <span>What’s used, and where it goes.</span></h2>
+  <table>
+    <thead><tr><th scope="col">What James uses</th><th scope="col">What it’s for</th><th scope="col">What leaves your PC</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Your voice</th><td data-is="What it’s for">He hears you from Start until Stop, and a light shows when he’s listening.</td><td data-is="What leaves your PC">What you say goes to OpenAI, because his voice and thinking run there.</td></tr>
+      <tr><th scope="row">Live iRacing data</th><td data-is="What it’s for">Answers about the car and the race.</td><td data-is="What leaves your PC">It goes to OpenAI while you’re talking to James.</td></tr>
+      <tr><th scope="row">Your recorded laps</th><td data-is="What it’s for">Speed, throttle, brake, steering, tyres and fuel. The recordings hold no voice, screen or video.</td><td data-is="What leaves your PC">The recordings stay on your PC. When you ask about them, the figures he reads go to OpenAI with your question.</td></tr>
+      <tr><th scope="row">Past conversations</th><td data-is="What it’s for">Lets you carry on where you left off. You can turn it off.</td><td data-is="What leaves your PC">The words are kept on your PC. The parts that matter go to OpenAI when you talk.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">This describes the current preview. A full privacy policy will come before anyone outside the project uses it.</p>
+</section>
+
+<section class="now" id="try">
+  <div>
+    <h2>Want to try James?</h2>
+    <p class="lead">There’s no download yet. The first trial will be small, for iRacing drivers on ordinary gaming PCs. Tell us what you drive and we’ll reply when it’s ready.</p>
+    <p class="go"><a class="pill" href="https://github.com/Cooooked/Xenith-Radio/issues/new?template=trial.md">Ask to join on GitHub</a></p>
+    <p class="small">You’ll need a free GitHub account. Your message will be public, so leave out your email and anything private.</p>
+  </div>
+  <dl>
+    <div><dt>What will I need?</dt><dd>A Windows PC, iRacing, an internet connection, and a microphone and headphones.</dd></div>
+    <div><dt>Will it make me faster?</dt><dd>We don’t know yet. So far one driver has used it, on one PC. The trial is there to find out where it helps.</dd></div>
+    <div><dt>Does it replace my spotter?</dt><dd>No. Keep the spotter you use now. James is there for the talking and the thinking.</dd></div>
+    <div><dt>What will it cost?</dt><dd>No price is set. His voice costs money for every minute he talks, so the trial comes first.</dd></div>
+  </dl>
+</section>
+</main>
+<footer>
+  <p>Xenith Radio is made in Australia. James is an AI and can be wrong.</p>
+  <p>Independent software. Not affiliated with or endorsed by iRacing, OpenAI or any car maker or circuit named here.</p>
+  <p>Set in <a href="assets/inter-LICENSE.txt">Inter</a>. This page has no cookies or trackers of its own. GitHub hosts it and keeps its own visitor logs.</p>
+</footer>
+<script src="assets/look.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
