@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://xenith-interest.xenith-radio.workers.dev; base-uri 'none'; form-action 'none'">
 <title>Would James suit you? Xenith Radio</title>
 <meta name="description" content="Three quick questions about how you race, and a straight answer about whether James is ready for your setup.">
 <meta name="theme-color" content="#f0f0f0">
@@ -35,7 +35,7 @@
 </header>
 <main id="main" class="narrow">
 <!-- Where the private trial list answers. Empty means the list isn't open, and the page says so. -->
-<form id="fit" data-list="" data-terms="2026-12-24" novalidate>
+<form id="fit" data-list="https://xenith-interest.xenith-radio.workers.dev" data-terms="2026-12-24" novalidate>
   <p class="steps" id="steps" aria-live="polite">Question 1 of 3</p>
   <fieldset class="step" data-step="1">
     <legend>What do you race in?</legend>
