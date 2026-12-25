@@ -20,11 +20,11 @@ code{
   padding:.05em .35em;font-size:.88em;color:#d6c8ff;word-break:break-all;
 }
 .skip{
-  position:absolute;left:-9999px;top:0;z-index:20;
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:20;
   background:var(--violet-dim);color:var(--text);padding:10px 16px;
   border:1px solid var(--line);border-radius:0 0 10px 0;font-weight:600;
 }
-.skip:focus{left:0}
+.skip:focus{inset-inline-start:0}
 
 /* ---------- sidebar ---------- */
 .sidebar{

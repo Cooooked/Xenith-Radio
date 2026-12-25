@@ -19,7 +19,7 @@ h2 span.lead-ink{color:inherit}
 a{color:var(--violet)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .defs{position:absolute}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;padding:8px 14px;background:#fff}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:16px;top:12px;z-index:9;padding:8px 14px;background:#fff}
 
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;height:60px;padding:0 var(--side);background:#f0f0f0eb;backdrop-filter:blur(12px)}
 .mark{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);font-weight:600;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
