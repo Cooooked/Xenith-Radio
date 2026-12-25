@@ -3,81 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Try James: how test access works. Xenith Radio</title>
-<meta name="description" content="How Xenith Radio test access works: sign in, start the free trial at launch, download for Windows, pick your language and voice, then talk to James.">
-<meta name="theme-color" content="#0b0d12">
-<link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%238f62ec'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://xenith-interest.xenith-radio.workers.dev; base-uri 'none'; form-action 'none'">
+<title>Would James suit you? Xenith Radio</title>
+<meta name="description" content="Three quick questions about how you race, and a straight answer about whether James is ready for your setup.">
+<meta name="theme-color" content="#f0f0f0">
+<link rel="canonical" href="https://cooooked.github.io/Xenith-Radio/try.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Would James suit you? Xenith Radio">
+<meta property="og:description" content="Three quick questions about how you race, and a straight answer about whether James is ready for your setup.">
+<meta property="og:url" content="https://cooooked.github.io/Xenith-Radio/try.html">
+<meta property="og:image" content="https://cooooked.github.io/Xenith-Radio/assets/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/nav.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="site">
-  <div class="wrap bar">
-    <a class="brand" href="index.html"><span class="mark-orb" aria-hidden="true"></span>Xenith Radio</a>
-    <nav class="main" aria-label="Main">
-      <a href="index.html#crew">Live crew</a>
-      <a href="index.html#laps">Lap analysis</a>
-      <a href="index.html#voice">Voice</a>
-      <a href="index.html#data">Your data</a>
-      <a href="index.html#price">Price</a>
-      <a href="index.html#support">Support</a>
-    </nav>
-    <a class="pill small" href="try.html" aria-current="page">Try James</a>
-  </div>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
+<header>
+  <a class="mark" href="./"><svg aria-hidden="true"><use href="#mark"/></svg>Xenith Radio</a>
+  <a class="pill" href="try.html">Try James</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
+  <nav id="nav" aria-label="Main">
+    <a href="./#laps">Lap analysis</a>
+  <a href="./#app">The app</a>
+  <a href="./#data">Your data</a>
+  <a href="./#need">What you need</a>
+  </nav>
 </header>
-<main id="main" class="narrow" style="padding:52px 0 60px">
-  <p class="eyebrow">Closed Alpha test access</p>
-  <h1>Talk to James, <span class="thin">in five steps.</span></h1>
-  <p class="lead">This is the journey at launch. During Closed Alpha, public signup is not open yet, and this page collects nothing &mdash; no email and no card.</p>
-
-  <ol class="steps">
-    <li>
-      <div>
-        <h3>Sign in</h3>
-        <p>Create your Xenith account with a convenient sign-in option, or by email. Every driver needs an account, including for the free lap analysis.</p>
-      </div>
-    </li>
-    <li>
-      <div>
-        <h3>Start your 7-day free trial</h3>
-        <p>The launch plan is a card-backed 7-day free trial, then US$19.99/month at the target price, which may change before launch. You see the price, trial end date and first charge before you confirm, and you can cancel in the app. During Closed Alpha test access there is no charge.</p>
-      </div>
-    </li>
-    <li>
-      <div>
-        <h3>Download for Windows</h3>
-        <p>Install on the Windows 10 or 11 PC you race on. Test builds are unsigned, so Windows may show a security prompt when you install &mdash; that is expected for this release.</p>
-      </div>
-    </li>
-    <li>
-      <div>
-        <h3>Pick your language &amp; voice</h3>
-        <p>Choose English or Español first, then hear the two starter voices and the full catalogue grouped by accent. Your language and voice are separate choices, and both change later in Settings.</p>
-      </div>
-    </li>
-    <li>
-      <div>
-        <h3>Talk to James</h3>
-        <p>Do the sound check, press Start, and talk normally &mdash; in the garage, in practice, or on track. Prefer text? Switch to text-only and type, with no voice call open.</p>
-      </div>
-    </li>
-  </ol>
-
-  <div class="price-card" style="margin-top:26px">
-    <p class="eyebrow" style="margin-bottom:4px">One button, when signup opens</p>
-    <p style="color:var(--soft);margin:0 0 16px">Signup runs on this page at launch and takes you straight to the download. For now, questions about test access go to <a href="mailto:hello@xenithradio.com">hello@xenithradio.com</a> or the <a href="https://discord.gg/C5XjrRdTK" rel="noopener">community on Discord</a>.</p>
-    <p class="go" style="margin:0"><button class="pill" type="button" disabled aria-disabled="true">Sign in to start</button></p>
-    <p class="small" style="margin:12px 0 0">Disabled during Closed Alpha on purpose: nothing you type here is sent or saved. See <a href="privacy.html">Privacy</a> for what the site and the app keep.</p>
+<main id="main" class="narrow">
+<!-- Where the private trial list answers. Empty means the list isn't open, and the page says so. -->
+<form id="fit" data-list="https://xenith-interest.xenith-radio.workers.dev" data-terms="2026-12-24" novalidate>
+  <p class="steps" id="steps" aria-live="polite">Question 1 of 3</p>
+  <fieldset class="step" data-step="1">
+    <legend>What do you race in?</legend>
+    <div class="picks">
+      <label><input type="radio" name="sim" value="iracing"><span><b>iRacing</b></span></label>
+      <label><input type="radio" name="sim" value="both"><span><b>iRacing and others</b></span></label>
+      <label><input type="radio" name="sim" value="other"><span><b>Something else</b></span></label>
+    </div>
+    <div class="field" id="which" hidden><label for="othersim">Which one?</label><input id="othersim" maxlength="60" autocomplete="off"></div>
+  </fieldset>
+  <fieldset class="step" data-step="2" hidden>
+    <legend>What’s your setup?</legend>
+    <p class="hint">Tick everything you have.</p>
+    <div class="picks">
+      <label><input type="checkbox" name="kit" value="windows"><span><b>Windows 10 or 11</b></span></label>
+      <label><input type="checkbox" name="kit" value="microphone"><span><b>A microphone</b></span></label>
+      <label><input type="checkbox" name="kit" value="headphones"><span><b>Headphones or a headset</b>On speakers he may hear himself.</span></label>
+      <label><input type="checkbox" name="kit" value="internet"><span><b>Internet that holds up while you race</b></span></label>
+    </div>
+  </fieldset>
+  <fieldset class="step" data-step="3" hidden>
+    <legend>What would you want him for?</legend>
+    <p class="hint">Pick as many as you like.</p>
+    <div class="picks">
+      <label><input type="checkbox" name="want" value="finding time"><span><b>Finding time</b></span></label>
+      <label><input type="checkbox" name="want" value="race calls"><span><b>Fuel, gaps and race calls</b></span></label>
+      <label><input type="checkbox" name="want" value="company"><span><b>Someone to talk to</b></span></label>
+      <label><input type="checkbox" name="want" value="lap analysis"><span><b>Going through laps afterwards</b></span></label>
+    </div>
+  </fieldset>
+  <p class="wrong" id="wrong" role="alert"></p>
+  <p class="go" id="moves"><button class="pill" id="next" type="submit">Next</button><button class="pill quiet" id="back" type="button" hidden>Back</button></p>
+</form>
+<section class="answer" id="answer" hidden tabindex="-1">
+  <h1 id="verdict"></h1>
+  <p class="lead" id="because"></p>
+  <ul class="need" id="list"></ul>
+  <form class="join" id="join" hidden novalidate>
+    <h2>Ask to join the first trial</h2>
+    <p>It will be small, and places aren’t promised. We’ll email you once, when there’s a place or when the list closes.</p>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="254" aria-describedby="wrong2"></div>
+    <div class="field"><label for="drives">What do you drive? <i>Optional</i></label><input id="drives" maxlength="200" autocomplete="off"></div>
+    <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+    <p class="wrong" id="wrong2" role="alert"></p>
+    <p class="go"><button class="pill" type="submit" id="send">Ask to join</button></p>
+    <p class="small">This sends your email and your answers from this page to a private list. <a href="privacy.html">What happens to them</a></p>
+  </form>
+  <div class="join" id="closed" hidden>
+    <h2>The trial list isn’t open yet</h2>
+    <p>It opens on this page, so come back for it. Nothing you answered was sent or saved.</p>
   </div>
-
-  <p class="small" style="margin-top:24px">Need first? iRacing, a Windows PC, a microphone and headphones, and an internet connection for James. Your laps are recorded and measured on your PC. <a href="index.html#need">What you need</a> has the short version.</p>
+  <p class="go"><a class="pill quiet" href="./#laps">See lap analysis</a><button class="pill quiet" id="again" type="button">Start again</button></p>
+</section>
+<section class="answer" id="joined" hidden tabindex="-1">
+  <h1>You’re on the list.</h1>
+  <p class="lead">We’ll email you once, when there’s a place or when the list closes.</p>
+  <p>Changed your mind? Take yourself off here, and your details are deleted straight away. To do it from another browser, keep this link:</p>
+  <p class="keep" id="link"></p>
+  <p class="wrong" id="wrong3" role="alert"></p>
+  <p class="go"><button class="pill quiet" id="leave" type="button">Take me off the list</button><a class="pill quiet" href="./">Back to the site</a></p>
+</section>
+<section class="answer" id="left" hidden tabindex="-1">
+  <h1 id="leftsaid">You’re off the list.</h1>
+  <p class="lead" id="leftwhy">Your email and answers are deleted.</p>
+  <p class="go"><a class="pill quiet" href="./">Back to the site</a></p>
+</section>
+<noscript><p class="lead">These questions need JavaScript. What you need is also listed on <a href="./#need">the main page</a>.</p></noscript>
 </main>
-<footer class="site">
-  <div class="wrap">
-    <p>Xenith Radio is made in Australia. James is an AI and can be wrong.</p>
-    <p>Independent software. Not affiliated with or endorsed by iRacing or any car maker or circuit named here.</p>
-    <p><a href="privacy.html">Privacy</a> · <a href="mailto:hello@xenithradio.com">hello@xenithradio.com</a> · No cookies and no trackers on this site.</p>
-  </div>
+<footer>
+  <p>Xenith Radio is made in Australia. James is an AI and can be wrong.</p>
+  <p>Independent software. Not affiliated with or endorsed by iRacing, OpenAI or any car maker or circuit named here.</p>
+  <p><a href="privacy.html">Privacy</a>. Set in <a href="assets/inter-LICENSE.txt">Inter</a>. No cookies and no trackers.</p>
 </footer>
+<script src="assets/try.js"></script>
 </body>
 </html>
