@@ -1,7 +1,7 @@
 'use strict';
 document.getElementById('hero').prepend(look.field());
 document.getElementById('james').append(look.orb());
-look.feel('talking',false);
+look.feel('off',false);
 
 const tabs=[...document.querySelectorAll('[role=tab]')],shot=document.getElementById('shot'),picture=shot.querySelector('img');
 const show=t=>{
@@ -52,10 +52,11 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 // A real answer in James's own voice, with the words on screen.
 const hear=document.getElementById('hear'),clip=document.getElementById('clip'),said=document.getElementById('said'),usual=[...said.childNodes];
 const line=(t,c)=>{const p=document.createElement('p');p.textContent=t;if(c)p.className=c;return p;};
-const quiet=()=>{hear.setAttribute('aria-pressed','false');hear.textContent='Hear James';said.replaceChildren(...usual);look.feel('talking',false);};
+const quiet=()=>{hear.setAttribute('aria-pressed','false');hear.textContent='Hear James';said.replaceChildren(...usual);look.feel('off',false);};
 hear.onclick=async()=>{
   if(!clip.paused){clip.pause();clip.currentTime=0;return;}
   hear.setAttribute('aria-pressed','true');hear.textContent='Stop';
+  look.feel('talking',false);
   said.replaceChildren(line('How are we looking on fuel?','you'),line('Short answer: tight. You’ve got about ten laps’ worth in the tank and fifteen laps still to run. So unless something changes, you’ll need to save fuel, pit, or both to make it.'),line('Recorded in a test, with a made-up race.','from'));
   try{await clip.play();}catch(e){if(e.name!=='AbortError'){quiet();said.append(line('The recording didn’t load. Try again in a moment.','from'));}}
 };

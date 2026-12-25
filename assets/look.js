@@ -81,7 +81,7 @@ void main(){
   s=s*(1.+voice*.17+spring*.30+w.x*.022*grain)+w*.020*grain;
   float stray=smoothstep(.93,1.,seed.w)*(.5+.5*sin(t*(.2+seed.x*.3)+seed.z*30.));
   s*=1.+stray*.34;
-  vec3 c=lane; float wave=sin(lap.x*60.-t*6.)*level*.05; c.y+=wave+spring*.05; c+=w*.0045*grain;
+  vec3 c=lane; float wave=sin(lap.x*60.-t*3.2)*level*.007; c.y+=wave+spring*.012; c+=w*.0022*grain;
   float drop=seed.z<.45?0.:pow((seed.z-.45)/.55,1.6); c.y=mix(c.y,-fall,drop);
   c+=(seed.xyz-.5)*.012*grain*(1.-drop);
   float each=clamp(form*1.7-seed.x*.7,0.,1.); each=each*each*(3.-2.*each);
