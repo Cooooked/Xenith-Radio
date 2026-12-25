@@ -227,6 +227,7 @@
       $('public-err').textContent = err.message;
       $('start-checkout').disabled = false;
       $('start-checkout').textContent = 'Subscribe to James';
+      document.dispatchEvent(new Event('xenith:prefs'));
     }
   };
 

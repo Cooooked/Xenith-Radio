@@ -65,11 +65,11 @@ const look=(()=>{
       if(!own&&hasLane()){
         age2+=s;
         if(age2>=MORPH[phase2][1]){age2=0;phase2=(phase2+1)%MORPH.length;
-          if(MORPH[phase2][0]===1){const id=nextMorphTrack();if(id&&id!==laneId2){const lane=laneFor(id,points.length);if(lane&&lane.x){lanePts=points.map((_,i)=>[lane.x[i%lane.x.length],(lane.y?lane.y[i%lane.y.length]:0)*2.4,lane.z[i%lane.z.length]]);laneId2=id;}}}}
+          if(MORPH[phase2][0]===1){const id=nextMorphTrack();if(id&&id!==laneId2){const lane=laneFor(id,points.length);if(lane&&lane.x){lanePts=points.map((_,i)=>[lane.x[i%lane.x.length],(lane.y?lane.y[i%lane.y.length]:0)*2.8,lane.z[i%lane.z.length]]);laneId2=id;}}}}
       }
       const target2=!own&&lanePts?MORPH[phase2][0]:0;
       form2+=Math.sign(target2-form2)*Math.min(s/2.2,Math.abs(target2-form2));
-      const e2=form2*form2*(3-2*form2),calm=1-e2*(1-.30); // track displacement damped to 30% (mix(1.0,0.30,each) in the shader): crisp silhouette, gentle living shimmer
+      const e2=form2*form2*(3-2*form2),calm=1-e2*(1-.28); // track displacement damped to 28% (mix(1.0,0.28,each) in the shader): crisp silhouette, gentle living shimmer
       turn+=s*(now[0]+e2*Math.max(0,.16-now[0]));t+=s*(1.4+now[1]*34); // morphed: continuous orbital turn at the 0.16 floor (Math.max(now[0],0.16) at full form), so elevation and braking zones keep rotating slowly in 3D
       const R=Math.min(w,h)*.4,cx=w/2,cy=h/2,ct=Math.cos(turn),st=Math.sin(turn);
       g.clearRect(0,0,w,h);
@@ -110,15 +110,15 @@ void main(){
   float stray=smoothstep(.93,1.,seed.w)*(.5+.5*sin(t*(.2+seed.x*.3)+seed.z*30.));
   s*=1.+stray*.34;
   float each=clamp(form*1.7-seed.x*.7,0.,1.); each=each*each*(3.-2.*each);
-  float calm=mix(1.,.30,each); // as the track forms, turbulence settles to 30% (mix(1.0,0.30,each)): silhouette stays crisp while a subtle living shimmer remains
+  float calm=mix(1.,.28,each); // as the track forms, turbulence settles to 28% (mix(1.0,0.28,each)): silhouette stays crisp while a subtle living shimmer remains
   vec3 c=lane; float wave=sin(lap.x*60.-t*6.)*level*.022; c.y+=(wave+spring*.05)*calm; c+=w*.0045*grain*calm;
   float drop=seed.z<.45?0.:pow((seed.z-.45)/.55,1.6); c.y=mix(c.y,-fall,drop*calm);
   c+=(seed.xyz-.5)*.012*grain*(1.-drop)*calm;
   vec3 p=mix(s,c,each); p+=vec3(w.y,abs(w.z),w.x)*sin(each*3.1416)*.35*(.3+seed.w);
   p=rx(tilt)*ry(turn)*p;
   float z=dist-p.z; vec2 q=p.xy*lens/z; gl_Position=vec4(q.x/aspect,q.y,0.,1.);
-  float off=abs(z-focus)*blur, body=mix(.0135,.0065-.0026*drop,each)*(.6+.8*seed.y*seed.y)*lens/z;
-  float size=body+off*.035; soft=clamp(off*1.6,.14,1.); gl_PointSize=max(1.,size*px);
+  float off=abs(z-focus)*blur, body=mix(.0135,.0112-.0016*drop,each)*(.6+.8*seed.y*seed.y)*lens/z;
+  float size=body+off*.035; soft=clamp(off*1.6,.14,1.); gl_PointSize=max(2.0,size*px);
   float near=clamp((dist+1.-z)/2.,0.,1.);
   vec3 col=hue((home.x-home.y+1.5)/3.); col=mix(col,mix(vec3(.39,.25,.70),vec3(.86,.41,.0),smoothstep(.02,.35,lap.y)),each);
   float alpha=mix(.10+.90*near*near,(.55+.45*near)*mix(1.,.34*(1.-drop*.8),step(.001,drop)),each)*pow(body/size,1.35)*strong; alpha=min(1.,alpha);
@@ -140,7 +140,7 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
         d.set([Math.cos(a)*q,y,Math.sin(a)*q],i*12);
         if(lane){
           const f=i/count*lane.x.length,j=Math.floor(f),n=(j+1)%lane.x.length,at2=k=>lane[k][j]+(lane[k][n]-lane[k][j])*(f-j);
-          d.set([at2('x'),at2('y')*2.4,at2('z')],i*12+3);
+          d.set([at2('x'),at2('y')*2.8,at2('z')],i*12+3);
           d.set([i/count,lane.b?lane.b[j]:0],i*12+10);
         }else{
           d.set([Math.cos(a)*q,y,Math.sin(a)*q],i*12+3);
