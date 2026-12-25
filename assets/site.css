@@ -23,7 +23,13 @@ a{color:var(--violet)}
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;height:60px;padding:0 var(--side);background:#f0f0f0eb;backdrop-filter:blur(12px)}
 .mark{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);font-weight:600;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .mark svg{width:19px;height:19px;fill:currentColor}
-nav{display:flex;gap:28px;order:1}header>.pill{order:2}
+nav{display:flex;gap:28px;order:1}header>.pill{order:3}
+.top-controls{order:2;display:flex;gap:6px;align-items:center;flex:none}
+.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--edge);border-radius:999px;background:var(--panel)}
+.seg button{min-height:28px;min-width:32px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--faint);font:600 12.5px/1 "Inter","Segoe UI",system-ui,sans-serif;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--violet);color:#fff}
+.seg button[aria-pressed=true]:hover{background:var(--violet-hover);color:#fff}
 .menu{display:none}
 header a:not(.mark,.pill){color:var(--soft);font-size:15px;text-decoration:none}
 header a:not(.mark,.pill):hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
@@ -184,7 +190,7 @@ button:disabled{opacity:.55;cursor:default}
   header{height:64px;gap:10px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
   header .pill{min-height:44px;padding:0 18px;font-size:15px}
   .mark{min-height:44px}
-  .js .menu{display:inline-flex;align-items:center;justify-content:center;order:3;flex:none;width:44px;height:44px;margin-right:-8px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+  .js .menu{display:inline-flex;align-items:center;justify-content:center;order:4;flex:none;width:44px;height:44px;margin-right:-8px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
   .menu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .15s}
   .menu span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .menu[aria-expanded=true] svg{transform:rotate(90deg)}
@@ -257,3 +263,105 @@ button:disabled{opacity:.55;cursor:default}
 .acct-panel{display:grid;gap:12px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
 .acct-panel h2{font-size:20px}
 @media(max-width:680px){.flow-card{padding:22px 18px}.badge-tester,.badge-price{max-width:100%;white-space:normal;line-height:1.35}}
+
+/* W49: compact top-right controls on small screens; the logo shortens so Sign in + toggles + menu all fit one row */
+@media(max-width:700px){
+  header{gap:4px}
+  .mark{font-size:15px;gap:7px}
+  .top-controls{gap:4px}
+  .seg{padding:1.5px}
+  .seg button{min-width:25px;min-height:26px;padding:0 5px;font-size:11.5px}
+  header .pill{min-height:40px;padding:0 11px;font-size:13px}
+}
+@media(max-width:520px){.mark .mark-radio{display:none}}
+@media(max-width:380px){
+  .mark span{display:none}
+  .seg button{min-width:23px;padding:0 4px}
+}
+
+/* W49: bold frontier-model promise (P108-25) */
+.frontier{background:var(--panel)}
+.frontier h2{font-size:clamp(32px,4.6vw,54px);line-height:1.08;letter-spacing:-.03em;max-width:16em}
+.frontier h2 .accent{color:var(--violet)}
+.frontier .promise{max-width:40em;margin-top:22px;color:var(--soft);font-size:20px;line-height:1.5}
+.frontier-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:52px}
+.frontier-points div{padding-top:20px;border-top:2px solid var(--accent)}
+.frontier-points p{margin-top:8px;color:var(--soft)}
+
+/* W49: Meet Paul / Pauline, free standalone Crew Chief with sample lines (P108-26) */
+.meet-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:52px;align-items:start}
+.meet-grid .lead{margin-top:0}
+.sample-card{padding:26px;border-radius:16px;background:var(--panel);box-shadow:0 10px 34px #643fb214,inset 0 0 0 1px var(--line)}
+.sample-card h3{font-size:17px}
+.sample-lines{display:grid;gap:10px;margin-top:16px}
+.sample-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:12px 18px;border:1px solid var(--edge);border-radius:12px;background:#fafafa;color:var(--ink);font:600 17px "Inter","Segoe UI",system-ui,sans-serif;text-align:left;cursor:pointer}
+.sample-btn:hover{border-color:var(--accent);background:#f4effe}
+.sample-btn[aria-pressed=true]{border-color:var(--accent);background:#f1eafd;box-shadow:inset 0 0 0 1px var(--accent)}
+.sample-btn .play{display:inline-grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--violet);color:#fff;font-size:11px}
+.meet-said{margin-top:18px;min-height:1.55em;color:var(--soft)}
+.meet-said b{color:var(--ink)}
+.sample-card .small{margin-top:10px}
+
+/* W49: genuine customer reviews — honest empty state, never invented ratings */
+.reviews{background:var(--panel)}
+.reviews-row{display:flex;gap:18px;margin-top:44px;padding:4px 4px 20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.review-card{flex:0 0 320px;max-width:320px;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--ground);scroll-snap-align:start}
+.review-stars{color:#b7791f;font-size:17px;letter-spacing:3px}
+.review-text{margin-top:12px;color:var(--soft)}
+.review-meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px}
+.review-meta b{color:var(--ink)}
+.review-tag{display:block;margin-top:2px;color:var(--faint)}
+.review-empty{max-width:640px;margin:44px auto 0;padding:44px 32px;border:1px dashed var(--edge);border-radius:16px;background:var(--ground);text-align:center}
+.review-empty h3{font-size:24px}
+.review-empty p{max-width:34em;margin:12px auto 0;color:var(--soft)}
+.review-empty .go{justify-content:center;margin-top:26px}
+
+/* W49: professional multi-column footer with a crisp legal row */
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:38px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.footer-brand .mark{margin:0}
+.footer-brand p{max-width:26em;margin-top:14px}
+footer .footer-grid h3{font-size:15px;color:var(--ink);margin-bottom:14px}
+.footer-grid ul{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.footer-grid ul a{color:var(--soft);font-size:15px;text-decoration:none}
+.footer-grid ul a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.standalone-link{color:var(--soft);text-decoration:none}
+.footer-legal{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.footer-legal a,.footer-legal button,.footer-legal span{color:var(--faint);font-size:14px}
+.footer-legal button{padding:0;border:0;background:none;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.footer-legal button:hover,.footer-legal a:hover{color:var(--ink)}
+.footer-legal .copyright{margin-left:auto;color:var(--soft)}
+.footer-fine{margin-top:22px;font-size:13.5px}
+
+/* W49: discreet cookie consent — essential storage only, no ad trackers, re-openable from Cookie Settings */
+.cookie-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));z-index:20;width:min(560px,calc(100vw - 32px));padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 20px 55px #38255e2e,0 2px 10px #00000014;animation:cookie-in .25s ease-out}
+.cookie-banner h2{font-size:17px}
+.cookie-banner p{margin-top:8px;font-size:14.5px;color:var(--soft)}
+.cookie-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cookie-actions .pill{min-height:42px;padding:0 18px;font-size:14.5px}
+@keyframes cookie-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.cookie-banner{animation:none}}
+
+/* W49: account page — Google sign-in, divider and the leave-a-review form */
+.google-btn{width:100%}
+.google-row{display:grid;gap:10px}
+.or-divider{display:flex;align-items:center;gap:14px;color:var(--faint);font-size:13.5px}
+.or-divider::before,.or-divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+.field textarea,.field select{width:100%;min-height:46px;padding:12px 14px;border:1px solid var(--edge);border-bottom-color:var(--faint);border-radius:4px;background:var(--panel);color:var(--ink);font:inherit}
+.field textarea{min-height:112px;resize:vertical}
+.field textarea:focus-visible,.field select:focus-visible{outline:0;border-bottom-color:var(--accent);box-shadow:inset 0 -1px var(--accent)}
+
+@media(max-width:940px){
+  .frontier-points{grid-template-columns:minmax(0,1fr);gap:24px}
+  .meet-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .frontier .promise{font-size:18px}
+  .meet-grid{margin-top:36px}
+  .review-card{flex-basis:min(300px,86vw)}
+  .reviews-row{margin-top:32px}
+  .footer-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+  .footer-grid ul a{display:inline-block;padding:7px 0}
+  .footer-legal .copyright{margin-left:0}
+  .cookie-banner{padding:18px 18px 20px}
+}

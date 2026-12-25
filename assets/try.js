@@ -61,6 +61,7 @@
     if (entitled) return showDownload(currentAccount);
     currentOffer = await api('/v1/offer', { pc: null }, true);
     showTrial(currentAccount, currentOffer);
+    document.dispatchEvent(new Event('xenith:prefs'));
   }
 
   function showTrial(acct, offer) {
@@ -124,6 +125,7 @@
     } else {
       $('dl-meta').textContent = 'Public installer downloads are currently paused during private Closed Alpha testing.';
     }
+    document.dispatchEvent(new Event('xenith:prefs'));
     setStep(3);
   }
 
@@ -247,6 +249,7 @@
     let lastAt = 0;
     for (const a of document.querySelectorAll('a[download],a[href*="Xenith-Radio-Setup.exe"]')) {
       a.addEventListener('click', () => {
+        try { if (localStorage.getItem('xenith_cookie_consent') === 'rejected') return; } catch {}
         const now = Date.now(); if (now - lastAt < 1500) return; lastAt = now;
         try { fetch(API + '/v1/events/download', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitorId: vid(), release: '0.8.0-preview.109', page: location.pathname || '/try.html', qaTest: isQa() }), keepalive: true }).catch(() => {}); } catch {}
       });
