@@ -5,18 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://xenith-radio-beta.azurewebsites.net; base-uri 'none'; form-action 'none'">
 <title>Xenith Radio: a race engineer you can talk to</title>
-<meta name="description" content="James is an AI race engineer and live spotter for iRacing on Windows. Talk to him about your laps, fuel, traffic and pace, and he answers from your own driving.">
+<meta name="description" content="Talk to James, your AI race engineer on the pit wall — live pace, strategy and corner-by-corner lap analysis in 11 languages for iRacing, ACC, Le Mans Ultimate and Assetto Corsa EVO on Windows. Includes Paul, your free standalone crew chief &amp; spotter.">
 <meta name="theme-color" content="#f0f0f0">
 <link rel="canonical" href="https://xenithradio.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Xenith Radio: a race engineer you can talk to">
-<meta property="og:description" content="James is an AI race engineer and live spotter for iRacing. He answers from your own driving.">
+<meta property="og:title" content="You're invited.">
+<meta property="og:description" content="Join the private closed alpha testing for Xenith Radio — your conversational AI race engineer, free standalone crew chief, and personal telemetry desk for iRacing, ACC, Le Mans Ultimate, and Assetto Corsa EVO.">
 <meta property="og:url" content="https://xenithradio.com/">
-<meta property="og:image" content="https://xenithradio.com/assets/card.png">
+<meta property="og:image" content="https://xenithradio.com/assets/og-invite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xenith Radio — Private Closed Alpha">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="You're invited.">
+<meta name="twitter:description" content="Join the private closed alpha testing for Xenith Radio — your conversational AI race engineer, free standalone crew chief, and personal telemetry desk for iRacing, ACC, Le Mans Ultimate, and Assetto Corsa EVO.">
+<meta name="twitter:image" content="https://xenithradio.com/assets/og-invite.png">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=p116">
+<link rel="stylesheet" href="assets/site.css?v=p118">
 <script src="assets/nav.js" defer></script>
 </head>
 <body>
@@ -25,10 +31,19 @@
 <header>
   <a class="mark" href="#main" aria-label="Xenith Radio home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith<span class="mark-radio"> Radio</span></span></a>
   <div class="top-controls">
-    <div class="seg" role="group" aria-label="Language / Idioma">
-      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang-btn="es" aria-pressed="false">ES</button>
-    </div>
+    <label class="lang-picker"><span class="visually-hidden">Language</span><select id="lang-select" class="lang-select" aria-label="Language">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="pt">Português</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="zh">中文</option>
+      <option value="ar">العربية</option>
+      <option value="hi">हिन्दी</option>
+      <option value="tr">Türkçe</option>
+    </select></label>
     <div class="seg" role="group" aria-label="Race engineer persona">
       <button type="button" data-persona-btn="male" aria-pressed="true" title="James &amp; Paul" aria-label="James and Paul">♂</button>
       <button type="button" data-persona-btn="female" aria-pressed="false" title="Jamie &amp; Pauline" aria-label="Jamie and Pauline">♀</button>
@@ -47,10 +62,11 @@
 <main id="main">
 <div class="hero" id="hero">
   <div>
-    <h1 data-i18n="heroH1">A race engineer you can talk to</h1>
-    <p class="lead" data-i18n="heroLead">Paul (your live Crew Chief &amp; spotter) and full personal lap telemetry are free forever. Add James, your conversational AI race engineer — who talks fluently in English, Spanish, German, French, Portuguese, Japanese, Korean, Chinese and many more languages — with an instant 7-day card-free trial.</p>
+    <p class="eyebrow" data-i18n="heroEyebrow">For Windows · iRacing, ACC, Le Mans Ultimate &amp; Assetto Corsa EVO</p>
+    <h1 data-i18n="heroH1">Your race engineer is always on the radio.</h1>
+    <p class="lead" data-i18n="heroLead">Talk to James like a real race engineer on the pit wall — live pace, strategy, and corner-by-corner lap analysis in 11 languages. Includes Paul, your free standalone crew chief &amp; spotter, and full personal telemetry.</p>
     <p class="go"><a class="pill" href="account.html" data-i18n="ctaAlpha">Closed Alpha access</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
-    <p class="small" data-i18n="heroSmall">For Windows &amp; iRacing. Free Paul Crew Chief &amp; telemetry need no card. Optional 7-day card-free James trial starts inside the app. App menus are localized in 11 languages, with recorded live spotter callsets in English and Spanish.</p>
+    <p class="small voice-note" id="hear-note" hidden>English voice preview — 11-language studio packs in progress</p>
   </div>
   <div class="stage"><div class="screen"><div id="james"></div>
     <div class="said" id="said" aria-live="polite"><p class="you">Where am I losing time?</p><p>Most of it goes at Ascari, three tenths a lap. You usually brake 14 metres earlier there than on your best lap.</p></div>
@@ -81,7 +97,6 @@
     <p class="now-shown" id="shown">Press Start and speak normally. There are no set phrases to learn, and you can type instead.</p>
     <div class="stage shot" id="shot" role="tabpanel" aria-labelledby="t1"><button type="button" id="open" aria-label="Open this picture full size"><img src="assets/app-james.webp" width="2048" height="1280" alt="The James page: a question about losing time, his answer about Ascari, and the driver's best lap at Monza"><span>Full size</span></button></div>
   </div>
-  <p class="small">Pictures of the current preview with real laps in it. The driver’s name is changed.</p>
 </section>
 
 <section id="does">
@@ -112,17 +127,19 @@
   <h2 class="top" data-i18n="meetH">Meet Paul</h2>
   <div class="meet-grid">
     <div>
-      <p class="lead" data-i18n="meetLead">Your free standalone Crew Chief. Paul calls traffic, flags, gaps, fuel and the pit lane from live telemetry — car left, car right, clear — in English and Spanish, with no account and no card. Paul is free forever. James is the optional conversational extra on top.</p>
+      <p class="lead" data-i18n="meetLead">Your free standalone Crew Chief. Paul calls traffic, flags, gaps, fuel and the pit lane from live telemetry — car left, car right, clear — in 11 languages, with recorded voice packs in English and Spanish and more on the way, no account and no card. Paul is free forever. James is the optional conversational extra on top.</p>
+      <p class="small voice-note" id="meet-lang-note" hidden>English voice preview — 11-language studio packs in progress</p>
     </div>
     <div class="sample-card">
       <h3>Try a line or three</h3>
       <div class="sample-lines">
-        <button class="sample-btn" type="button" data-line="Left… clear." aria-pressed="false"><span class="play" aria-hidden="true">▶</span>Left… clear.</button>
-        <button class="sample-btn" type="button" data-line="Green, green, green!" aria-pressed="false"><span class="play" aria-hidden="true">▶</span>Green, green, green!</button>
-        <button class="sample-btn" type="button" data-line="Radio check." aria-pressed="false"><span class="play" aria-hidden="true">▶</span>Radio check.</button>
+        <button class="sample-btn" type="button" data-line="Car left." data-clip="left" aria-pressed="false"><span class="play" aria-hidden="true">▶</span>Car left.</button>
+        <button class="sample-btn" type="button" data-line="Clear left." data-clip="clear" aria-pressed="false"><span class="play" aria-hidden="true">▶</span>Clear left.</button>
+        <button class="sample-btn" type="button" data-line="Green, green, green!" data-clip="green" aria-pressed="false"><span class="play" aria-hidden="true">▶</span>Green, green, green!</button>
       </div>
+      <audio id="meet-clip" preload="none" src="assets/spotter/paul-en-left.wav"></audio>
       <p class="meet-said" id="meet-said" aria-live="polite"><b>Paul</b>: press a line to hear it.</p>
-      <p class="small" data-i18n="meetNote">Pressed a line? That is your browser’s voice reading the call. In Xenith Radio, Paul’s calls follow your live session as it happens.</p>
+      <p class="small" data-i18n="meetNote">Press a line to hear a real recorded Paul spotter call. In Xenith Radio, Paul’s calls follow your live session as it happens.</p>
     </div>
   </div>
 </section>
@@ -231,7 +248,7 @@
   <p class="footer-fine">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in <a href="assets/inter-LICENSE.txt">Inter</a>. Essential storage only — no ad trackers.</p>
 </footer>
 <script src="assets/circuit.js?v=p112"></script>
-<script src="assets/look.js?v=p116"></script>
-<script src="assets/site.js?v=p116"></script>
+<script src="assets/look.js?v=p118"></script>
+<script src="assets/site.js?v=p118"></script>
 </body>
 </html>
