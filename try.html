@@ -3,17 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://xenith-interest.xenith-radio.workers.dev; base-uri 'none'; form-action 'none'">
-<title>Would James suit you? Xenith Radio</title>
-<meta name="description" content="Three quick questions about how you race, and a straight answer about whether James is ready for your setup.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://xenith-radio-beta.azurewebsites.net; base-uri 'none'; form-action 'none'">
+<title>Download &amp; Account — Xenith Radio</title>
+<meta name="description" content="Download Xenith Radio free for Windows — Paul (Crew Chief) and lap analysis need no card, and your 7-day card-free James trial starts inside the app.">
 <meta name="theme-color" content="#f0f0f0">
-<link rel="canonical" href="https://cooooked.github.io/Xenith-Radio/try.html">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Would James suit you? Xenith Radio">
-<meta property="og:description" content="Three quick questions about how you race, and a straight answer about whether James is ready for your setup.">
-<meta property="og:url" content="https://cooooked.github.io/Xenith-Radio/try.html">
-<meta property="og:image" content="https://cooooked.github.io/Xenith-Radio/assets/card.png">
-<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xenithradio.com/try.html">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
@@ -24,90 +18,117 @@
 <svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
 <header>
   <a class="mark" href="./"><svg aria-hidden="true"><use href="#mark"/></svg>Xenith Radio</a>
-  <a class="pill" href="try.html">Try James</a>
+  <a class="pill" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
   <nav id="nav" aria-label="Main">
     <a href="./#laps">Lap analysis</a>
-  <a href="./#app">The app</a>
-  <a href="./#data">Your data</a>
-  <a href="./#need">What you need</a>
+    <a href="./#app">The app</a>
+    <a href="./#data">Your data</a>
+    <a href="./#need">What you need</a>
   </nav>
 </header>
-<main id="main" class="narrow">
-<!-- Where the private trial list answers. Empty means the list isn't open, and the page says so. -->
-<form id="fit" data-list="https://xenith-interest.xenith-radio.workers.dev" data-terms="2026-12-24" novalidate>
-  <p class="steps" id="steps" aria-live="polite">Question 1 of 3</p>
-  <fieldset class="step" data-step="1">
-    <legend>What do you race in?</legend>
-    <div class="picks">
-      <label><input type="radio" name="sim" value="iracing"><span><b>iRacing</b></span></label>
-      <label><input type="radio" name="sim" value="both"><span><b>iRacing and others</b></span></label>
-      <label><input type="radio" name="sim" value="other"><span><b>Something else</b></span></label>
+<main id="main" class="narrow" data-api="https://xenith-radio-beta.azurewebsites.net">
+  <section class="flow-card" id="free-download">
+    <span class="badge-tester">Free Download · No Account or Card Needed</span>
+    <h1>Download Xenith Radio for Windows</h1>
+    <p>Paul (Crew Chief &amp; live spotter) and full personal lap telemetry are free forever. Launch your optional 7-day card-free James trial right inside the app — nothing is charged when it ends.</p>
+    <p class="go">
+      <a class="pill" id="direct-dl" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download Xenith Radio for Windows</a>
+    </p>
+    <p class="flow-note" id="direct-dl-meta">Windows 10 or 11 (64-bit) · Installs into your profile with no admin prompt. Closed-alpha builds are currently unsigned. Verify the installer checksum before running it.</p>
+    <ol class="flow-list">
+      <li><b>Run <code>Xenith-Radio-Setup.exe</code></b> and review the Closed Alpha terms.</li>
+      <li><b>Complete welcome setup</b> — pick your language, Crew Chief mode, voice and headset.</li>
+      <li><b>Use Paul &amp; telemetry free</b>, or click <b>Try James (7-day free trial)</b> inside the app with no card.</li>
+    </ol>
+  </section>
+
+  <ol class="flow-steps" id="progress" aria-label="Account and subscription steps">
+    <li data-step="1" class="now"><i>1</i><span>Sign in</span></li>
+    <li data-step="2"><i>2</i><span>Trial or subscribe</span></li>
+    <li data-step="3"><i>3</i><span>Active status</span></li>
+  </ol>
+
+  <section class="flow-card" id="step-auth">
+    <h2>Account, closed-alpha access &amp; subscriptions</h2>
+    <p>Already finished your 7-day card-free James trial, or activating authorized closed-alpha tester access? Sign in here with your email — no password to remember.</p>
+    <form id="email-form" novalidate>
+      <div class="field">
+        <label for="email">Your email address</label>
+        <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="driver@example.com" required>
+      </div>
+      <p class="wrong" id="auth-err" role="alert"></p>
+      <p class="go"><button class="pill" id="send-code" type="submit">Email me a sign-in code</button></p>
+    </form>
+    <form id="code-form" hidden novalidate>
+      <p id="code-sent"></p>
+      <div class="field">
+        <label for="code">6-digit code</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required>
+      </div>
+      <p class="wrong" id="code-err" role="alert"></p>
+      <p class="go">
+        <button class="pill" id="verify-code" type="submit">Continue</button>
+        <button class="pill quiet" id="change-email" type="button">Use another email</button>
+      </p>
+    </form>
+    <p class="flow-note">Signing in starts nothing and charges nothing. Paul (Crew Chief) and your lap analysis stay free either way.</p>
+  </section>
+
+  <section class="flow-card" id="step-trial" hidden>
+    <div class="flow-meta">
+      <span>Signed in as <b id="trial-email"></b></span>
+      <button class="flow-link" id="signout-trial" type="button">Sign out</button>
     </div>
-    <div class="field" id="which" hidden><label for="othersim">Which one?</label><input id="othersim" maxlength="60" autocomplete="off"></div>
-  </fieldset>
-  <fieldset class="step" data-step="2" hidden>
-    <legend>What’s your setup?</legend>
-    <p class="hint">Tick everything you have.</p>
-    <div class="picks">
-      <label><input type="checkbox" name="kit" value="windows"><span><b>Windows 10 or 11</b></span></label>
-      <label><input type="checkbox" name="kit" value="microphone"><span><b>A microphone</b></span></label>
-      <label><input type="checkbox" name="kit" value="headphones"><span><b>Headphones or a headset</b>On speakers he may hear himself.</span></label>
-      <label><input type="checkbox" name="kit" value="internet"><span><b>Internet that holds up while you race</b></span></label>
+
+    <div id="tester-panel" hidden>
+      <span class="badge-tester">Closed Alpha Private Tester — Card-Free Test Flow</span>
+      <h2>Activate your closed-alpha access</h2>
+      <p id="tester-copy">You are on the authorized closed-alpha tester list. Activate access with no card details collected and no charges.</p>
+      <ul class="flow-terms" id="tester-terms"></ul>
+      <p class="wrong" id="tester-err" role="alert"></p>
+      <p class="go">
+        <button class="pill" id="activate-tester" type="button">Activate free closed-alpha access</button>
+      </p>
+      <p class="flow-note">Server-enforced private tester flow. <button class="flow-link" id="show-public-preview" type="button">View paid subscription terms</button></p>
     </div>
-  </fieldset>
-  <fieldset class="step" data-step="3" hidden>
-    <legend>What would you want him for?</legend>
-    <p class="hint">Pick as many as you like.</p>
-    <div class="picks">
-      <label><input type="checkbox" name="want" value="finding time"><span><b>Finding time</b></span></label>
-      <label><input type="checkbox" name="want" value="race calls"><span><b>Fuel, gaps and race calls</b></span></label>
-      <label><input type="checkbox" name="want" value="company"><span><b>Someone to talk to</b></span></label>
-      <label><input type="checkbox" name="want" value="lap analysis"><span><b>Going through laps afterwards</b></span></label>
+
+    <div id="public-panel" hidden>
+      <span class="badge-price" id="public-badge">7-day card-free trial · Target US$14.99/month afterwards</span>
+      <h2 id="public-heading">Try James free for 7 days</h2>
+      <p id="public-note" hidden></p>
+      <ul class="flow-terms" id="public-terms"></ul>
+      <p class="flow-note" id="stripe-note">No card required for the 7-day trial. Paid subscriptions after trial expiry are securely processed by Stripe; Xenith Radio never sees your card details.</p>
+      <p class="flow-note" id="methods-note"></p>
+      <p class="wrong" id="public-err" role="alert"></p>
+      <p class="go">
+        <button class="pill" id="start-free-trial" type="button">Download to start free trial</button>
+        <button class="pill" id="start-checkout" type="button" hidden>Subscribe to James</button>
+        <button class="pill quiet" id="back-to-tester" type="button" hidden>Back to card-free tester flow</button>
+      </p>
     </div>
-  </fieldset>
-  <p class="wrong" id="wrong" role="alert"></p>
-  <p class="go" id="moves"><button class="pill" id="next" type="submit">Next</button><button class="pill quiet" id="back" type="button" hidden>Back</button></p>
-</form>
-<section class="answer" id="answer" hidden tabindex="-1">
-  <h1 id="verdict"></h1>
-  <p class="lead" id="because"></p>
-  <ul class="need" id="list"></ul>
-  <form class="join" id="join" hidden novalidate>
-    <h2>Ask to join the first trial</h2>
-    <p>It will be small, and places aren’t promised. We’ll email you once, when there’s a place or when the list closes.</p>
-    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="254" aria-describedby="wrong2"></div>
-    <div class="field"><label for="drives">What do you drive? <i>Optional</i></label><input id="drives" maxlength="200" autocomplete="off"></div>
-    <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
-    <p class="wrong" id="wrong2" role="alert"></p>
-    <p class="go"><button class="pill" type="submit" id="send">Ask to join</button></p>
-    <p class="small">This sends your email and your answers from this page to a private list. <a href="privacy.html">What happens to them</a></p>
-  </form>
-  <div class="join" id="closed" hidden>
-    <h2>The trial list isn’t open yet</h2>
-    <p>It opens on this page, so come back for it. Nothing you answered was sent or saved.</p>
-  </div>
-  <p class="go"><a class="pill quiet" href="./#laps">See lap analysis</a><button class="pill quiet" id="again" type="button">Start again</button></p>
-</section>
-<section class="answer" id="joined" hidden tabindex="-1">
-  <h1>You’re on the list.</h1>
-  <p class="lead">We’ll email you once, when there’s a place or when the list closes.</p>
-  <p>Changed your mind? Take yourself off here, and your details are deleted straight away. To do it from another browser, keep this link:</p>
-  <p class="keep" id="link"></p>
-  <p class="wrong" id="wrong3" role="alert"></p>
-  <p class="go"><button class="pill quiet" id="leave" type="button">Take me off the list</button><a class="pill quiet" href="./">Back to the site</a></p>
-</section>
-<section class="answer" id="left" hidden tabindex="-1">
-  <h1 id="leftsaid">You’re off the list.</h1>
-  <p class="lead" id="leftwhy">Your email and answers are deleted.</p>
-  <p class="go"><a class="pill quiet" href="./">Back to the site</a></p>
-</section>
-<noscript><p class="lead">These questions need JavaScript. What you need is also listed on <a href="./#need">the main page</a>.</p></noscript>
+  </section>
+
+  <section class="flow-card" id="step-download" hidden>
+    <div class="flow-meta">
+      <span>Signed in as <b id="dl-email"></b></span>
+      <button class="flow-link" id="signout-dl" type="button">Sign out</button>
+    </div>
+    <span class="badge-tester" id="dl-badge">Account active</span>
+    <h2>You’re all set for James</h2>
+    <p id="dl-status"></p>
+    <p class="go">
+      <a class="pill" id="dl-button" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download Xenith Radio for Windows</a>
+      <button class="pill quiet" id="refresh-account" type="button">Refresh status</button>
+    </p>
+    <p class="flow-note" id="dl-meta"></p>
+    <p class="flow-note">Sign in with <b id="dl-same-email"></b> inside Xenith Radio and press <b>Start James</b>. There is no payment screen inside the app.</p>
+  </section>
 </main>
 <footer>
   <p>Xenith Radio is made in Australia. James is an AI and can be wrong.</p>
-  <p>Independent software. Not affiliated with or endorsed by iRacing, OpenAI or any car maker or circuit named here.</p>
-  <p><a href="privacy.html">Privacy</a>. Set in <a href="assets/inter-LICENSE.txt">Inter</a>. No cookies and no trackers.</p>
+  <p>Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here.</p>
+  <p><a href="privacy.html">Privacy</a>. Set in <a href="assets/inter-LICENSE.txt">Inter</a>. No trackers.</p>
 </footer>
 <script src="assets/try.js"></script>
 </body>

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Xenith Radio: a race engineer you can talk to</title>
-<meta name="description" content="James is an AI race engineer for iRacing on Windows. Talk to him about your laps, fuel and pace, and he answers from your own driving. In development.">
+<meta name="description" content="James is an AI race engineer and live spotter for iRacing on Windows. Talk to him about your laps, fuel, traffic and pace, and he answers from your own driving.">
 <meta name="theme-color" content="#f0f0f0">
-<link rel="canonical" href="https://cooooked.github.io/Xenith-Radio/">
+<link rel="canonical" href="https://xenithradio.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Xenith Radio: a race engineer you can talk to">
-<meta property="og:description" content="James is an AI race engineer for iRacing. He answers from your own driving.">
-<meta property="og:url" content="https://cooooked.github.io/Xenith-Radio/">
-<meta property="og:image" content="https://cooooked.github.io/Xenith-Radio/assets/card.png">
+<meta property="og:description" content="James is an AI race engineer and live spotter for iRacing. He answers from your own driving.">
+<meta property="og:url" content="https://xenithradio.com/">
+<meta property="og:image" content="https://xenithradio.com/assets/card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
@@ -24,7 +24,7 @@
 <svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
 <header>
   <a class="mark" href="#main"><svg aria-hidden="true"><use href="#mark"/></svg>Xenith Radio</a>
-  <a class="pill" href="try.html">Try James</a>
+  <a class="pill" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
   <nav id="nav" aria-label="Main">
     <a href="#laps">Lap analysis</a>
@@ -37,9 +37,9 @@
 <div class="hero" id="hero">
   <div>
     <h1>A race engineer you can talk to</h1>
-    <p class="lead">James rides along in iRacing. Ask him about your fuel, your pace or the corner you keep getting wrong, and he answers out loud from your own driving.</p>
-    <p class="go"><a class="pill" href="try.html">See if he suits you</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
-    <p class="small">For Windows. In development. You can ask to join the first trial.</p>
+    <p class="lead">Paul (your live Crew Chief &amp; spotter) and full personal lap telemetry are free forever. Add James, your conversational AI race engineer — who talks fluently in English, Spanish, German, French, Portuguese, Japanese, Korean, Chinese and many more languages — with an instant 7-day card-free trial.</p>
+    <p class="go"><a class="pill" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free for Windows</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
+    <p class="small">Early alpha P108 for Windows &amp; iRacing. Free Paul Crew Chief &amp; telemetry need no card. Optional 7-day card-free James trial starts inside the app. App menus are localized in 11 languages, with recorded live spotter callsets in English and Spanish.</p>
   </div>
   <div class="stage"><div class="screen"><div id="james"></div>
     <div class="said" id="said" aria-live="polite"><p class="you">Where am I losing time?</p><p>Most of it goes at Ascari, three tenths a lap. You usually brake 14 metres earlier there than on your best lap.</p></div>
@@ -79,8 +79,9 @@
     <div><h3>Answers while you drive</h3><p>Fuel, tyres, gaps, lap times and flags come straight from iRacing’s own live data.</p></div>
     <div><h3>Finds where the time goes</h3><p>He compares your laps corner by corner: braking, speed, gears, steering, line and throttle.</p></div>
     <div><h3>Compares cars and days</h3><p>Ask which car you were quicker in. He finds the sessions, and tells you when there aren’t enough clean laps to be sure.</p></div>
-    <div><h3>Speaks up in a race</h3><p>He follows every car on track and decides for himself what’s worth telling you. You choose how often he talks.</p><em>Built, but not yet tried in a real race.</em></div>
-    <div><h3>Records your laps</h3><p>Recording starts when you get in the car and stops when you get out.</p><em>New, and still being tested.</em></div>
+    <div><h3>Live crew chief &amp; spotter</h3><p>Car left, car right, clear, flags, pit limiter, fuel and strategy — all from iRacing’s live telemetry, with customisable personality and call frequency.</p></div>
+    <div><h3>Records your laps &amp; imports Garage 61</h3><p>Recording starts when you get in the car and stops when you get out. Drop a Garage 61 CSV to compare reference laps against your own.</p></div>
+    <div><h3>Talk in your language</h3><p>Speak or type naturally across dozens of languages with fluent conversational voice and text. App interface menus ship in 11 languages, with recorded race-spotter packs in English and Spanish.</p></div>
     <div><h3>Plays your music</h3><p>Ask for a song or a playlist without leaving the car.</p></div>
   </div>
 </section>
@@ -110,17 +111,17 @@
     </ul>
   </div>
   <dl>
-    <div><dt>What will it cost?</dt><dd>No price is set. His voice and thinking cost money to run, so a small trial comes first.</dd></div>
-    <div><dt>Do I need other telemetry software?</dt><dd>No. James reads iRacing’s own data and its own recordings.</dd></div>
-    <div><dt>Will it make me faster?</dt><dd>We don’t know yet. So far one driver has used it, on one PC. The trial is there to find out where it helps.</dd></div>
-    <div><dt>Does it replace my spotter?</dt><dd>No. Keep the spotter you use now. James is there for the talking and the thinking.</dd></div>
+    <div><dt>What does it cost?</dt><dd>Paul (live Crew Chief &amp; spotter) and personal telemetry analysis are free with no card. James (conversational AI race engineer) starts with an instant 7-day card-free trial inside the app, then a proposed target of US$14.99/month (closed-alpha test pricing, subject to change before public launch). If you decline or cancel, Paul and telemetry remain free.</dd></div>
+    <div><dt>Do I need other telemetry software?</dt><dd>No. James reads iRacing’s own live data and recordings directly, and you can also import Garage 61 CSV reference laps.</dd></div>
+    <div><dt>How do I get started?</dt><dd>Download Xenith Radio free for Windows — no account or card required. Paul (Crew Chief) and personal lap telemetry work immediately, and you can launch your 7-day card-free James trial right inside the app.</dd></div>
+    <div><dt>Does it include a spotter?</dt><dd>Yes. Xenith Radio includes live race spotting — car left/right, clear, flags and pit limiter — alongside full voice race engineering. You can also keep your existing spotter if you prefer.</dd></div>
   </dl>
 </section>
 
 <section class="last" id="try">
-  <h2>Would James suit you?</h2>
-  <p class="lead">Three quick questions about how you race, and a straight answer. Then you can ask to join the first trial.</p>
-  <p class="go"><a class="pill" href="try.html">Find out</a></p>
+  <h2>Ready to race?</h2>
+  <p class="lead">Download Xenith Radio free for Windows — Paul (Crew Chief) and lap telemetry are free forever, and your 7-day card-free James trial starts inside the app with no card required.</p>
+  <p class="go"><a class="pill" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free for Windows</a><a class="pill quiet" href="try.html">Account &amp; subscription</a></p>
 </section>
 </main>
 <dialog class="viewer" id="viewer" aria-label="Picture of the app">

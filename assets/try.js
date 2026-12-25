@@ -1,71 +1,222 @@
 'use strict';
-// Three questions and a straight answer. Nothing leaves the page unless someone asks to join, and only then if the list is open.
-const $=id=>document.getElementById(id),fit=$('fit'),LIST=fit.dataset.list,KEY='xenith-trial';
-const steps=[...fit.querySelectorAll('.step')];let step=0;
-const picked=n=>[...fit.querySelectorAll(`[name=${n}]:checked`)].map(i=>i.value);
-const shelf={get(){try{return localStorage.getItem(KEY)||'';}catch{return '';}},set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY);}catch{}}};
-const view=id=>{for(const x of ['fit','answer','joined','left'])$(x).hidden=x!==id;if(id!=='fit'){$(id).focus();scrollTo(0,0);}};
-const wrong=(id,t='')=>{$(id).textContent=t;};
+(() => {
+  const $ = id => document.getElementById(id);
+  const main = $('main');
+  const API = main.dataset.api.replace(/\/+$/, '');
+  const KEY = 'xenith-web-session-v1';
+  const LOCAL_DL = 'https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe';
 
-function turn(to){
-  step=to;steps.forEach((s,i)=>s.hidden=i!==to);wrong('wrong');
-  $('steps').textContent=`Question ${to+1} of ${steps.length}`;$('back').hidden=!to;$('next').textContent=to===steps.length-1?'See the answer':'Next';
-}
-const move=to=>{turn(to);steps[to].querySelector('input').focus();};
-for(const i of fit.querySelectorAll('[name=sim]'))i.onchange=()=>{$('which').hidden=i.value==='iracing';wrong('wrong');};
-$('back').onclick=()=>move(step-1);
-fit.onsubmit=e=>{
-  e.preventDefault();
-  if(step===0&&!picked('sim').length)return wrong('wrong','Pick one to carry on.');
-  step<steps.length-1?move(step+1):answer();
-};
+  let session = null;
+  try { session = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch {}
+  let currentOffer = null;
+  let currentAccount = null;
 
-function answer(){
-  const sim=picked('sim')[0],kit=picked('kit'),has=k=>kit.includes(k),other=$('othersim').value.trim();
-  const rows=[
-    [sim!=='other','iRacing','James reads its live data and its lap recordings.',`He can’t read ${other||'other sims'} yet. iRacing is the only one that works.`],
-    [has('windows'),'Windows 10 or 11','The app runs on the PC you race on.','The app only runs on Windows.'],
-    [has('microphone'),'A microphone','Talk normally. There are no set phrases.','Without one you can only type to him.'],
-    [has('headphones'),'Headphones','He won’t hear himself.','On speakers he can hear his own voice and stop mid-sentence.'],
-    [has('internet'),'Internet','His voice runs online.','He goes quiet if the connection drops. Your laps are still recorded.']];
-  const must=rows.slice(0,2).every(r=>r[0]),all=rows.every(r=>r[0]);
-  $('verdict').textContent=!must?'Not yet, sorry.':all?'Yes. James would suit you.':'Nearly.';
-  $('because').textContent=!must?'James isn’t ready for your setup today.':all?'You have everything he needs.':'He’d run on your PC. These would make him better.';
-  $('list').replaceChildren(...rows.map(([ok,name,yes,no])=>{const li=document.createElement('li'),b=document.createElement('b');if(!ok)li.className='no';b.textContent=name;li.append(b,ok?yes:no);return li;}));
-  $('join').hidden=!LIST;$('closed').hidden=!!LIST;view('answer');
-}
-$('again').onclick=()=>{fit.reset();$('which').hidden=true;view('fit');move(0);};
+  const saveSession = s => {
+    session = s;
+    try { s ? sessionStorage.setItem(KEY, JSON.stringify(s)) : sessionStorage.removeItem(KEY); } catch {}
+  };
 
-async function send(path,body){
-  let r;try{r=await fetch(LIST+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});}
-  catch{throw Error('It didn’t send, so nothing was saved. Check your connection and try again.');}
-  let said;try{said=await r.json();}catch{throw Error('The list isn’t answering. Try again in a few minutes.');}
-  if(!said.ok)throw Object.assign(Error(said.why||'It didn’t save. Try again in a minute.'),{field:said.field});
-  return said;
-}
-$('join').onsubmit=async e=>{
-  e.preventDefault();const box=$('email'),mail=box.value.trim();wrong('wrong2');box.removeAttribute('aria-invalid');
-  const bad=t=>{box.setAttribute('aria-invalid','true');wrong('wrong2',t);box.focus();};
-  if(!mail)return bad('Type your email address first.');
-  if(!/^\S+@\S+\.\S{2,}$/.test(mail))return bad('That doesn’t look like an email address.');
-  $('send').disabled=true;$('send').textContent='Sending…';
-  try{
-    const sim=picked('sim')[0],other=$('othersim').value.trim();
-    const {leave}=await send('/interest',{email:mail,sims:other?`${sim}: ${other}`:sim,setup:picked('kit').join(', '),wants:picked('want').join(', '),drives:$('drives').value,terms:fit.dataset.terms,website:$('website').value});
-    shelf.set(leave);$('join').reset();joined();
-  }catch(x){x.field==='email'?bad(x.message):wrong('wrong2',x.message);}
-  finally{$('send').disabled=false;$('send').textContent='Ask to join';}
-};
-function joined(){$('link').textContent=`${location.origin}${location.pathname}#leave=${shelf.get()}`;view('joined');}
-async function off(key){
-  $('leave').disabled=true;wrong('wrong3');
-  try{
-    const {gone}=await send('/leave',{leave:key});if(shelf.get()===key)shelf.set('');
-    $('leftsaid').textContent=gone?'You’re off the list.':'You’re not on the list.';$('leftwhy').textContent=gone?'Your email and answers are deleted.':'This link was already used, or you asked again since and got a newer one.';view('left');
-  }catch(x){wrong('wrong3',x.message);}finally{$('leave').disabled=false;}
-}
-$('leave').onclick=()=>off(shelf.get()||key());
-// Opening the link only shows the button. Nothing is removed until it's pressed, so a link scanner can't do it.
-const key=()=>/^#leave=([0-9a-f]{40})$/.exec(location.hash)?.[1]||'';
-turn(0);
-if(LIST&&key()){joined();$('link').textContent=location.href;}else if(LIST&&shelf.get())joined();
+  function setStep(n) {
+    $('step-auth').hidden = n !== 1;
+    $('step-trial').hidden = n !== 2;
+    $('step-download').hidden = n !== 3;
+    for (const li of $('progress').querySelectorAll('li')) {
+      const k = Number(li.dataset.step);
+      li.className = k < n ? 'done' : k === n ? 'now' : '';
+    }
+  }
+
+  async function api(path, body, auth = false) {
+    const headers = {};
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    if (auth && session?.access) headers['Authorization'] = 'Bearer ' + session.access;
+    let r;
+    try {
+      r = await fetch(API + path, { method: body !== undefined ? 'POST' : 'GET', headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+    } catch {
+      throw new Error('Could not reach the Xenith server. Check your connection and try again.');
+    }
+    let data = null;
+    try { data = await r.json(); } catch {}
+    if (!r.ok) {
+      if (r.status === 401 && auth) { saveSession(null); setStep(1); }
+      throw new Error(data?.error?.message || `Request failed (${r.status}).`);
+    }
+    return data;
+  }
+
+  const fmtDate = ms => ms ? new Date(ms).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+  async function enterSignedIn() {
+    currentAccount = await api('/v1/account', undefined, true);
+    const entitled = currentAccount.ready || currentAccount.stage === 'trialing' || currentAccount.stage === 'active';
+    if (entitled) return showDownload(currentAccount);
+    currentOffer = await api('/v1/offer', { pc: null }, true);
+    showTrial(currentAccount, currentOffer);
+  }
+
+  function showTrial(acct, offer) {
+    $('trial-email').textContent = acct.email || session?.email || '';
+    $('tester-err').textContent = '';
+    $('public-err').textContent = '';
+    const isTester = !!offer.testerEligible;
+    $('tester-panel').hidden = !isTester;
+    $('public-panel').hidden = isTester;
+    $('back-to-tester').hidden = !isTester;
+
+    if (isTester) {
+      $('tester-copy').textContent = offer.testerNote || 'You are on the authorized closed-alpha tester list. Activate access with no card details and no charges.';
+      const weeks = offer.testerWeeks || 4;
+      const lines = [
+        `Closed-alpha test access (${weeks} ${weeks === 1 ? 'week' : 'weeks'}) — card-free, zero charges.`,
+        'Your free access includes the same weekly allowance as a standard subscriber.',
+        'Restricted server-side to authorized private testers during closed alpha.'
+      ];
+      $('tester-terms').replaceChildren(...lines.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+    }
+
+    const canCardFree = acct.stage === 'none' && offer.trial !== false;
+    const badge = offer.placeholder
+      ? `${canCardFree ? '7-day card-free trial · ' : ''}Closed alpha test price ${offer.price}/month (target ${offer.targetPrice || 'US$14.99'}/month)`
+      : `${canCardFree ? '7-day card-free trial · ' : ''}${offer.price}/${offer.every}`;
+    $('public-badge').textContent = badge;
+    $('public-heading').textContent = canCardFree ? 'Start your 7-day card-free James trial in the app' : 'Subscribe to James';
+    $('public-note').hidden = !offer.note;
+    $('public-note').textContent = offer.note || '';
+    $('public-terms').replaceChildren(...(offer.say || []).map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+    $('stripe-note').textContent = canCardFree
+      ? 'No card required and nothing is charged when your 7-day trial ends. Paul (Crew Chief) and lap analysis stay free either way.'
+      : 'Payments are securely processed by Stripe. Xenith Radio never sees your card details.';
+    $('methods-note').textContent = !canCardFree && offer.paymentMethods?.length
+      ? 'Available payment methods on Stripe Checkout: ' + offer.paymentMethods.join(', ') + '.'
+      : '';
+    $('start-free-trial').hidden = !canCardFree;
+    $('start-free-trial').disabled = offer.startsOpen === false;
+    $('start-checkout').hidden = canCardFree;
+    $('start-checkout').disabled = offer.startsOpen === false;
+    setStep(2);
+  }
+
+  async function showDownload(acct) {
+    const email = acct.email || session?.email || '';
+    $('dl-email').textContent = email;
+    $('dl-same-email').textContent = email;
+    $('dl-badge').textContent = acct.tester ? 'Closed Alpha Private Tester — Active' : acct.stage === 'trialing' ? '7-Day Card-Free Trial — Active' : 'Subscription Active';
+    $('dl-status').textContent = acct.tester
+      ? `Card-free closed-alpha test access is active until ${fmtDate(acct.ends)}. No card on file and no charges.`
+      : acct.stage === 'trialing' && !acct.renews
+        ? `Your 7-day card-free James trial is active until ${fmtDate(acct.ends)}. Nothing is charged when it ends.`
+        : `Your ${acct.title || 'Xenith Driver'} plan is active until ${fmtDate(acct.ends)}. Sign into the desktop app with this email and press Start James.`;
+    const btn = $('dl-button');
+    btn.href = LOCAL_DL;
+    $('dl-meta').textContent = 'Latest preview build: 0.8.0-preview.108 - Windows 10/11 (64-bit).';
+    setStep(3);
+  }
+
+  // Step 1: Email code sign-in
+  $('email-form').onsubmit = async e => {
+    e.preventDefault();
+    const email = $('email').value.trim();
+    $('auth-err').textContent = '';
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { $('auth-err').textContent = 'Enter a valid email address.'; return; }
+    $('send-code').disabled = true; $('send-code').textContent = 'Sending…';
+    try {
+      await api('/v1/auth/start', { email });
+      $('email-form').hidden = true;
+      $('code-form').hidden = false;
+      $('code-sent').textContent = `We sent a 6-digit code to ${email}. It works once, for ten minutes.`;
+      $('code').value = '';
+      $('code').focus();
+    } catch (err) {
+      $('auth-err').textContent = err.message;
+    } finally {
+      $('send-code').disabled = false; $('send-code').textContent = 'Email me a sign-in code';
+    }
+  };
+
+  $('change-email').onclick = () => {
+    $('code-form').hidden = true;
+    $('email-form').hidden = false;
+    $('code-err').textContent = '';
+    $('email').focus();
+  };
+
+  $('code-form').onsubmit = async e => {
+    e.preventDefault();
+    const email = $('email').value.trim(), code = $('code').value.trim();
+    $('code-err').textContent = '';
+    if (!code) { $('code-err').textContent = 'Enter the 6-digit code from your email.'; return; }
+    $('verify-code').disabled = true; $('verify-code').textContent = 'Checking…';
+    try {
+      const tok = await api('/v1/auth/finish', { email, code, device: 'Website signup' });
+      saveSession({ access: tok.access, refresh: tok.refresh, email: tok.email || email });
+      await enterSignedIn();
+    } catch (err) {
+      $('code-err').textContent = err.message;
+    } finally {
+      $('verify-code').disabled = false; $('verify-code').textContent = 'Continue';
+    }
+  };
+
+  // Step 2a: Authorized card-free tester activation
+  $('activate-tester').onclick = async () => {
+    $('tester-err').textContent = '';
+    $('activate-tester').disabled = true; $('activate-tester').textContent = 'Activating…';
+    try {
+      const acct = await api('/v1/tester/activate', {}, true);
+      currentAccount = acct;
+      await showDownload(acct);
+    } catch (err) {
+      $('tester-err').textContent = err.message;
+    } finally {
+      $('activate-tester').disabled = false; $('activate-tester').textContent = 'Activate free closed-alpha access';
+    }
+  };
+
+  // Step 2b: Card-free 7-day James trial (P105-34 — zero card/checkout redirect)
+  $('start-free-trial').onclick = () => { location.href = LOCAL_DL; };
+
+  $('show-public-preview').onclick = () => { $('tester-panel').hidden = true; $('public-panel').hidden = false; };
+  $('back-to-tester').onclick = () => { $('public-panel').hidden = true; $('tester-panel').hidden = false; };
+
+  // Step 2c: Post-trial paid Stripe Checkout (redirects back here on completion)
+  $('start-checkout').onclick = async () => {
+    if (!currentOffer) return;
+    $('public-err').textContent = '';
+    $('start-checkout').disabled = true; $('start-checkout').textContent = 'Opening Stripe…';
+    try {
+      const returnUrl = location.origin + location.pathname;
+      const res = await api('/v1/checkout', {
+        pc: null,
+        trial: false,
+        amount: currentOffer.amount,
+        currency: currentOffer.currency,
+        returnUrl
+      }, true);
+      if (res?.url) location.href = res.url;
+      else throw new Error('Stripe checkout did not return a page address.');
+    } catch (err) {
+      $('public-err').textContent = err.message;
+      $('start-checkout').disabled = false;
+      $('start-checkout').textContent = 'Subscribe to James';
+    }
+  };
+
+  const doSignOut = async () => {
+    try { if (session?.access) await api('/v1/auth/signout', {}, true); } catch {}
+    saveSession(null);
+    $('code-form').hidden = true;
+    $('email-form').hidden = false;
+    setStep(1);
+  };
+  $('signout-trial').onclick = doSignOut;
+  $('signout-dl').onclick = doSignOut;
+  $('refresh-account').onclick = () => enterSignedIn().catch(e => { $('dl-status').textContent = e.message; });
+
+  // Resume existing browser session (including return from Stripe ?checkout=paid)
+  if (session?.access) {
+    enterSignedIn().catch(() => { saveSession(null); setStep(1); });
+  } else {
+    setStep(1);
+  }
+})();
