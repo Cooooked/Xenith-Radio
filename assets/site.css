@@ -94,10 +94,14 @@ section{padding:104px var(--side)}
 .data .small{max-width:46em;margin-top:24px}
 
 .now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px;background:var(--panel)}
-.now dt{font-weight:600}
-.now dd{margin:6px 0 0;color:var(--soft)}
-.now dl>div{padding:22px 0;border-top:1px solid #e6e6e6}
-.now dl>div:first-child{padding-top:0;border:0}
+.faq-list{display:grid}
+.faq-item{padding:20px 0;border-top:1px solid #e6e6e6}
+.faq-item:first-child{padding-top:0;border-top:0}
+.faq-item summary{position:relative;padding-inline-end:30px;font-weight:600;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;inset-inline-end:4px;top:0;color:var(--violet);font-weight:600}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{margin-top:8px;color:var(--soft)}
 .now .go+.small{max-width:30em;margin-top:18px}
 .now .lead{font-size:18px}
 

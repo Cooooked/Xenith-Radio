@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://xenithradio.com/assets/og-invite.png">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=p120c">
+<link rel="stylesheet" href="assets/site.css?v=p123">
 <script src="assets/nav.js" defer></script>
 </head>
 <body>
@@ -183,12 +183,14 @@
       <li><b data-i18n="need4H">An internet connection</b><span data-i18n="need4P">His voice and thinking run online. Your laps are recorded and measured on your PC.</span></li>
     </ul>
   </div>
-  <dl>
-    <div><dt data-i18n="faq1Q">What does it cost?</dt><dd data-i18n="faq1A">Paul (live Crew Chief &amp; spotter) and personal telemetry analysis are free with no card. James (conversational AI race engineer) starts with an instant 7-day card-free trial inside the app, then US$14.99/month (genuine closed-alpha testers receive US$11.99/month while continuously subscribed; a tentative A$149/year annual plan is also planned). Bring-your-own-key subscribers remain on the same plan, with only Xenith-managed services counting against your Xenith allowance. If you decline or cancel, Paul and telemetry remain free.</dd></div>
-    <div><dt data-i18n="faq2Q">Do I need other telemetry software?</dt><dd data-i18n="faq2A">No. James reads iRacing’s own live data and recordings directly, and you can also import Garage 61 CSV reference laps.</dd></div>
-    <div><dt data-i18n="faq3Q">How do I get started?</dt><dd data-i18n="faq3A">Download Xenith Radio free for Windows — no account or card required. Paul (Crew Chief) and personal lap telemetry work immediately, and you can launch your 7-day card-free James trial right inside the app.</dd></div>
-    <div><dt data-i18n="faq4Q">Does it include a spotter?</dt><dd data-i18n="faq4A">Yes. Xenith Radio includes live race spotting — car left/right, clear, flags and pit limiter — alongside full voice race engineering. You can also keep your existing spotter if you prefer.</dd></div>
-  </dl>
+  <div class="faq-list">
+    <details class="faq-item"><summary data-i18n="faq1Q">What does it cost?</summary><p data-i18n="faq1A">Paul (live Crew Chief &amp; spotter) and personal telemetry analysis are free with no card. James (conversational AI race engineer) starts with an instant 7-day card-free trial inside the app, then US$14.99/month (genuine closed-alpha testers receive US$11.99/month while continuously subscribed; a tentative A$149/year annual plan is also planned). Bring-your-own-key subscribers remain on the same plan, with only Xenith-managed services counting against your Xenith allowance. If you decline or cancel, Paul and telemetry remain free.</p></details>
+    <details class="faq-item"><summary data-i18n="faq2Q">Do I need other telemetry software?</summary><p data-i18n="faq2A">No. James reads iRacing’s own live data and recordings directly, and you can also import Garage 61 CSV reference laps.</p></details>
+    <details class="faq-item"><summary data-i18n="faq3Q">How do I get started?</summary><p data-i18n="faq3A">Download Xenith Radio free for Windows — no account or card required. Paul (Crew Chief) and personal lap telemetry work immediately, and you can launch your 7-day card-free James trial right inside the app.</p></details>
+    <details class="faq-item"><summary data-i18n="faq4Q">Does it include a spotter?</summary><p data-i18n="faq4A">Yes. Xenith Radio includes live race spotting — car left/right, clear, flags and pit limiter — alongside full voice race engineering. You can also keep your existing spotter if you prefer.</p></details>
+    <details class="faq-item"><summary data-i18n="faq5Q">Can I bring my own OpenAI API key (BYOK)?</summary><p data-i18n="faq5A">Yes — on the same Xenith subscription. If you bring your own OpenAI API key, the James turns funded by your key use 0 of your Xenith allowance, while Xenith-managed services such as hosted voice still count normally. An ordinary ChatGPT subscription is separate from OpenAI API usage and does not pay your API bill. Your key stays encrypted on your PC and is never sent to Xenith.</p></details>
+    <details class="faq-item"><summary data-i18n="faq6Q">What happens if I cancel or want my account deleted?</summary><p data-i18n="faq6A">Cancelling ends premium James at the end of your billing period without deleting your account or your local telemetry, and Paul and telemetry remain free forever. Deleting your full account and personal data is a separate, explicit request inside My Account.</p></details>
+  </div>
 </section>
 
 <section class="last" id="try">
@@ -249,7 +251,7 @@
 </footer>
 <script src="assets/circuit.js?v=p120"></script>
 <script src="assets/look.js?v=p118"></script>
-<script src="assets/i18n.js?v=p120"></script>
-<script src="assets/site.js?v=p120"></script>
+<script src="assets/i18n.js?v=p123"></script>
+<script src="assets/site.js?v=p123"></script>
 </body>
 </html>
