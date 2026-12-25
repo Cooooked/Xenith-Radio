@@ -1,10 +1,21 @@
 'use strict';
 // The moving parts of the look: a field of dots behind the page, and James himself rendered in true-3D WebGL2 particle physics.
-// Hero orb smoothly morphs between the sphere (form 0) and the real Nordschleife circuit (form 1, from circuit.js), with damped-spring kicks.
+// Hero orb smoothly morphs between the sphere (form 0) and a circuit silhouette (form 1, from circuit.js), with damped-spring kicks. Idle stays calm; energy is for talking, and a formed track is damped to a crisp outline (W38).
 // Voice cards render lighter 3D spheres in cool/warm ramps. GPU contexts stop and release VRAM while driving or hidden (XR-D028 Q36).
 // Recovers cleanly after WebView2 Park/Wake (fresh canvas swap if a lost WebGL2 context cannot restore) and falls back cleanly to 2D on a fresh canvas.
 const look=(()=>{
   const still=matchMedia('(prefers-reduced-motion:reduce)'),things=new Set();
+  // Track morphs (W38): circuit.js (loaded before look.js) owns the lanes; a legacy CIRCUIT-only page still morphs to the Nordschleife.
+  const capi=typeof circuit!=='undefined'&&circuit&&typeof circuit.points==='function'?circuit:null;
+  const legacyLane=typeof CIRCUIT!=='undefined'&&CIRCUIT&&CIRCUIT.x?CIRCUIT:null;
+  const laneIds=()=>{if(capi&&typeof capi.list==='function'){try{const l=capi.list();if(l&&l.length)return l;}catch(_){}}return legacyLane?['nordschleife']:[];};
+  const laneFor=(id,n)=>{if(capi){try{return capi.points(n,id);}catch(_){}}return legacyLane;};
+  const resolveTrack=name=>{if(name==null||name==='')return null;if(capi&&typeof capi.resolve==='function'){try{return capi.resolve(name);}catch(_){return null;}}const s=String(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return /nordschleife|nurburgring/.test(s)?'nordschleife':null;};
+  const hasLane=()=>laneIds().length>0;
+  let activeTrack=null,cycleIdx=0;
+  // No active track: cycle the supported circuits, Nordschleife first. Active track: repeat that one.
+  const nextMorphTrack=()=>{if(activeTrack)return activeTrack;const ids=laneIds();if(!ids.length)return null;const id=ids[cycleIdx%ids.length];cycleIdx=(cycleIdx+1)%ids.length;return id;};
+  const MORPH=[[0,6.5],[1,7],[0,8],[1,7],[0,7.5],[1,6]];
   let mood='off',driving=false,hidden=false,looping=false,raf=0,last=0;
   const idle=()=>hidden||driving;
   const fit=c=>{
@@ -37,27 +48,44 @@ const look=(()=>{
   }
 
   const N=900,points=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;return [Math.cos(a)*r,y,Math.sin(a)*r];});
-  const moods={off:[.18,.028,.88],starting:[.7,.055,.85],listening:[.34,.045,1],talking:[.55,.12,1],muted:[.08,.012,.72],failed:[.05,.008,.62]};
+  // Calm idle (W38): off/muted turn slower with roughly half the wave energy; talking keeps the full live level.
+  const moods={off:[.11,.013,.82],starting:[.7,.055,.85],listening:[.34,.045,1],talking:[.55,.12,1],muted:[.05,.007,.66],failed:[.04,.006,.6]};
   const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),stops=[[250,185,154],[214,140,214],[168,124,242],[96,120,255]];
   const wear={cool:[[128,222,214],[96,170,240],[110,120,250],[150,96,240]],warm:stops};
   const rgb01=s=>s.map(p=>p.map(v=>v/255));
   function orb2d(getCanvas,own){
     const paint=t=>{const s=own?wear[own]:stops,x=Math.min(.999,Math.max(0,t))*3,i=Math.floor(x);return mix(s[i],s[i+1],x-i);};
-    let turn=.6,t=0,now=[...moods.off],grey=0;
+    let turn=.6,t=0,now=[...moods.off],grey=0,form2=0,phase2=0,age2=0,lanePts=null,laneId2=null;
     return {draw(dt){
       const c=getCanvas();
       const [g,w,h]=fit(c);if(!g||!w||!h)return false;
       const feel=own?c.dataset.on?'talking':'listening':mood,s=Math.min(1,dt/1000),want=moods[feel]||moods.off,ease=Math.min(1,s*4);
       now=mix(now,want,ease);grey+=((feel==='muted'||feel==='failed'?1:0)-grey)*ease;
-      turn+=s*now[0];t+=s*(1.4+now[1]*34);
+      // The no-WebGL2 fallback morphs on the same schedule, swapping lanes at the sphere; voice orbs (!own) never morph.
+      if(!own&&hasLane()){
+        age2+=s;
+        if(age2>=MORPH[phase2][1]){age2=0;phase2=(phase2+1)%MORPH.length;
+          if(MORPH[phase2][0]===1){const id=nextMorphTrack();if(id&&id!==laneId2){const lane=laneFor(id,points.length);if(lane&&lane.x){lanePts=points.map((_,i)=>[lane.x[i%lane.x.length],(lane.y?lane.y[i%lane.y.length]:0)*2.4,lane.z[i%lane.z.length]]);laneId2=id;}}}}
+      }
+      const target2=!own&&lanePts?MORPH[phase2][0]:0;
+      form2+=Math.sign(target2-form2)*Math.min(s/2.2,Math.abs(target2-form2));
+      const e2=form2*form2*(3-2*form2),calm=1-e2*(1-.14); // track displacement damped to 14%, matching the shader
+      turn+=s*now[0]*(1-e2*.65);t+=s*(1.4+now[1]*34);
       const R=Math.min(w,h)*.4,cx=w/2,cy=h/2,ct=Math.cos(turn),st=Math.sin(turn);
       g.clearRect(0,0,w,h);
       const glow=g.createRadialGradient(cx,cy,R*.1,cx,cy,Math.min(w,h)/2);
       glow.addColorStop(0,`rgba(130,81,238,${.34*now[2]*(1-grey*.7)})`);glow.addColorStop(1,'rgba(130,81,238,0)');
       g.fillStyle=glow;g.fillRect(0,0,w,h);
-      for(const [x,y,z] of points){
+      for(let i=0;i<points.length;i++){
+        const [x,y,z]=points[i];
         const wave=1+now[1]*(Math.sin(y*5+t*2.1)+Math.sin(x*4-t*1.7)+Math.sin(z*6+t*1.3))/1.6;
-        const X=(x*ct+z*st)*wave,Z=(z*ct-x*st)*wave,Y=y*wave,near=(Z+1.3)/2.6,p=mix(paint((X-Y+1.5)/3),[150,150,170],grey*.85);
+        let X=(x*ct+z*st)*wave,Z=(z*ct-x*st)*wave,Y=y*wave;
+        if(lanePts&&e2>0){
+          const lp=lanePts[i],tw=1+(wave-1)*calm;
+          const TX=(lp[0]*ct+lp[2]*st)*tw,TZ=(lp[2]*ct-lp[0]*st)*tw,TY=lp[1]*tw;
+          X+=(TX-X)*e2;Y+=(TY-Y)*e2;Z+=(TZ-Z)*e2;
+        }
+        const near=(Z+1.3)/2.6,p=mix(paint((X-Y+1.5)/3),[150,150,170],grey*.85);
         g.fillStyle=`rgba(${p.map(Math.round)},${((.2+.8*near*near)*now[2]).toFixed(3)})`;
         g.beginPath();g.arc(cx+X*R,cy+Y*R,(.5+near*1.35)*Math.max(.8,R/110),0,7);g.fill();
       }
@@ -81,10 +109,11 @@ void main(){
   s=s*(1.+voice*.17+spring*.30+w.x*.022*grain)+w*.020*grain;
   float stray=smoothstep(.93,1.,seed.w)*(.5+.5*sin(t*(.2+seed.x*.3)+seed.z*30.));
   s*=1.+stray*.34;
-  vec3 c=lane; float wave=sin(lap.x*60.-t*3.2)*level*.007; c.y+=wave+spring*.012; c+=w*.0022*grain;
-  float drop=seed.z<.45?0.:pow((seed.z-.45)/.55,1.6); c.y=mix(c.y,-fall,drop);
-  c+=(seed.xyz-.5)*.012*grain*(1.-drop);
   float each=clamp(form*1.7-seed.x*.7,0.,1.); each=each*each*(3.-2.*each);
+  float calm=mix(1.,.14,each); // as the track forms, turbulence dies to 14% so the silhouette stays crisp; a living shimmer remains
+  vec3 c=lane; float wave=sin(lap.x*60.-t*6.)*level*.05; c.y+=(wave+spring*.05)*calm; c+=w*.0045*grain*calm;
+  float drop=seed.z<.45?0.:pow((seed.z-.45)/.55,1.6); c.y=mix(c.y,-fall,drop*calm);
+  c+=(seed.xyz-.5)*.012*grain*(1.-drop)*calm;
   vec3 p=mix(s,c,each); p+=vec3(w.y,abs(w.z),w.x)*sin(each*3.1416)*.35*(.3+seed.w);
   p=rx(tilt)*ry(turn)*p;
   float z=dist-p.z; vec2 q=p.xy*lens/z; gl_Position=vec4(q.x/aspect,q.y,0.,1.);
@@ -99,30 +128,36 @@ precision mediump float; in vec4 ink; in float soft; out vec4 o;
 void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.-soft,1.,r)); o=vec4(ink.rgb*a,a);}`;
   const GLATTR={alpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power',preserveDrawingBuffer:true};
   function James(canvas,{count=2400,circuit=null,hues=rgb01(stops),dpr=Math.min(2,devicePixelRatio||1)}={}){
-    let gl,prog,u,vao,buf,restoring=false;
+    let gl,prog,u,vao,buf,restoring=false,lane=circuit||null;
     const at={form:0,level:0,kick:99,turn:.6,tilt:.28,dist:3.5,focus:2.65,blur:.30,lens:2.35,grey:0,grain:1,fall:.13,strong:1.35,t:0};
     const hueFlat=new Float32Array(hues.flat());
     function onLost(e){e.preventDefault();gl=null;}
-    function compile(){
-      const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x;};
-      prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
-      if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+    // Home points and seeds regenerate from the same seed every build, so swapping lanes never reshuffles the sphere.
+    function build(){
       let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647,d=new Float32Array(count*12);
       for(let i=0;i<count;i++){
         const y=1-2*(i+.5)/count,q=Math.sqrt(1-y*y),a=i*2.399963;
         d.set([Math.cos(a)*q,y,Math.sin(a)*q],i*12);
-        if(circuit){
-          const f=i/count*circuit.x.length,j=Math.floor(f),n=(j+1)%circuit.x.length,at2=k=>circuit[k][j]+(circuit[k][n]-circuit[k][j])*(f-j);
+        if(lane){
+          const f=i/count*lane.x.length,j=Math.floor(f),n=(j+1)%lane.x.length,at2=k=>lane[k][j]+(lane[k][n]-lane[k][j])*(f-j);
           d.set([at2('x'),at2('y')*2.4,at2('z')],i*12+3);
-          d.set([i/count,circuit.b[j]],i*12+10);
+          d.set([i/count,lane.b?lane.b[j]:0],i*12+10);
         }else{
           d.set([Math.cos(a)*q,y,Math.sin(a)*q],i*12+3);
           d.set([i/count,0],i*12+10);
         }
         d.set([rnd(),rnd(),rnd(),rnd()],i*12+6);
       }
-      vao=gl.createVertexArray();gl.bindVertexArray(vao);buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);
+      return d;
+    }
+    function upload(){gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,build(),gl.STATIC_DRAW);}
+    function compile(){
+      const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x;};
+      prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+      if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+      vao=gl.createVertexArray();gl.bindVertexArray(vao);buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
       [[0,3,0],[1,3,12],[2,4,24],[3,2,40]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,48,o);});
+      upload();
       gl.useProgram(prog);u=Object.fromEntries('t form level kick turn tilt dist focus blur px aspect lens grey grain fall strong'.split(' ').map(n=>[n,gl.getUniformLocation(prog,n)]));
       u.hues=gl.getUniformLocation(prog,'hues');
       gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -156,17 +191,17 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
       try{gl.deleteBuffer(buf);gl.deleteVertexArray(vao);gl.deleteProgram(prog);gl.getExtension('WEBGL_lose_context')?.loseContext();}catch(_){}
       gl=null;
     }
-    return {at,draw,stop,start,kick(){at.kick=0;},step(dt){at.t+=dt;at.kick+=dt;},get live(){return!!gl&&!gl.isContextLost();}};
+    return {at,draw,stop,start,kick(){at.kick=0;},setLane(next){lane=next||null;if(gl&&!gl.isContextLost())upload();},step(dt){at.t+=dt;at.kick+=dt;},get live(){return!!gl&&!gl.isContextLost();}};
   }
 
   function orb(c0,own){
     let c=c0;
-    const circuit=!own&&typeof CIRCUIT!=='undefined'&&CIRCUIT?CIRCUIT:null;
     const hues=rgb01(own?wear[own]:stops),count=own?900:2400;
+    // Hero lane starts at the Nordschleife; later morphs swap lanes at the sphere (see below).
+    const circuit=!own?(capi?laneFor('nordschleife',count):legacyLane):null;
     // P107-04: Main orb morphs automatically and periodically through track shapes with varied timing (no hover tooltip or click-to-transform).
-    // Voice/personality orbs (!circuit) remain smoothly rotating spherical orbs.
-    const schedule=[[0,7.5],[1,6.5],[0,10.5],[1,7.0],[0,8.5],[1,6.0]];
-    let gpu=null,mode='pending',feelWas='',now=[...moods.off],grey=0,clock=0,waitTries=0,phaseIdx=0,phaseAge=0;
+    // Voice/personality orbs (!circuit) remain smoothly rotating spherical orbs and never morph (P105-02/26/27).
+    let gpu=null,mode='pending',feelWas='',now=[...moods.off],grey=0,clock=0,waitTries=0,phaseIdx=0,phaseAge=0,laneId=circuit?'nordschleife':null,laneData=circuit;
     // Swapping in a fresh <canvas> guarantees recovery when Chromium cannot restore a lost WebGL2 context (e.g. after WebView2 Park/Wake)
     // and guarantees a working 2D fallback (a canvas that once owned a webgl2 context can never obtain a 2d context).
     const replaceCanvas=()=>{
@@ -188,7 +223,7 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
           let ctx=null;try{ctx=c.getContext('webgl2',GLATTR);}catch(_){}
           // If the canvas is still holding a lost WebGL2 context from a prior Park/Wake, swap to a clean canvas right away in the real DOM.
           if(ctx&&ctx.isContextLost()&&replaceCanvas()){ctx=null;}
-          gpu=James(c,{count,circuit,hues});
+          gpu=James(c,{count,circuit:laneData||circuit,hues});
           mode=gpu.start()?'gpu':'wait';
           waitTries=0;
           if(mode!=='gpu'){
@@ -204,7 +239,7 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
           let probe=null;try{probe=c.getContext('webgl2',GLATTR);}catch(_){}
           if(!probe){gpu=null;replaceCanvas();mode='2d';}
           else if(waitTries>=4&&replaceCanvas()){
-            try{gpu=James(c,{count,circuit,hues});mode=gpu.start()?'gpu':'2d';}
+            try{gpu=James(c,{count,circuit:laneData||circuit,hues});mode=gpu.start()?'gpu':'2d';}
             catch(_){gpu=null;replaceCanvas();mode='2d';}
           }
           else return false;
@@ -214,7 +249,7 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
       if(!gpu)return false;
       if(!gpu.live&&!gpu.start()){
         if(replaceCanvas()){
-          try{gpu=James(c,{count,circuit,hues});if(!gpu.start()){gpu=null;replaceCanvas();mode='2d';return fallback.draw(dt);}}
+          try{gpu=James(c,{count,circuit:laneData||circuit,hues});if(!gpu.start()){gpu=null;replaceCanvas();mode='2d';return fallback.draw(dt);}}
           catch(_){gpu=null;replaceCanvas();mode='2d';return fallback.draw(dt);}
         }else return false;
       }
@@ -223,16 +258,23 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
       now=mix(now,want,ease);grey+=((feel==='muted'||feel==='failed'?1:0)-grey)*ease;clock+=s;
       if(circuit){
         phaseAge+=s;
-        if(phaseAge>=schedule[phaseIdx][1]){phaseAge=0;phaseIdx=(phaseIdx+1)%schedule.length;gpu.kick();}
+        if(phaseAge>=MORPH[phaseIdx][1]){
+          phaseAge=0;phaseIdx=(phaseIdx+1)%MORPH.length;gpu.kick();
+          // Swap lanes only while the particles are still on the sphere: the flight to the new track is clean, with no pop.
+          if(MORPH[phaseIdx][0]===1){
+            const id=nextMorphTrack();
+            if(id&&id!==laneId){const data=laneFor(id,count);if(data&&data.x){laneId=id;laneData=data;gpu.setLane?.(data);}}
+          }
+        }
       }
-      // Restore full smooth 3D orb rotation and automatic Home Nordschleife morph even when Windows desktop animations
+      // Restore full smooth 3D orb rotation and automatic circuit morph even when Windows desktop animations
       // (prefers-reduced-motion) are toggled off for sim-racing FPS (P105-02, P105-26, P107-04). Voice orbs (!circuit) remain rotating spheres.
-      const target=circuit?schedule[phaseIdx][0]:0;
+      const target=circuit?MORPH[phaseIdx][0]:0;
       const f=Math.max(0,Math.min(1,gpu.at.form+Math.sign(target-gpu.at.form)*Math.min(s/2.2,Math.abs(target-gpu.at.form))));
       const e=f*f*(3-2*f);
       gpu.at.form=f;gpu.at.dist=3.5-e*.95;gpu.at.focus=2.65-e*.45;gpu.at.tilt=.28+e*.2;
       gpu.at.turn+=s*(now[0]-e*.08);gpu.at.level=Math.min(1,now[1]/.12);gpu.at.grey=grey;gpu.at.strong=.75+.65*now[2];
-      gpu.at.grain=1;gpu.step(s);return gpu.draw();
+      gpu.at.grain=.55+.45*Math.min(1,now[1]/.12);gpu.step(s);return gpu.draw(); // calm at idle, full grain only as talking energy rises
     }};
     return item;
   }
@@ -269,5 +311,8 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
   const add=(c,made)=>{made.canvas=c;made.seen=!!c.isConnected;made.stale=x=>Math.abs(x.width/Math.min(2,devicePixelRatio||1)-x.clientWidth)>1||made.orb&&(made.mood!==mood||made.on!==x.dataset.on);things.add(made);return c;};
   const canvas=name=>{const c=document.createElement('canvas');c.className=name;c.setAttribute('aria-hidden','true');return c;};
   return {field:()=>{const c=canvas('field');return add(c,field(c));},orb:own=>{const c=canvas('orb');return add(c,orb(c,own));},feel:(m,d)=>{mood=m;driving=!!d;if(idle())halt();else kick();},
+    // Active track morphs repeat that circuit; null (or an unknown name) cycles every supported circuit, Nordschleife first.
+    setTrack:name=>{activeTrack=name==null||name===''?null:resolveTrack(name);return activeTrack;},
+    track:()=>activeTrack,
     rest,state:()=>({hidden,driving,looping,gpu:[...things].some(a=>a.live?.())})};
 })();
