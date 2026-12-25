@@ -12,27 +12,56 @@ body{
 }
 a{color:var(--violet2)}
 a:hover{color:#c4b0fb}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:2px solid var(--violet2);outline-offset:2px;border-radius:4px;
+}
 code{
   background:var(--violet-dim);border:1px solid var(--line);border-radius:6px;
-  padding:.05em .35em;font-size:.88em;color:#d6c8ff;
+  padding:.05em .35em;font-size:.88em;color:#d6c8ff;word-break:break-all;
 }
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:20;
+  background:var(--violet-dim);color:var(--text);padding:10px 16px;
+  border:1px solid var(--line);border-radius:0 0 10px 0;font-weight:600;
+}
+.skip:focus{left:0}
 
 /* ---------- sidebar ---------- */
 .sidebar{
-  position:fixed;inset:0 auto 0 0;width:272px;overflow-y:auto;
+  position:fixed;inset:0 auto 0 0;width:288px;overflow-y:auto;
   background:linear-gradient(180deg,#141022,#100b1b);
   border-right:1px solid var(--line);padding:26px 20px 32px;
 }
 .brand{font-size:19px;font-weight:700;letter-spacing:.2px;line-height:1.3}
 .brand span{color:var(--violet2)}
 .brand small{display:block;font-size:12.5px;font-weight:400;color:var(--faint);margin-top:4px}
-.sidebar nav{margin-top:26px;display:flex;flex-direction:column;gap:2px}
+.search{margin-top:20px}
+.search label{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:6px;
+}
+.search input{
+  width:100%;background:var(--panel);color:var(--text);
+  border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;font:inherit;font-size:14px;
+}
+.search input::placeholder{color:var(--faint)}
+.search-status{margin:6px 2px 0;font-size:12.5px;color:var(--faint);min-height:1em}
+.sidebar nav{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+.nav-group{
+  margin:18px 11px 4px;font-size:11.5px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);
+}
+.nav-group:first-child{margin-top:2px}
 .sidebar nav a{
   color:var(--soft);text-decoration:none;font-size:14.5px;
   padding:8px 11px;border-radius:9px;border-left:3px solid transparent;
 }
+.sidebar nav a.sub{font-size:13.5px;padding:5px 11px 5px 24px;color:var(--faint)}
 .sidebar nav a:hover{background:var(--panel2);color:var(--text)}
+.sidebar nav a.active{background:var(--violet-dim);color:var(--text);border-left-color:var(--violet)}
 .sidebar nav a .n{color:var(--violet2);font-weight:700;margin-right:8px;font-size:12.5px}
+.sidebar nav a.match-hidden{display:none}
 .sidebar .hold{
   margin-top:26px;background:var(--violet-dim);border:1px solid var(--line);
   border-radius:var(--radius);padding:13px 14px;font-size:13px;color:var(--soft);
@@ -41,17 +70,20 @@ code{
 .sidebar .hold a{font-weight:600}
 
 /* ---------- main ---------- */
-main{margin-left:272px;padding:38px 44px 80px;max-width:1020px}
+main{margin-left:288px;padding:38px 44px 80px;max-width:1040px}
 h1{font-size:34px;line-height:1.2;margin:0 0 8px}
 h1 .thin{color:var(--violet2)}
-.lede{color:var(--soft);font-size:17.5px;margin:0 0 30px;max-width:760px}
+.lede{color:var(--soft);font-size:17.5px;margin:0 0 30px;max-width:780px}
 section{padding:26px 0 8px;border-top:1px solid var(--line);scroll-margin-top:16px}
 section:first-of-type{border-top:none;padding-top:4px}
+section.is-hidden{display:none}
 h2{font-size:24px;margin:0 0 6px}
 h2 .n{color:var(--violet2);font-size:15px;vertical-align:middle;margin-right:6px}
-h3{font-size:17px;margin:24px 0 6px;color:#ddd2f5}
+h3{font-size:17px;margin:24px 0 6px;color:#ddd2f5;scroll-margin-top:16px}
+h4{font-size:15px;margin:18px 0 4px;color:#cfc2ee}
 p{margin:8px 0;color:var(--soft)}
-p strong, li strong{color:var(--text)}
+p strong,li strong{color:var(--text)}
+p.note{font-size:14px;color:var(--faint)}
 ul,ol{color:var(--soft);margin:8px 0;padding-left:22px}
 li{margin:5px 0}
 .step li::marker{color:var(--violet2);font-weight:700}
@@ -65,11 +97,33 @@ li{margin:5px 0}
 .notice{border-left:4px solid var(--violet);background:var(--violet-dim)}
 .notice p{color:#d9cffb}
 
+.simcard{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:6px 19px 14px;margin:16px 0;scroll-margin-top:16px;
+}
+.simcard h3{margin-top:14px}
+.simcard .honest{
+  border-top:1px dashed var(--line);padding-top:10px;font-size:14.5px;
+}
+
+.tablewrap{overflow-x:auto;margin:14px 0;-webkit-overflow-scrolling:touch}
+.tablewrap table{margin:0}
 table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
 th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 th{background:var(--panel2);color:var(--text);font-weight:600}
 td{color:var(--soft)}
-td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+td:first-child{color:var(--text);font-weight:600}
+table td:first-child code{color:#d6c8ff}
+
+details.faq{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 18px;margin:12px 0;
+}
+details.faq summary{
+  cursor:pointer;font-weight:700;color:var(--text);font-size:15.5px;
+}
+details.faq summary:hover{color:var(--violet2)}
+details.faq[open] summary{margin-bottom:6px}
 
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .pill{
@@ -83,10 +137,17 @@ footer{margin-top:54px;color:var(--faint);font-size:13.5px;border-top:1px solid 
 /* ---------- responsive ---------- */
 @media (max-width:860px){
   .sidebar{position:static;width:auto;inset:auto;border-right:none;border-bottom:1px solid var(--line);padding:20px}
-  .sidebar nav{flex-direction:row;flex-wrap:wrap;margin-top:16px}
-  .sidebar nav a{border:1px solid var(--line);border-left:1px solid var(--line);background:var(--panel)}
+  .sidebar nav{flex-direction:row;flex-wrap:wrap;margin-top:16px;gap:6px}
+  .nav-group{flex-basis:100%;margin:12px 4px 2px}
+  .sidebar nav a{border:1px solid var(--line);background:var(--panel)}
+  .sidebar nav a.sub{padding:8px 11px;font-size:13.5px}
+  .sidebar nav a.active{border-left-color:var(--violet)}
   .sidebar .hold{margin-top:16px}
-  main{margin-left:0;padding:26px 20px 60px}
+  main{margin-left:0;padding:26px 18px 60px}
   h1{font-size:27px}
+  .tablewrap{margin-left:-2px;margin-right:-2px}
   td:first-child{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
 }
