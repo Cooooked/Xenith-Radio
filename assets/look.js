@@ -69,8 +69,8 @@ const look=(()=>{
       }
       const target2=!own&&lanePts?MORPH[phase2][0]:0;
       form2+=Math.sign(target2-form2)*Math.min(s/2.2,Math.abs(target2-form2));
-      const e2=form2*form2*(3-2*form2),calm=1-e2*(1-.14); // track displacement damped to 14%, matching the shader
-      turn+=s*now[0]*(1-e2*.65);t+=s*(1.4+now[1]*34);
+      const e2=form2*form2*(3-2*form2),calm=1-e2*(1-.30); // track displacement damped to 30% (mix(1.0,0.30,each) in the shader): crisp silhouette, gentle living shimmer
+      turn+=s*(now[0]+e2*Math.max(0,.16-now[0]));t+=s*(1.4+now[1]*34); // morphed: continuous orbital turn at the 0.16 floor (Math.max(now[0],0.16) at full form), so elevation and braking zones keep rotating slowly in 3D
       const R=Math.min(w,h)*.4,cx=w/2,cy=h/2,ct=Math.cos(turn),st=Math.sin(turn);
       g.clearRect(0,0,w,h);
       const glow=g.createRadialGradient(cx,cy,R*.1,cx,cy,Math.min(w,h)/2);
@@ -110,8 +110,8 @@ void main(){
   float stray=smoothstep(.93,1.,seed.w)*(.5+.5*sin(t*(.2+seed.x*.3)+seed.z*30.));
   s*=1.+stray*.34;
   float each=clamp(form*1.7-seed.x*.7,0.,1.); each=each*each*(3.-2.*each);
-  float calm=mix(1.,.14,each); // as the track forms, turbulence dies to 14% so the silhouette stays crisp; a living shimmer remains
-  vec3 c=lane; float wave=sin(lap.x*60.-t*6.)*level*.05; c.y+=(wave+spring*.05)*calm; c+=w*.0045*grain*calm;
+  float calm=mix(1.,.30,each); // as the track forms, turbulence settles to 30% (mix(1.0,0.30,each)): silhouette stays crisp while a subtle living shimmer remains
+  vec3 c=lane; float wave=sin(lap.x*60.-t*6.)*level*.022; c.y+=(wave+spring*.05)*calm; c+=w*.0045*grain*calm;
   float drop=seed.z<.45?0.:pow((seed.z-.45)/.55,1.6); c.y=mix(c.y,-fall,drop*calm);
   c+=(seed.xyz-.5)*.012*grain*(1.-drop)*calm;
   vec3 p=mix(s,c,each); p+=vec3(w.y,abs(w.z),w.x)*sin(each*3.1416)*.35*(.3+seed.w);
@@ -273,7 +273,8 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
       const f=Math.max(0,Math.min(1,gpu.at.form+Math.sign(target-gpu.at.form)*Math.min(s/2.2,Math.abs(target-gpu.at.form))));
       const e=f*f*(3-2*f);
       gpu.at.form=f;gpu.at.dist=3.5-e*.95;gpu.at.focus=2.65-e*.45;gpu.at.tilt=.28+e*.2;
-      gpu.at.turn+=s*(now[0]-e*.08);gpu.at.level=Math.min(1,now[1]/.12);gpu.at.grey=grey;gpu.at.strong=.75+.65*now[2];
+      gpu.at.turn+=s*(now[0]+e*Math.max(0,.16-now[0])); // morphed: turn floor of 0.16 rad/s (Math.max(now[0],0.16) at full form) so the track keeps its graceful continuous 3D orbital rotation instead of going static at calm idle
+      gpu.at.level=Math.min(1,now[1]/.12);gpu.at.grey=grey;gpu.at.strong=.75+.65*now[2];
       gpu.at.grain=.55+.45*Math.min(1,now[1]/.12);gpu.step(s);return gpu.draw(); // calm at idle, full grain only as talking energy rises
     }};
     return item;

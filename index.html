@@ -16,31 +16,41 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=p109">
+<link rel="stylesheet" href="assets/site.css?v=p116">
 <script src="assets/nav.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
 <header>
-  <a class="mark" href="#main"><svg aria-hidden="true"><use href="#mark"/></svg>Xenith Radio</a>
-  <a class="pill" href="account.html">Closed Alpha</a>
+  <a class="mark" href="#main" aria-label="Xenith Radio home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith<span class="mark-radio"> Radio</span></span></a>
+  <div class="top-controls">
+    <div class="seg" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang-btn="es" aria-pressed="false">ES</button>
+    </div>
+    <div class="seg" role="group" aria-label="Race engineer persona">
+      <button type="button" data-persona-btn="male" aria-pressed="true" title="James &amp; Paul" aria-label="James and Paul">♂</button>
+      <button type="button" data-persona-btn="female" aria-pressed="false" title="Jamie &amp; Pauline" aria-label="Jamie and Pauline">♀</button>
+    </div>
+  </div>
+  <a class="pill" href="account.html" data-i18n="navSignIn">Sign in</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
   <nav id="nav" aria-label="Main">
-    <a href="#laps">Lap analysis</a>
-    <a href="#app">The app</a>
-    <a href="#data">Your data</a>
-    <a href="#need">What you need</a>
-    <a href="account.html">Account</a>
+    <a href="#laps" data-i18n="navLaps">Lap analysis</a>
+    <a href="#app" data-i18n="navApp">The app</a>
+    <a href="#data" data-i18n="navData">Your data</a>
+    <a href="#need" data-i18n="navNeed">What you need</a>
+    <a href="account.html" data-i18n="navAccount">My Account</a>
   </nav>
 </header>
 <main id="main">
 <div class="hero" id="hero">
   <div>
-    <h1>A race engineer you can talk to</h1>
-    <p class="lead">Paul (your live Crew Chief &amp; spotter) and full personal lap telemetry are free forever. Add James, your conversational AI race engineer — who talks fluently in English, Spanish, German, French, Portuguese, Japanese, Korean, Chinese and many more languages — with an instant 7-day card-free trial.</p>
-    <p class="go"><a class="pill" href="account.html">Closed Alpha access</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
-    <p class="small">For Windows &amp; iRacing. Free Paul Crew Chief &amp; telemetry need no card. Optional 7-day card-free James trial starts inside the app. App menus are localized in 11 languages, with recorded live spotter callsets in English and Spanish.</p>
+    <h1 data-i18n="heroH1">A race engineer you can talk to</h1>
+    <p class="lead" data-i18n="heroLead">Paul (your live Crew Chief &amp; spotter) and full personal lap telemetry are free forever. Add James, your conversational AI race engineer — who talks fluently in English, Spanish, German, French, Portuguese, Japanese, Korean, Chinese and many more languages — with an instant 7-day card-free trial.</p>
+    <p class="go"><a class="pill" href="account.html" data-i18n="ctaAlpha">Closed Alpha access</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
+    <p class="small" data-i18n="heroSmall">For Windows &amp; iRacing. Free Paul Crew Chief &amp; telemetry need no card. Optional 7-day card-free James trial starts inside the app. App menus are localized in 11 languages, with recorded live spotter callsets in English and Spanish.</p>
   </div>
   <div class="stage"><div class="screen"><div id="james"></div>
     <div class="said" id="said" aria-live="polite"><p class="you">Where am I losing time?</p><p>Most of it goes at Ascari, three tenths a lap. You usually brake 14 metres earlier there than on your best lap.</p></div>
@@ -83,8 +93,37 @@
     <div><h3>Live crew chief &amp; spotter</h3><p>Car left, car right, clear, flags, pit limiter, fuel and strategy — all from iRacing’s live telemetry, with customisable personality and call frequency.</p></div>
     <div><h3>Records your laps &amp; imports Garage 61</h3><p>Recording starts when you get in the car and stops when you get out. Drop a Garage 61 CSV to compare reference laps against your own.</p></div>
     <div><h3>Talk in your language</h3><p>Speak or type naturally across dozens of languages with fluent conversational voice and text. App interface menus ship in 11 languages, with recorded race-spotter packs in English and Spanish.</p></div>
-    <div><h3>ChatGPT gets smarter? So do I.</h3><p>Xenith Radio is built directly on OpenAI’s frontier language models — and engineered for fast upgrades. As OpenAI releases smarter generations, James moves up with them.</p></div>
     <div><h3>Plays your music</h3><p>Ask for a song or a playlist without leaving the car.</p></div>
+    <div><h3>Free Paul, free telemetry</h3><p>Paul (Crew Chief &amp; spotter) and personal lap telemetry are free forever with no card. James starts with an instant 7-day card-free trial inside the app.</p></div>
+  </div>
+</section>
+
+<section class="frontier" id="frontier">
+  <h2><span data-i18n="frontierH1">ChatGPT gets smarter?</span> <span class="accent" data-i18n="frontierH2">So do I.</span></h2>
+  <p class="promise" data-i18n="frontierP">Xenith Radio is built directly on OpenAI’s frontier language models — and engineered for fast upgrades. As OpenAI releases smarter generations, James moves up with them: better reasoning over your laps, steadier answers beside you, and the same voice you already talk to. No new app to learn. Your race engineer simply gets better at the job.</p>
+  <div class="frontier-points">
+    <div><h3 data-i18n="fp1H">Frontier first</h3><p data-i18n="fp1P">Built on OpenAI’s newest language models and engineered to adopt each new generation as it arrives — that is the architecture, not an afterthought.</p></div>
+    <div><h3 data-i18n="fp2H">Your engineer evolves</h3><p data-i18n="fp2P">Smarter models mean sharper answers from the same live data James already reads — your laps, fuel, tyres and traffic. Same co-driver, clearer thinking.</p></div>
+    <div><h3 data-i18n="fp3H">Nothing to relearn</h3><p data-i18n="fp3P">You keep talking exactly as you do now. The upgrade happens on our side, and James just gets smarter beside you.</p></div>
+  </div>
+</section>
+
+<section id="meet">
+  <h2 class="top" data-i18n="meetH">Meet Paul</h2>
+  <div class="meet-grid">
+    <div>
+      <p class="lead" data-i18n="meetLead">Your free standalone Crew Chief. Paul calls traffic, flags, gaps, fuel and the pit lane from live telemetry — car left, car right, clear — in English and Spanish, with no account and no card. Paul is free forever. James is the optional conversational extra on top.</p>
+    </div>
+    <div class="sample-card">
+      <h3>Try a line or three</h3>
+      <div class="sample-lines">
+        <button class="sample-btn" type="button" data-line="Left… clear." aria-pressed="false"><span class="play" aria-hidden="true">▶</span>Left… clear.</button>
+        <button class="sample-btn" type="button" data-line="Green, green, green!" aria-pressed="false"><span class="play" aria-hidden="true">▶</span>Green, green, green!</button>
+        <button class="sample-btn" type="button" data-line="Radio check." aria-pressed="false"><span class="play" aria-hidden="true">▶</span>Radio check.</button>
+      </div>
+      <p class="meet-said" id="meet-said" aria-live="polite"><b>Paul</b>: press a line to hear it.</p>
+      <p class="small" data-i18n="meetNote">Pressed a line? That is your browser’s voice reading the call. In Xenith Radio, Paul’s calls follow your live session as it happens.</p>
+    </div>
   </div>
 </section>
 
@@ -110,6 +149,12 @@
     <div><h3>Le Mans Ultimate (LMU)</h3><p>Live rF2 Shared Memory Map Plugin telemetry including Hypercar virtual energy/hybrid state, fuel, tyres, dent damage, scoring gaps, left/right spotter projection, Paul Crew Chief answers, and lap recording. Requires the rF2 shared-memory plugin; automated pit-menu macros are intentionally not used.</p></div>
     <div><h3>Assetto Corsa EVO</h3><p>Early-Access shared-memory telemetry (speed, RPM, gear, fuel, lap timing) and local lap recording, with honest null handling for Early-Access channels not yet populated by the sim. Spotter coordinates and pit controls expand as Kunos’s SDK matures.</p></div>
   </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <h2 class="top" data-i18n="reviewsH">What drivers say</h2>
+  <p class="lead" data-i18n="reviewsLead">Real feedback from real drivers, published with their permission. Nothing here is bought or invented — and if there are no approved reviews yet, this section says so plainly.</p>
+  <div id="reviews-list" data-no-swap aria-live="polite"></div>
 </section>
 
 <section class="now" id="need">
@@ -141,12 +186,52 @@
   <div class="pan" id="pan" tabindex="0"><img id="vimg" alt=""></div>
 </dialog>
 <footer>
-  <p>Xenith Radio is made in Australia. James is an AI and can be wrong.</p>
-  <p>Independent software. Not affiliated with or endorsed by iRacing, OpenAI or any car maker or circuit named here.</p>
-  <p><a href="privacy.html">Privacy</a>. Set in <a href="assets/inter-LICENSE.txt">Inter</a>. No cookies and no trackers.</p>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="mark" href="index.html" aria-label="Xenith Radio home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith<span class="mark-radio"> Radio</span></span></a>
+      <p data-i18n="footTagline">Free Paul Crew Chief and lap telemetry forever — James joins whenever you are ready.</p>
+    </div>
+    <nav aria-label="Product">
+      <h3 data-i18n="footProduct">Product</h3>
+      <ul>
+        <li><a href="index.html#does" data-i18n="footFeatures">Features</a></li>
+        <li><a href="index.html#meet" data-i18n="footMeet">Meet Paul</a></li>
+        <li><a href="index.html#sims" data-i18n="footSims">Supported Sims</a></li>
+        <li><a href="index.html#need" data-i18n="footPricing">Pricing &amp; Trial</a></li>
+        <li><a href="account.html" data-i18n="navAccount">My Account</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Supported sims">
+      <h3 data-i18n="footSims">Supported Sims</h3>
+      <ul>
+        <li><a href="index.html#sims">iRacing</a></li>
+        <li><a href="index.html#sims">Assetto Corsa Competizione</a></li>
+        <li><a href="index.html#sims">Le Mans Ultimate</a></li>
+        <li><a href="index.html#sims">Assetto Corsa EVO</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Help">
+      <h3 data-i18n="footHelp">Help</h3>
+      <ul>
+        <li><a href="account.html" data-i18n="footSignInAccount">Sign In &amp; Account</a></li>
+        <li><a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a></li>
+        <li><a href="terms.html" data-i18n="footTerms">Terms of Service</a></li>
+        <li><a href="cookies.html" data-i18n="footCookies">Cookie Policy</a></li>
+        <li><a href="mailto:support@xenithradio.com">support@xenithradio.com</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-legal">
+    <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
+    <a href="terms.html" data-i18n="footTerms">Terms of Service</a>
+    <a href="cookies.html" data-i18n="footCookies">Cookie Policy</a>
+    <button type="button" data-cookie-settings data-i18n="footSettings">Cookie Settings</button>
+    <span class="copyright">© 2026 Xenith Radio. Made in Australia.</span>
+  </div>
+  <p class="footer-fine">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in <a href="assets/inter-LICENSE.txt">Inter</a>. Essential storage only — no ad trackers.</p>
 </footer>
 <script src="assets/circuit.js?v=p112"></script>
-<script src="assets/look.js?v=p111"></script>
-<script src="assets/site.js"></script>
+<script src="assets/look.js?v=p116"></script>
+<script src="assets/site.js?v=p116"></script>
 </body>
 </html>

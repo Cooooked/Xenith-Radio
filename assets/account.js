@@ -42,6 +42,8 @@
     $('acct-home').hidden = true;
     $('code-form').hidden = true;
     $('email-form').hidden = false;
+    const hint = $('review-hint');
+    if (hint) hint.textContent = 'Sign in above with your email code (or Google when it is connected), then tell us what Xenith Radio is like to drive with. Reviews appear on the home page once approved.';
   }
 
   async function loadAccount() {
@@ -54,12 +56,15 @@
       try { currentOffer = await api('/v1/offer', { pc: null }, true); } catch {}
     }
     renderAccount(currentAccount, currentOffer);
+    document.dispatchEvent(new Event('xenith:prefs'));
   }
 
   function renderAccount(a, offer) {
     $('acct-auth').hidden = true;
     $('acct-home').hidden = false;
     $('acct-email').textContent = a.email || session?.email || '';
+    const hint = $('review-hint');
+    if (hint) hint.textContent = `Signed in as ${a.email || session?.email || 'a Xenith driver'} — tell us what Xenith Radio is like to drive with. Your review appears on the home page once approved.`;
     const cardFreeTrial = a.cardFreeTrial ?? (a.stage === 'trialing' && !a.renews && !a.cancelled && !a.tester && !a.guest);
     const hasPortal = a.hasBillingPortal ?? (a.sells && !cardFreeTrial && !a.tester && !a.guest);
 
@@ -264,6 +269,81 @@
     showAuth();
   };
 
+  // Continue with Google (W49): ask the server which providers are configured. Enabled ->
+  // redirect to the web sign-in begin endpoint; not yet configured -> honest plain-English note,
+  // never a dead error page.
+  let googleEnabled = false;
+  async function loadGoogleProvider() {
+    try {
+      const d = await api('/v1/auth/providers');
+      googleEnabled = d?.google === true || d?.google?.enabled === true
+        || (Array.isArray(d?.providers) && d.providers.includes('google'))
+        || d?.providers?.google === true || d?.providers?.google?.enabled === true
+        || (Array.isArray(d) && d.includes('google'));
+    } catch { googleEnabled = false; }
+    const note = $('google-note');
+    if (note) note.hidden = googleEnabled;
+  }
+  const googleBtn = $('google-signin');
+  if (googleBtn) googleBtn.onclick = () => {
+    if (googleEnabled) {
+      const ret = encodeURIComponent(location.origin + location.pathname);
+      location.href = API + '/signin/web/begin?return=' + ret;
+    } else {
+      const note = $('google-note');
+      if (note) note.hidden = false;
+      $('auth-err').textContent = '';
+    }
+  };
+  loadGoogleProvider();
+
+  // Google web return (W49): #web_code=... in the URL fragment -> exchange it for a bearer
+  // session, then clear the hash so the one-time code never lingers in the address bar.
+  async function exchangeWebCode() {
+    let code = null;
+    try { code = new URLSearchParams(location.hash.replace(/^#/, '')).get('web_code'); } catch {}
+    if (!code) return false;
+    history.replaceState(null, '', location.pathname + location.search);
+    try {
+      const tok = await api('/v1/auth/web-exchange', { code });
+      saveSession({ access: tok.access || tok.token, refresh: tok.refresh || null, email: tok.email || tok.account?.email || '' });
+      return true;
+    } catch (err) {
+      $('auth-err').textContent = err.message || 'That sign-in link had expired. Use your email code below instead.';
+      return false;
+    }
+  }
+
+  // Leave a review (#review, W49): signed-in drivers post real feedback; it renders on the
+  // home page once approved. No fake ratings are ever shown state-side.
+  const reviewForm = $('review-form');
+  if (reviewForm) reviewForm.onsubmit = async e => {
+    e.preventDefault();
+    const rating = Number($('review-rating').value);
+    const text = $('review-text').value.trim();
+    const tag = $('review-tag').value.trim();
+    $('review-err').textContent = '';
+    $('review-done').textContent = '';
+    if (!session?.access) {
+      $('review-err').textContent = 'Sign in above first — reviews are posted from your Xenith Radio account, so we know they come from a real driver.';
+      $('acct-auth').scrollIntoView({ block: 'start' });
+      return;
+    }
+    if (!rating || rating < 1 || rating > 5) { $('review-err').textContent = 'Choose a star rating first.'; $('review-rating').focus(); return; }
+    if (!text) { $('review-err').textContent = 'Write a few words about your drive.'; $('review-text').focus(); return; }
+    $('review-submit').disabled = true; $('review-submit').textContent = 'Posting…';
+    try {
+      await api('/v1/reviews', { rating, text, tag: tag || undefined }, true);
+      reviewForm.reset();
+      $('review-done').textContent = 'Thank you — your review has been sent and will appear on the home page once approved.';
+    } catch (err) {
+      $('review-err').textContent = err.message;
+    } finally {
+      $('review-submit').disabled = false; $('review-submit').textContent = 'Post review';
+      document.dispatchEvent(new Event('xenith:prefs'));
+    }
+  };
+
   // Privacy-preserving download click beacon (P107-05)
   (() => {
     const qs = new URLSearchParams(location.search);
@@ -273,15 +353,19 @@
     let lastAt = 0;
     for (const a of document.querySelectorAll('a[download],a[href*="Xenith-Radio-Setup.exe"]')) {
       a.addEventListener('click', () => {
+        try { if (localStorage.getItem('xenith_cookie_consent') === 'rejected') return; } catch {}
         const now = Date.now(); if (now - lastAt < 1500) return; lastAt = now;
         try { fetch(API + '/v1/events/download', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitorId: vid(), release: '0.8.0-preview.109', page: location.pathname || '/account.html', qaTest: isQa() }), keepalive: true }).catch(() => {}); } catch {}
       });
     }
   })();
 
-  if (session?.access) {
-    loadAccount().catch(() => { saveSession(null); showAuth(); });
-  } else {
-    showAuth();
-  }
+  (async () => {
+    await exchangeWebCode();
+    if (session?.access) {
+      loadAccount().catch(() => { saveSession(null); showAuth(); });
+    } else {
+      showAuth();
+    }
+  })();
 })();
