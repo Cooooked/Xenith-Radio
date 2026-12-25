@@ -60,3 +60,30 @@ hear.onclick=async()=>{
   try{await clip.play();}catch(e){if(e.name!=='AbortError'){quiet();said.append(line('The recording didn’t load. Try again in a moment.','from'));}}
 };
 clip.addEventListener('pause',quiet);clip.addEventListener('ended',quiet);
+
+// Privacy-preserving download CTA click tracking (P107-05): non-blocking, anonymous first-party browser ID, isolated QA path (?qa=1).
+(()=>{
+  const API='https://xenith-radio-beta.azurewebsites.net';
+  const RELEASE='0.8.0-preview.109';
+  const qs=new URLSearchParams(location.search);
+  if(qs.get('qa')==='1')try{localStorage.setItem('xenith_qa_test','1');}catch{}
+  else if(qs.get('qa')==='0')try{localStorage.removeItem('xenith_qa_test');}catch{}
+  const isQa=()=>{try{return qs.get('qa')==='1'||localStorage.getItem('xenith_qa_test')==='1';}catch{return qs.get('qa')==='1';}};
+  const visitor=()=>{
+    try{
+      let id=localStorage.getItem('xenith_dl_vid');
+      if(!id){id=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem('xenith_dl_vid',id);}
+      return id;
+    }catch{return '';}
+  };
+  let lastAt=0;
+  for(const a of document.querySelectorAll('a[download],a[href*="Xenith-Radio-Setup.exe"]')){
+    a.addEventListener('click',()=>{
+      const now=Date.now();
+      if(now-lastAt<1500)return;
+      lastAt=now;
+      const body=JSON.stringify({visitorId:visitor(),release:RELEASE,page:location.pathname||'/',qaTest:isQa()});
+      try{fetch(API+'/v1/events/download',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true}).catch(()=>{});}catch{}
+    });
+  }
+})();

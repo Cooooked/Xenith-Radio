@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://xenith-radio-beta.azurewebsites.net http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
+<title>Your Account — Xenith Radio</title>
+<meta name="description" content="Manage your Xenith Radio account, 7-day card-free James trial, weekly allowance, and optional subscription.">
+<meta name="theme-color" content="#f0f0f0">
+<link rel="canonical" href="https://xenithradio.com/account.html">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=p109">
+<script src="assets/nav.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
+<header>
+  <a class="mark" href="./"><svg aria-hidden="true"><use href="#mark"/></svg>Xenith Radio</a>
+  <a class="pill" data-dl="header" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p109/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
+  <nav id="nav" aria-label="Main">
+    <a href="./#laps">Lap analysis</a>
+    <a href="./#app">The app</a>
+    <a href="./#data">Your data</a>
+    <a href="./#need">What you need</a>
+    <a href="account.html" aria-current="page">Account</a>
+  </nav>
+</header>
+<main id="main" class="narrow" data-api="https://xenith-radio-beta.azurewebsites.net">
+  <section class="flow-card" id="acct-auth">
+    <span class="badge-price">Xenith Radio Account</span>
+    <h1>Account &amp; subscription</h1>
+    <p>Sign in with your email to check your 7-day card-free James trial, weekly allowance, or manage a subscription. Paul (Crew Chief) and local lap analysis stay free either way.</p>
+    <form id="email-form" novalidate>
+      <div class="field">
+        <label for="email">Your email address</label>
+        <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="driver@example.com" required>
+      </div>
+      <p class="wrong" id="auth-err" role="alert"></p>
+      <p class="go"><button class="pill" id="send-code" type="submit">Email me a sign-in code</button></p>
+    </form>
+    <form id="code-form" hidden novalidate>
+      <p id="code-sent"></p>
+      <div class="field">
+        <label for="code">6-digit code</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required>
+      </div>
+      <p class="wrong" id="code-err" role="alert"></p>
+      <p class="go">
+        <button class="pill" id="verify-code" type="submit">Continue</button>
+        <button class="pill quiet" id="change-email" type="button">Use another email</button>
+      </p>
+    </form>
+    <p class="flow-note">No password needed. Signing in starts nothing and charges nothing.</p>
+  </section>
+
+  <section class="flow-card" id="acct-home" hidden>
+    <div class="flow-meta">
+      <span>Signed in as <b id="acct-email"></b></span>
+      <button class="flow-link" id="acct-signout" type="button">Sign out</button>
+    </div>
+    <span class="badge-tester" id="acct-badge">Account</span>
+    <h1 id="acct-heading">Your James status</h1>
+    <p id="acct-summary"></p>
+
+    <div class="acct-meter-box" id="acct-meter-box" hidden>
+      <div class="acct-meter-row">
+        <b id="acct-used-label">0% of this week used</b>
+        <span class="flow-note" id="acct-reset-label"></span>
+      </div>
+      <div class="acct-meter" role="meter" aria-label="Weekly allowance used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="acct-meter-bar">
+        <i id="acct-meter-fill"></i>
+      </div>
+      <p class="flow-note" id="acct-text-budget"></p>
+    </div>
+
+    <div class="acct-panel" id="acct-tester-box" hidden>
+      <span class="badge-tester">Closed Alpha Private Tester — Card-Free</span>
+      <h2>Activate your closed-alpha access</h2>
+      <p id="acct-tester-copy"></p>
+      <p class="go"><button class="pill" id="acct-activate-tester" type="button">Activate free closed-alpha access</button></p>
+    </div>
+
+    <div class="acct-panel" id="acct-subscribe-box" hidden>
+      <span class="badge-price" id="acct-offer-badge">Optional subscription</span>
+      <h2 id="acct-offer-heading">Subscribe to keep James</h2>
+      <ul class="flow-terms" id="acct-offer-terms"></ul>
+      <p class="flow-note" id="acct-methods-note"></p>
+      <p class="go">
+        <button class="pill" id="acct-checkout" type="button">Subscribe with Stripe</button>
+      </p>
+    </div>
+
+    <p class="wrong" id="acct-err" role="alert"></p>
+    <p class="go" id="acct-actions">
+      <button class="pill quiet" id="acct-portal" type="button" hidden>Receipts &amp; payment method</button>
+      <button class="pill quiet" id="acct-cancel" type="button" hidden>Cancel subscription</button>
+      <button class="pill" id="acct-resume" type="button" hidden>Keep my subscription</button>
+      <button class="pill quiet" id="acct-refresh" type="button">Refresh status</button>
+      <a class="pill quiet" data-dl="account" id="acct-download" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p109/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download for Windows</a>
+    </p>
+    <p class="flow-note">Paul (live Crew Chief &amp; spotter) and personal lap telemetry stay free forever inside Xenith Radio.</p>
+  </section>
+</main>
+<footer>
+  <p>Xenith Radio is made in Australia. James is an AI and can be wrong.</p>
+  <p>Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here.</p>
+  <p><a href="privacy.html">Privacy</a> · <a href="./">Home</a>. Set in <a href="assets/inter-LICENSE.txt">Inter</a>. No cookies and no trackers.</p>
+</footer>
+<script src="assets/account.js?v=p109"></script>
+</body>
+</html>

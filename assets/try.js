@@ -2,9 +2,17 @@
 (() => {
   const $ = id => document.getElementById(id);
   const main = $('main');
-  const API = main.dataset.api.replace(/\/+$/, '');
+  const params = new URLSearchParams(location.search);
+  const apiOverride = params.get('api');
+  const isSafeApi = u => {
+    try {
+      const a = new URL(u);
+      return a.protocol === 'https:' || (a.protocol === 'http:' && (a.hostname === '127.0.0.1' || a.hostname === 'localhost'));
+    } catch { return false; }
+  };
+  const API = (apiOverride && isSafeApi(apiOverride) ? apiOverride : main.dataset.api).replace(/\/+$/, '');
   const KEY = 'xenith-web-session-v1';
-  const LOCAL_DL = 'https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe';
+  const LOCAL_DL = 'https://github.com/Cooooked/Xenith-Radio/releases/download/p109/Xenith-Radio-Setup.exe';
 
   let session = null;
   try { session = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch {}
@@ -80,7 +88,7 @@
       ? `${canCardFree ? '7-day card-free trial · ' : ''}Closed alpha test price ${offer.price}/month (target ${offer.targetPrice || 'US$14.99'}/month)`
       : `${canCardFree ? '7-day card-free trial · ' : ''}${offer.price}/${offer.every}`;
     $('public-badge').textContent = badge;
-    $('public-heading').textContent = canCardFree ? 'Start your 7-day card-free James trial in the app' : 'Subscribe to James';
+    $('public-heading').textContent = canCardFree ? 'Start your 7-day card-free James trial' : 'Subscribe to James';
     $('public-note').hidden = !offer.note;
     $('public-note').textContent = offer.note || '';
     $('public-terms').replaceChildren(...(offer.say || []).map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
@@ -107,9 +115,16 @@
       : acct.stage === 'trialing' && !acct.renews
         ? `Your 7-day card-free James trial is active until ${fmtDate(acct.ends)}. Nothing is charged when it ends.`
         : `Your ${acct.title || 'Xenith Driver'} plan is active until ${fmtDate(acct.ends)}. Sign into the desktop app with this email and press Start James.`;
+    let appInfo = null;
+    try { appInfo = await api('/v1/app', undefined, false); } catch {}
     const btn = $('dl-button');
-    btn.href = LOCAL_DL;
-    $('dl-meta').textContent = 'Latest preview build: 0.8.0-preview.108 - Windows 10/11 (64-bit).';
+    if (appInfo?.download) {
+      btn.href = appInfo.download;
+      $('dl-meta').textContent = `Latest Windows build: ${appInfo.preview || appInfo.version} (${(appInfo.size / 1048576).toFixed(1)} MB) · SHA-256 verified.`;
+    } else {
+      btn.href = LOCAL_DL;
+      $('dl-meta').textContent = `Latest preview build: ${appInfo?.preview || appInfo?.version || '0.8.0-preview.108'} · Windows 10/11 (64-bit).`;
+    }
     setStep(3);
   }
 
@@ -174,7 +189,19 @@
   };
 
   // Step 2b: Card-free 7-day James trial (P105-34 — zero card/checkout redirect)
-  $('start-free-trial').onclick = () => { location.href = LOCAL_DL; };
+  $('start-free-trial').onclick = async () => {
+    $('public-err').textContent = '';
+    $('start-free-trial').disabled = true; $('start-free-trial').textContent = 'Starting trial…';
+    try {
+      const acct = await api('/v1/trial/start', { pc: null }, true);
+      currentAccount = acct;
+      await showDownload(acct);
+    } catch (err) {
+      $('public-err').textContent = err.message;
+    } finally {
+      $('start-free-trial').disabled = false; $('start-free-trial').textContent = 'Start 7-day card-free trial';
+    }
+  };
 
   $('show-public-preview').onclick = () => { $('tester-panel').hidden = true; $('public-panel').hidden = false; };
   $('back-to-tester').onclick = () => { $('public-panel').hidden = true; $('tester-panel').hidden = false; };
@@ -212,6 +239,20 @@
   $('signout-trial').onclick = doSignOut;
   $('signout-dl').onclick = doSignOut;
   $('refresh-account').onclick = () => enterSignedIn().catch(e => { $('dl-status').textContent = e.message; });
+  // Privacy-preserving download click beacon (P107-05)
+  (() => {
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('qa') === '1') try { localStorage.setItem('xenith_qa_test', '1'); } catch {}
+    const isQa = () => { try { return qs.get('qa') === '1' || localStorage.getItem('xenith_qa_test') === '1'; } catch { return qs.get('qa') === '1'; } };
+    const vid = () => { try { let id = localStorage.getItem('xenith_dl_vid'); if (!id) { id = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('xenith_dl_vid', id); } return id; } catch { return ''; } };
+    let lastAt = 0;
+    for (const a of document.querySelectorAll('a[download],a[href*="Xenith-Radio-Setup.exe"]')) {
+      a.addEventListener('click', () => {
+        const now = Date.now(); if (now - lastAt < 1500) return; lastAt = now;
+        try { fetch(API + '/v1/events/download', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitorId: vid(), release: '0.8.0-preview.109', page: location.pathname || '/try.html', qaTest: isQa() }), keepalive: true }).catch(() => {}); } catch {}
+      });
+    }
+  })();
 
   // Resume existing browser session (including return from Stripe ?checkout=paid)
   if (session?.access) {

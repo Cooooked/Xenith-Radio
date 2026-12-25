@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://xenith-radio-beta.azurewebsites.net; base-uri 'none'; form-action 'none'">
 <title>Xenith Radio: a race engineer you can talk to</title>
 <meta name="description" content="James is an AI race engineer and live spotter for iRacing on Windows. Talk to him about your laps, fuel, traffic and pace, and he answers from your own driving.">
 <meta name="theme-color" content="#f0f0f0">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=p109">
 <script src="assets/nav.js" defer></script>
 </head>
 <body>
@@ -24,13 +24,14 @@
 <svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
 <header>
   <a class="mark" href="#main"><svg aria-hidden="true"><use href="#mark"/></svg>Xenith Radio</a>
-  <a class="pill" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free</a>
+  <a class="pill" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p109/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
   <nav id="nav" aria-label="Main">
     <a href="#laps">Lap analysis</a>
-  <a href="#app">The app</a>
-  <a href="#data">Your data</a>
-  <a href="#need">What you need</a>
+    <a href="#app">The app</a>
+    <a href="#data">Your data</a>
+    <a href="#need">What you need</a>
+    <a href="account.html">Account</a>
   </nav>
 </header>
 <main id="main">
@@ -38,8 +39,8 @@
   <div>
     <h1>A race engineer you can talk to</h1>
     <p class="lead">Paul (your live Crew Chief &amp; spotter) and full personal lap telemetry are free forever. Add James, your conversational AI race engineer — who talks fluently in English, Spanish, German, French, Portuguese, Japanese, Korean, Chinese and many more languages — with an instant 7-day card-free trial.</p>
-    <p class="go"><a class="pill" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free for Windows</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
-    <p class="small">Early alpha P108 for Windows &amp; iRacing. Free Paul Crew Chief &amp; telemetry need no card. Optional 7-day card-free James trial starts inside the app. App menus are localized in 11 languages, with recorded live spotter callsets in English and Spanish.</p>
+    <p class="go"><a class="pill" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p109/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free for Windows</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
+    <p class="small">For Windows &amp; iRacing. Free Paul Crew Chief &amp; telemetry need no card. Optional 7-day card-free James trial starts inside the app. App menus are localized in 11 languages, with recorded live spotter callsets in English and Spanish.</p>
   </div>
   <div class="stage"><div class="screen"><div id="james"></div>
     <div class="said" id="said" aria-live="polite"><p class="you">Where am I losing time?</p><p>Most of it goes at Ascari, three tenths a lap. You usually brake 14 metres earlier there than on your best lap.</p></div>
@@ -82,6 +83,7 @@
     <div><h3>Live crew chief &amp; spotter</h3><p>Car left, car right, clear, flags, pit limiter, fuel and strategy — all from iRacing’s live telemetry, with customisable personality and call frequency.</p></div>
     <div><h3>Records your laps &amp; imports Garage 61</h3><p>Recording starts when you get in the car and stops when you get out. Drop a Garage 61 CSV to compare reference laps against your own.</p></div>
     <div><h3>Talk in your language</h3><p>Speak or type naturally across dozens of languages with fluent conversational voice and text. App interface menus ship in 11 languages, with recorded race-spotter packs in English and Spanish.</p></div>
+    <div><h3>ChatGPT gets smarter? So do I.</h3><p>Xenith Radio is built directly on OpenAI’s frontier language models — and engineered for fast upgrades. As OpenAI releases smarter generations, James moves up with them.</p></div>
     <div><h3>Plays your music</h3><p>Ask for a song or a playlist without leaving the car.</p></div>
   </div>
 </section>
@@ -121,7 +123,7 @@
 <section class="last" id="try">
   <h2>Ready to race?</h2>
   <p class="lead">Download Xenith Radio free for Windows — Paul (Crew Chief) and lap telemetry are free forever, and your 7-day card-free James trial starts inside the app with no card required.</p>
-  <p class="go"><a class="pill" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p108/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free for Windows</a><a class="pill quiet" href="try.html">Account &amp; subscription</a></p>
+  <p class="go"><a class="pill" href="https://github.com/Cooooked/Xenith-Radio/releases/download/p109/Xenith-Radio-Setup.exe" download="Xenith-Radio-Setup.exe">Download free for Windows</a><a class="pill quiet" href="account.html">Account &amp; subscription</a></p>
 </section>
 </main>
 <dialog class="viewer" id="viewer" aria-label="Picture of the app">

@@ -228,11 +228,13 @@ button:disabled{opacity:.55;cursor:default}
 [hidden]{display:none!important}
 
 /* Website-first account, trial, authorized private tester & download flow */
-.flow-card{margin-top:24px;padding:30px 32px;border-radius:12px;background:var(--panel);display:grid;gap:16px}
-.flow-card h1{font-size:clamp(30px,4.2vw,44px);line-height:1.12}
-.flow-card h2{font-size:24px;line-height:1.25}
-.flow-card p{color:var(--soft)}
-.flow-steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--faint)}
+.flow-card{margin-top:24px;padding:30px 32px;border-radius:12px;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.flow-card h1{font-size:clamp(28px,4.2vw,44px);line-height:1.12;overflow-wrap:break-word}
+.flow-card h2{font-size:24px;line-height:1.25;overflow-wrap:break-word}
+.flow-card p,.flow-list li,.flow-terms li{color:var(--soft);overflow-wrap:anywhere}
+.flow-card .pill{max-width:100%;justify-content:center;text-align:center}
+.flow-list code{overflow-wrap:anywhere;word-break:break-word}
+.flow-steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin:28px 0 0;padding:0;list-style:none;font-size:14px;color:var(--faint)}
 .flow-steps li{display:inline-flex;align-items:center;gap:7px}
 .flow-steps li i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e6e6e6;color:var(--soft);font:600 12px/1 "Inter",sans-serif;font-style:normal}
 .flow-steps li.now{color:var(--ink);font-weight:600}
@@ -247,4 +249,11 @@ button:disabled{opacity:.55;cursor:default}
 .flow-list b{color:var(--ink)}
 .flow-note{font-size:14px;color:var(--faint)}
 .flow-link{padding:0;border:0;background:none;color:var(--violet);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;text-align:left}
-@media(max-width:680px){.flow-card{padding:24px 20px}}
+.acct-meter-box{display:grid;gap:8px;padding:16px 18px;border-radius:10px;background:#f7f7f9}
+.acct-meter-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.acct-meter{height:8px;border-radius:4px;background:#e2e2e8;overflow:hidden}
+.acct-meter i{display:block;height:100%;width:0;border-radius:4px;background:var(--violet);transition:width .2s}
+.acct-meter.warn i{background:#d2541a}
+.acct-panel{display:grid;gap:12px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.acct-panel h2{font-size:20px}
+@media(max-width:680px){.flow-card{padding:22px 18px}.badge-tester,.badge-price{max-width:100%;white-space:normal;line-height:1.35}}
