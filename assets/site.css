@@ -213,7 +213,12 @@ button:disabled{opacity:.55;cursor:default}
 }
 @media(max-width:680px){
   :root{--side:20px}
-  header .pill{flex:none;padding:0 15px}.mark{gap:8px}
+  header{gap:6px;padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+  header .pill{flex:none;padding:0 11px;min-height:36px;font-size:13px}
+  .lang-select{max-width:88px;padding:0 16px 0 8px;font-size:12px}
+  .seg button{min-width:26px;padding:0 5px;font-size:12px}
+  .mark{gap:6px;font-size:15px}
+  .mark-radio{display:none}
   h1{font-size:clamp(35px,11vw,46px)}
   .hero{gap:40px;padding-block:32px 64px}
   .hero .go{display:grid;grid-template-columns:1fr;margin-top:26px}.hero .go .pill{justify-content:center;min-height:52px;font-size:17px}
