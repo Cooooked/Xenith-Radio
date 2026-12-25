@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xenith Radio — Customer Guide</title>
+<meta name="description" content="How to get started with Xenith Radio: Paul &amp; Pauline, James &amp; Jamie, telemetry analysis, privacy, updates and support.">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">Xenith <span>Radio</span>
+    <small>Customer guide</small>
+  </div>
+  <nav aria-label="Guide sections">
+    <a href="#getting-started"><span class="n">1</span>Getting Started &amp; First Radio Check</a>
+    <a href="#simulators"><span class="n">2</span>Supported Simulators</a>
+    <a href="#paul-pauline"><span class="n">3</span>Free Paul &amp; Pauline</a>
+    <a href="#james-jamie"><span class="n">4</span>James &amp; Jamie</a>
+    <a href="#telemetry"><span class="n">5</span>Telemetry, Corner Grader &amp; Garage 61</a>
+    <a href="#privacy-updates"><span class="n">6</span>Privacy, Local Storage &amp; Updates</a>
+    <a href="#support"><span class="n">7</span>Troubleshooting, Support &amp; Bug Tickets</a>
+  </nav>
+  <div class="hold">
+    <strong>Closed Alpha.</strong> Public downloads are on hold while the alpha is polished, so there is
+    deliberately no download button on this page. Test access runs through the
+    <a href="https://xenithradio.com/try.html">Closed Alpha signup</a> or the
+    <a href="https://discord.gg/C5XjrRdTK" rel="noopener">community on Discord</a>.
+  </div>
+</aside>
+
+<main>
+  <h1>Meet your race engineer.<br><span class="thin">A calm guide to Xenith Radio.</span></h1>
+  <p class="lede">Xenith Radio puts a professional race engineer on your radio: free local crew-chief voices
+  for spotting, and James — the live conversational engineer — for everything deeper. This guide covers the
+  first radio check, what works in each simulator, and exactly what stays on your PC.</p>
+
+  <!-- 1 -->
+  <section id="getting-started">
+    <h2><span class="n">1</span>Getting Started &amp; First Radio Check</h2>
+    <p>You need a Windows PC, your simulator, a microphone and speakers (or a headset). Xenith Radio runs
+    beside your sim and is designed to be driven hands-free from the cockpit — the window can stay minimised.</p>
+    <ol class="step">
+      <li><strong>Install the Closed Alpha build</strong> provided through the
+        <a href="https://xenithradio.com/try.html">Closed Alpha signup</a>. If you already have a copy, just run it.</li>
+      <li><strong>Run first-time setup.</strong> Choose your engineer voice — James or Jamie for the live
+        engineer, or the free Paul and Pauline for local crew-chief calls (section 3) — and check your
+        microphone and speakers. James greets you once setup is done.</li>
+      <li><strong>Start your simulator and get in the car.</strong> Xenith notices on its own. In iRacing it
+        asks iRacing to record your laps from the moment you get in until you get out. Your voice, screen and
+        video are never recorded — only telemetry.</li>
+      <li><strong>Start the radio and talk.</strong> Press <strong>Start</strong>, then simply speak, the way
+        you would to a real engineer. A good first check: <em>“James, how was that lap?”</em> after a couple
+        of laps, or <em>“What can you see?”</em> in the garage. He answers from what the sim is really reporting.</li>
+    </ol>
+    <div class="card">
+      <h3>Hands-free from the headset</h3>
+      <p>Everything important works by voice and by your wheel bindings — push-to-talk, mute and radio start/stop
+      can all live on the wheel. You should never need to reach for the keyboard mid-lap.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="simulators">
+    <h2><span class="n">2</span>Supported Simulators</h2>
+    <p>Each simulator exposes different data, so capability honestly differs by sim. Xenith says when a channel
+    isn’t there rather than inventing a number.</p>
+    <table>
+      <tr><th>Simulator</th><th>What Xenith uses</th><th>Good to know</th></tr>
+      <tr>
+        <td>iRacing</td>
+        <td>The live iRacing SDK feed and your recorded laps — the deepest support: live engineer, spotter,
+            recorded-lap analysis and Garage 61 history.</td>
+        <td>Make sure iRacing’s own telemetry recording is switched on, or laps can’t be kept for analysis.</td>
+      </tr>
+      <tr>
+        <td>ACC</td>
+        <td>Assetto Corsa Competizione’s shared-memory telemetry, with spotter calls and session recording.</td>
+        <td>Recorded ACC sessions open in the same Analysis views as iRacing laps.</td>
+      </tr>
+      <tr>
+        <td>Le Mans Ultimate</td>
+        <td>Shared-memory telemetry including Hypercar Virtual Energy where the sim provides it, plus spotter
+            calls and recording.</td>
+        <td>Fuel guidance follows the Virtual Energy figure the sim reports — when it isn’t reported, Xenith stays quiet.</td>
+      </tr>
+      <tr>
+        <td>Assetto Corsa EVO</td>
+        <td>An early-access shared-memory reader, guarded so unpopulated channels simply stay empty.</td>
+        <td>Expect fewer live calls than iRacing for now, and honest silence where EVO has not published data yet.</td>
+      </tr>
+    </table>
+    <p>Whichever sim you drove, its recorded sessions appear together in <strong>Sessions</strong> and
+    <strong>Analysis</strong>, badged by simulator. Channels a sim never recorded — setup, weather, GPS — are
+    left blank and labelled unknown, so a comparison never quietly mixes evidence from two different runs.</p>
+  </section>
+
+  <!-- 3 -->
+  <section id="paul-pauline">
+    <h2><span class="n">3</span>Free Paul &amp; Pauline</h2>
+    <p>Paul and Pauline are Xenith’s free crew-chief voices. They run locally on your PC, call the race as it
+    happens — <em>“Car left… clear”</em>, flags, gaps and pit reminders — and need no account, microphone
+    conversation or network.</p>
+    <ul>
+      <li><strong>Wheel bindings:</strong> bind push-to-talk, mute and other radio controls to your wheel in
+        Settings, and drive the whole crew chief without touching the keyboard.</li>
+      <li><strong>Voice packs:</strong> pick Paul or Pauline and the pack you prefer for spotter calls.</li>
+      <li><strong>11 languages:</strong> English, Spanish, Portuguese, French, German, Japanese, Korean,
+        Chinese, Arabic, Hindi and Turkish.</li>
+      <li><strong>Crew Chief V4 auto-import:</strong> if Crew Chief V4 is on your PC, Xenith can bring your
+        existing bindings and setup across automatically, so switching over doesn’t mean re-binding the wheel.</li>
+    </ul>
+    <p>Paul and Pauline are also a good first radio check: if spotter calls arrive clearly, your audio routing
+    is right before you ever talk to James.</p>
+  </section>
+
+  <!-- 4 -->
+  <section id="james-jamie">
+    <h2><span class="n">4</span>James &amp; Jamie</h2>
+    <p><strong>James</strong> is the live race engineer: a real two-way conversation grounded in your session —
+    pace, fuel, tyres where the sim reports them, traffic, strategy and your own history. The same engineer is
+    called <strong>Jamie</strong> when you choose a female voice; the name follows the voice, and you can rename
+    either in Settings without losing your choice.</p>
+    <h3>Race mode vs practice coaching</h3>
+    <ul>
+      <li><strong>Race mode</strong> keeps calls short and prioritised: gaps, flags, fuel to the flag and the
+        things that need acting on now.</li>
+      <li><strong>Practice coaching</strong> talks more: corner-by-corner feedback, debriefs after a run, and
+        controlled setup experiments compared like-for-like.</li>
+    </ul>
+    <h3>Race objectives</h3>
+    <p>Tell James what the session is for — <em>“I want a clean tenth at the hairpin”</em>, <em>“get me to the
+    flag with no incidents”</em> — and he tracks that objective through the session rather than wandering off
+    into generic advice.</p>
+    <h3>DeskPilot permissions</h3>
+    <p>DeskPilot is the optional layer that lets the radio help around the PC — music, looking at a window you
+    choose, opening things you ask for. It is governed by a master switch in Settings: turn DeskPilot off and
+    every sub-permission closes immediately. Each permission explains what it enables before you allow it, and
+    nothing runs on implied consent.</p>
+  </section>
+
+  <!-- 5 -->
+  <section id="telemetry">
+    <h2><span class="n">5</span>Telemetry Analysis, Corner Grader &amp; Garage 61 CSV Import</h2>
+    <p>After the session, open <strong>Analysis</strong>. Your recorded laps — from any supported sim — can be
+    compared corner by corner against your best clean lap, with the biggest losses shown first.</p>
+    <h3>Corner Grader</h3>
+    <p>The Corner Grader scores every verified corner from <strong>0 to 100</strong> and ranks where the time
+    went — braking point, apex speed and throttle pickup — then summarises the top losses in plain words you
+    can act on next run. Only corners the telemetry really supports are graded.</p>
+    <h3>Importing a Garage 61 CSV</h3>
+    <ol class="step">
+      <li>Open <strong>Analysis</strong> and choose <strong>Import a Garage 61 CSV</strong> (or drop the file onto the page).</li>
+      <li>Xenith matches it against your own lap in the <strong>same car and layout</strong> and keeps the import
+        labelled as a reference lap, separate from your own recordings.</li>
+      <li>Weather, fuel and setup for an imported lap are honestly <strong>unknown</strong> — the comparison uses
+        the channels the CSV really contains and says so.</li>
+    </ol>
+    <div class="card notice">
+      <p><strong>Evidence, not folklore.</strong> A lap from a different car, track or day is never silently
+      mixed into your run. If a comparison can’t be made fairly, Xenith says why.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="privacy-updates">
+    <h2><span class="n">6</span>Privacy, Local Storage &amp; Updates</h2>
+    <h3>What stays on your PC</h3>
+    <ul>
+      <li>Settings, memory, journals, recorded laps and session notes live <strong>locally on your PC</strong>,
+        in your per-user Xenith Radio folder — never inside the install folder.</li>
+      <li><strong>Session-only notes</strong> stay with the running session instead of becoming permanent memory.</li>
+      <li>DeskPilot permissions default to explaining themselves first, and the master switch revokes everything at once.</li>
+    </ul>
+    <h3>What leaves your PC, and when</h3>
+    <ul>
+      <li>Only the features you choose: signing in, the live engineer’s conversation, and a bug report you
+        preview and submit yourself (section 7).</li>
+      <li>Bug-report text is scrubbed of passwords, tokens and keys <strong>before</strong> it is stored or sent.</li>
+      <li>Anonymous performance counters hold a route, a latency, whether it succeeded, and version/simulator
+        names — <strong>no email, no account, no chat, no audio</strong>.</li>
+    </ul>
+    <h3>Session-safe updates</h3>
+    <p>Updates are downloaded and hash-checked before anything is offered, and an install <strong>never</strong>
+    happens mid-session: auto-install is allowed only when the radio is off, you are not on track and no
+    simulator is active.</p>
+    <ul>
+      <li><strong>Deferring works.</strong> <em>“Later”</em> remembers the version you put off across restarts, so
+        you are not nagged about the same copy. A genuinely newer version clears the defer, and checking for
+        updates by hand in Settings always works immediately.</li>
+      <li><strong>Rollback:</strong> before an update is applied, the current working installer is archived
+        beside a hash record. A rollback is offered only if that archived copy still matches its record
+        exactly — a missing or damaged archive means no rollback is offered, and nothing unverified ever runs.</li>
+    </ul>
+  </section>
+
+  <!-- 7 -->
+  <section id="support">
+    <h2><span class="n">7</span>Troubleshooting, Support &amp; Bug Tickets</h2>
+    <table>
+      <tr><th>You see</th><th>Try</th></tr>
+      <tr><td>Nothing is heard</td><td>Check the speaker/headset choice in Settings, confirm the voice you picked
+          (James/Jamie or Paul/Pauline) is installed, and run the hear-check in setup. The radio never competes
+          with a live conversation.</td></tr>
+      <tr><td>James can’t hear you</td><td>Re-pick the microphone in Settings and check your push-to-talk wheel
+          binding fires — the same binding list Paul imported from Crew Chief comes from.</td></tr>
+      <tr><td>No laps in Analysis</td><td>Confirm you got <em>in the car</em> (recording starts then) and, in
+          iRacing, that telemetry recording is enabled in the sim itself.</td></tr>
+      <tr><td>The update notice vanished</td><td>You deferred that version — it is remembered on purpose.
+          Use <strong>Check for updates</strong> in Settings whenever you want it back.</td></tr>
+      <tr><td>The radio goes quiet in a race</td><td>That can be deliberate: race mode holds non-urgent calls
+          under braking and in traffic. Ask directly and you’ll still get an answer.</td></tr>
+    </table>
+
+    <h3>“Note that bug”</h3>
+    <p>Mid-session, just say <code>Note that bug</code>. Xenith saves what was just said, what James looked up
+    and the app’s own log <strong>on this PC</strong> — a ready-made report, without you re-typing a conversation.</p>
+    <h3>Quick bug report from the UI</h3>
+    <p>The bug button opens a preview with your description and diagnostics attached. Read it, then submit:
+    nothing is emailed anywhere until you press send. The report arrives privately with the support team under
+    a reference like <code>XR-BUG-20261226-0001</code>, with credentials scrubbed out first.</p>
+    <h3>People, not just forms</h3>
+    <p>General questions and Closed Alpha access: <a href="mailto:hello@xenithradio.com">hello@xenithradio.com</a>.
+    Community help, setup talk and driver-to-driver tips live on
+    <a href="https://discord.gg/C5XjrRdTK" rel="noopener">Discord</a> — including a help section for the
+    questions above. When you report a bug there, the <code>XR-BUG-…</code> reference from the app gets you
+    straight to the right conversation.</p>
+  </section>
+
+  <footer>
+    Xenith Radio — closed alpha. Capabilities vary by simulator, as described above; where the sim does not
+    report a channel, Xenith says so instead of guessing.
+  </footer>
+</main>
+
+</body>
+</html>
