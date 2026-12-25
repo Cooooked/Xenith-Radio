@@ -3,136 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Xenith Radio: a race engineer you can talk to</title>
-<meta name="description" content="James is an AI race engineer for iRacing on Windows. Talk to him about your laps, fuel and pace, and he answers from your own driving. In development.">
-<meta name="theme-color" content="#f0f0f0">
-<link rel="canonical" href="https://cooooked.github.io/Xenith-Radio/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Xenith Radio: a race engineer you can talk to">
-<meta property="og:description" content="James is an AI race engineer for iRacing. He answers from your own driving.">
-<meta property="og:url" content="https://cooooked.github.io/Xenith-Radio/">
-<meta property="og:image" content="https://cooooked.github.io/Xenith-Radio/assets/card.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/nav.js" defer></script>
+<meta name="description" content="James is your live cockpit crew in iRacing: spotting, gaps, fuel, flags and strategy, answered out loud hands-free. Lap analysis and Garage 61 comparison after the race. Closed Alpha test access for Windows.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%238f62ec'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
-<header>
-  <a class="mark" href="#main"><svg aria-hidden="true"><use href="#mark"/></svg>Xenith Radio</a>
-  <a class="pill" href="try.html">Try James</a>
-  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
-  <nav id="nav" aria-label="Main">
-    <a href="#laps">Lap analysis</a>
-  <a href="#app">The app</a>
-  <a href="#data">Your data</a>
-  <a href="#need">What you need</a>
-  </nav>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="mark-orb" aria-hidden="true"></span>Xenith Radio</a>
+    <nav class="main" aria-label="Main">
+      <a href="#crew">Live crew</a>
+      <a href="#laps">Lap analysis</a>
+      <a href="#voice">Voice</a>
+      <a href="#data">Your data</a>
+      <a href="#price">Price</a>
+      <a href="#support">Support</a>
+    </nav>
+    <a class="pill small" href="try.html">Try James</a>
+  </div>
 </header>
 <main id="main">
-<div class="hero" id="hero">
-  <div>
-    <h1>A race engineer you can talk to</h1>
-    <p class="lead">James rides along in iRacing. Ask him about your fuel, your pace or the corner you keep getting wrong, and he answers out loud from your own driving.</p>
-    <p class="go"><a class="pill" href="try.html">See if he suits you</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
-    <p class="small">For Windows. In development. You can ask to join the first trial.</p>
-  </div>
-  <div class="stage"><div class="screen"><div id="james"></div>
-    <div class="said" id="said" aria-live="polite"><p class="you">Where am I losing time?</p><p>Most of it goes at Ascari, three tenths a lap. You usually brake 14 metres earlier there than on your best lap.</p></div>
-  </div></div>
-  <audio id="clip" preload="none" src="assets/james-fuel.mp3"></audio>
-</div>
-
-<section class="laps" id="laps">
-  <h2 class="top">Point at a corner. <span>Ask him why.</span></h2>
-  <div class="stage"><video id="film" muted playsinline controls preload="none" poster="assets/film.webp" width="1360" height="850" aria-label="The Analysis page in use, with no sound: two laps at Monza are compared, Ascari is opened, James is asked why the lap was slower there, and his answer is kept as a note."><source src="assets/analysis.mp4" type="video/mp4"></video></div>
-  <div class="parts" id="parts">
-    <button type="button" data-at="compare" aria-pressed="false"><b>Compare</b><span>Up to six laps of the same track, lined up by where you were on it. The traces, the map and the time gap move together.</span></button>
-    <button type="button" data-at="zoom" aria-pressed="false"><b>Zoom in</b><span>Pick a corner or a sector, or drag across any stretch you like.</span></button>
-    <button type="button" data-at="ask" aria-pressed="false"><b>Ask</b><span>James has the same laps and figures in front of him. He says what was measured, what he’s guessing, and one thing to try.</span></button>
-    <button type="button" data-at="keep" aria-pressed="false"><b>Keep it</b><span>Save his answer or write your own. It stays pinned to that piece of track.</span></button>
-  </div>
-  <p class="small">Filmed in the current preview with two real laps. James’s answer is real. The few seconds he spent thinking are cut. No sound.</p>
-</section>
-
-<section id="app">
-  <h2 class="top">The rest of the app. <span>Talk, look back, and decide what he can use.</span></h2>
-  <div class="show">
-    <div class="tabs" role="tablist" aria-label="Screens of the app" aria-orientation="vertical">
-      <button role="tab" id="t1" aria-controls="shot" aria-selected="true" data-src="assets/app-james.webp" data-alt="The James page: a question about losing time, his answer about Ascari, and the driver's best lap at Monza"><b>Talk</b><span>Press Start and speak normally. There are no set phrases to learn, and you can type instead.</span></button>
-      <button role="tab" id="t2" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-sessions.webp" data-alt="The Sessions page: best lap, typical lap, clean laps, and the three corners that cost the most time"><b>Look back</b><span>Every session you’ve driven, with the corners that cost you the most and why.</span></button>
-      <button role="tab" id="t3" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-control.webp" data-alt="Settings: switches for live iRacing data and recorded laps, each saying what leaves the PC"><b>Decide</b><span>A switch for each thing James can use. Each one says what leaves your PC, and he can’t change them himself.</span></button>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">The RaceLab of Crew Chiefs · Closed Alpha test access</p>
+        <h1>A race engineer you can talk to.</h1>
+        <p class="lead">James rides along in iRacing. Ask him about your fuel, your pace or the corner you keep getting wrong, and he answers out loud from your own driving. First, he is your live cockpit crew: spotting, gaps, flags and strategy while you race. Then, when you get out, lap analysis and goals.</p>
+        <p class="go"><a class="pill" href="try.html">Try James</a><a class="pill quiet" href="#crew">See the live crew</a></p>
+        <p class="small">For Windows and iRacing. English and Spanish. Closed Alpha test access: live features are being proven with test drivers now, and there is no charge while testing.</p>
+      </div>
+      <div>
+        <div class="hero-orb" aria-hidden="true"></div>
+        <div class="chat-card" aria-label="Example conversation">
+          <p class="you"><span>Gap behind, and is that a flag at turn one?</span></p>
+          <p class="james"><b>James:</b> Car behind is closing by two tenths. Yellow at turn one. Fuel is fine if you stay out this lap.</p>
+        </div>
+      </div>
     </div>
-    <p class="now-shown" id="shown">Press Start and speak normally. There are no set phrases to learn, and you can type instead.</p>
-    <div class="stage shot" id="shot" role="tabpanel" aria-labelledby="t1"><button type="button" id="open" aria-label="Open this picture full size"><img src="assets/app-james.webp" width="2048" height="1280" alt="The James page: a question about losing time, his answer about Ascari, and the driver's best lap at Monza"><span>Full size</span></button></div>
   </div>
-  <p class="small">Pictures of the current preview with real laps in it. The driver’s name is changed.</p>
-</section>
 
-<section id="does">
-  <h2 class="top">What James does. <span>And where he’s still being proven.</span></h2>
-  <div class="does">
-    <div><h3>Answers while you drive</h3><p>Fuel, tyres, gaps, lap times and flags come straight from iRacing’s own live data.</p></div>
-    <div><h3>Finds where the time goes</h3><p>He compares your laps corner by corner: braking, speed, gears, steering, line and throttle.</p></div>
-    <div><h3>Compares cars and days</h3><p>Ask which car you were quicker in. He finds the sessions, and tells you when there aren’t enough clean laps to be sure.</p></div>
-    <div><h3>Speaks up in a race</h3><p>He follows every car on track and decides for himself what’s worth telling you. You choose how often he talks.</p><em>Built, but not yet tried in a real race.</em></div>
-    <div><h3>Records your laps</h3><p>Recording starts when you get in the car and stops when you get out.</p><em>New, and still being tested.</em></div>
-    <div><h3>Plays your music</h3><p>Ask for a song or a playlist without leaving the car.</p></div>
-  </div>
-</section>
+  <section class="block" id="crew">
+    <div class="wrap">
+      <h2>Live cockpit crew, <span>first.</span></h2>
+      <p class="sub">Xenith Radio is built to be in the car with you, every race. Deterministic race calls come from iRacing&rsquo;s own live data, fast and without waiting for a long think. Complex questions get a quick &ldquo;yep, checking&rdquo; and then a proper answer &mdash; never silence.</p>
+      <div class="cards">
+        <div class="card"><h3>Spotting &amp; flags</h3><p>Cars around you, yellows and incidents called early, so you can keep your eyes on the road ahead. In VR, you never have to lift the headset.</p></div>
+        <div class="card"><h3>Gaps &amp; traffic</h3><p>&ldquo;Who&rsquo;s behind me?&rdquo; &ldquo;Gap ahead?&rdquo; Direct answers from live timing, in words you can act on at speed.</p></div>
+        <div class="card"><h3>Fuel &amp; strategy</h3><p>Fuel to the finish, pit windows, stops and traffic. James watches the race picture and speaks up when it matters; you choose how often he talks.</p></div>
+        <div class="card"><h3>Just talk</h3><p>Press Start and speak normally. There are no set phrases to learn, you can interrupt him, and you can type instead of talking whenever you prefer.</p></div>
+      </div>
+    </div>
+  </section>
 
-<section class="data" id="data">
-  <h2 class="top">Your data. <span>What’s used, and where it goes.</span></h2>
-  <table>
-    <thead><tr><th scope="col">What James uses</th><th scope="col">What it’s for</th><th scope="col">What leaves your PC</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Your voice</th><td data-is="What it’s for">He hears you from Start until Stop, and a light shows when he’s listening.</td><td data-is="What leaves your PC">What you say goes to OpenAI, because his voice and thinking run there.</td></tr>
-      <tr><th scope="row">Live iRacing data</th><td data-is="What it’s for">Answers about the car and the race.</td><td data-is="What leaves your PC">It goes to OpenAI while you’re talking to James.</td></tr>
-      <tr><th scope="row">Your recorded laps</th><td data-is="What it’s for">Speed, throttle, brake, steering, tyres and fuel. The recordings hold no voice, screen or video.</td><td data-is="What leaves your PC">The recordings stay on your PC. When you ask about them, the figures he reads go to OpenAI with your question.</td></tr>
-      <tr><th scope="row">Past conversations</th><td data-is="What it’s for">Lets you carry on where you left off. You can turn it off.</td><td data-is="What leaves your PC">The words are kept on your PC. The parts that matter go to OpenAI when you talk.</td></tr>
-    </tbody>
-  </table>
-  <p class="small">This describes the current preview. The app gets its own full privacy policy before anyone outside the project uses it.</p>
-</section>
+  <section class="block" id="laps">
+    <div class="wrap">
+      <h2>Then, after the race: <span>your laps, honestly.</span></h2>
+      <p class="sub">Recording starts when you get in the car and stops when you get out. Point at a corner in Analysis and ask James why it cost time. He shows what was measured, what he is guessing, and one thing to try.</p>
+      <div class="cards">
+        <div class="card"><span class="tag">Compare</span><h3>Up to six laps, side by side</h3><p>Laps of the same layout lined up by distance: traces, track map and time gap move together. Zoom into a corner or a sector, or drag across any stretch.</p></div>
+        <div class="card"><span class="tag">Wet / Dry / Unknown</span><h3>Conditions, labelled</h3><p>Wet laps carry a blue <span class="badge-wet"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 10.2h7.4a2.4 2.4 0 0 0 .3-4.78A3.6 3.6 0 0 0 4.9 4.5a2.8 2.8 0 0 0-.7 5.7Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 12.2l-.7 1.8M8.3 12.2l-.7 1.8M11.1 12.2l-.7 1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Wet</span> label. Comparisons pair like with like by default, and when the surface is not recorded the lap says Unknown &mdash; never a guess.</p></div>
+        <div class="card"><span class="tag">Garage 61</span><h3>Import a reference lap</h3><p>Drop a Garage 61 CSV into Analysis to compare it with your own lap. The imported lap is badged as a reference from another driver, never dressed up as your driving.</p></div>
+        <div class="card"><span class="tag">Goals</span><h3>Goals that stay visible</h3><p>Things you tell James you want to work on stay in one short list, with the evidence that shows progress. You can mark one done or drop it whenever you like.</p></div>
+      </div>
+    </div>
+  </section>
 
-<section class="now" id="need">
-  <div>
-    <h2>What you need. <span>And what it costs.</span></h2>
-    <ul class="need">
-      <li><b>iRacing</b>The only sim James works with today.</li>
-      <li><b>A Windows PC</b>Windows 10 or 11, the one you race on.</li>
-      <li><b>A microphone and headphones</b>He listens and talks. You can type instead, but not while you drive.</li>
-      <li><b>An internet connection</b>His voice and thinking run online. Your laps are recorded and measured on your PC.</li>
-    </ul>
-  </div>
-  <dl>
-    <div><dt>What will it cost?</dt><dd>No price is set. His voice and thinking cost money to run, so a small trial comes first.</dd></div>
-    <div><dt>Do I need other telemetry software?</dt><dd>No. James reads iRacing’s own data and its own recordings.</dd></div>
-    <div><dt>Will it make me faster?</dt><dd>We don’t know yet. So far one driver has used it, on one PC. The trial is there to find out where it helps.</dd></div>
-    <div><dt>Does it replace my spotter?</dt><dd>No. Keep the spotter you use now. James is there for the talking and the thinking.</dd></div>
-  </dl>
-</section>
+  <section class="block" id="voice">
+    <div class="wrap">
+      <h2>Pick a language. <span>Pick a voice. Separately.</span></h2>
+      <p class="sub">Screens and James speak English or Spanish. Your language and your voice are independent choices: use any voice with any language, hear a preview before you choose, and change either later in Settings. Prefer quiet? Type to James in text &mdash; no voice call opens.</p>
+      <div class="cards">
+        <div class="card"><h3>Two to start with</h3><p>One documented male voice on the left and one documented female voice on the right, each labelled with its accent and character. Press one to hear it.</p></div>
+        <div class="card"><h3>Then the full catalogue</h3><p>Every available voice grouped by accent, your language first. Voices without a documented presentation stay honestly grouped as Other.</p></div>
+        <div class="card"><h3>Desk-only, if you want it</h3><p>One setting keeps the voice strictly ears and mouth, with every answer coming from the engineer desk alone. Natural conversation is the default.</p></div>
+      </div>
+    </div>
+  </section>
 
-<section class="last" id="try">
-  <h2>Would James suit you?</h2>
-  <p class="lead">Three quick questions about how you race, and a straight answer. Then you can ask to join the first trial.</p>
-  <p class="go"><a class="pill" href="try.html">Find out</a></p>
-</section>
+  <section class="block" id="data">
+    <div class="wrap">
+      <h2>Your data. <span>What is used, and where it goes.</span></h2>
+      <p class="sub">Every switch in the app says what it allows, what leaves your PC, and what happens if it is off. James cannot change those switches himself. DeskPilot is off by default: only if you turn it on can James use the apps, music controls, browser guides or shared windows you choose &mdash; with a visible indicator while it is on, one button to turn it off, and advice only for sim setups. He never edits a setup inside the sim.</p>
+      <dl class="rows">
+        <div><dt>Your voice</dt><dd>He hears you from Start until Stop, and a light shows when he is listening. What you say goes to Xenith&rsquo;s voice service while you are talking with James.</dd></div>
+        <div><dt>Live iRacing data</dt><dd>Speed, laps, fuel, tyres, gaps and flags answer about the car and the race. It goes with your question while you are talking to James.</dd></div>
+        <div><dt>Your recorded laps</dt><dd>Speed, throttle, brake, steering, tyres and fuel. The recordings hold no voice, screen or video, and they stay on your PC. When you ask about them, the figures he reads go with your question.</dd></div>
+        <div><dt>Past conversations</dt><dd>Kept on your PC so you can carry on where you left off. You can turn this off, and every session then starts fresh.</dd></div>
+      </dl>
+      <p class="small">More detail is on the <a href="privacy.html">Privacy</a> page.</p>
+    </div>
+  </section>
+
+  <section class="block" id="need">
+    <div class="wrap two">
+      <div>
+        <h2>What you need.</h2>
+        <ul class="need">
+          <li><b>iRacing</b><span>The only sim James works with today.</span></li>
+          <li><b>A Windows PC</b><span>Windows 10 or 11 &mdash; the one you race on.</span></li>
+          <li><b>A microphone and headphones</b><span>He listens and talks. You can type instead, but not while you drive.</span></li>
+          <li><b>An internet connection</b><span>His voice and thinking run online. Your laps are recorded and measured on your PC.</span></li>
+        </ul>
+      </div>
+      <div id="price">
+        <h2>What it will cost.</h2>
+        <div class="price-card">
+          <p class="eyebrow" style="margin-bottom:4px">Closed Alpha pricing</p>
+          <p class="price">US$19.99 <small>/ month &mdash; target price</small></p>
+          <p style="color:var(--soft);margin:0 0 14px">The launch plan is a 7-day free trial, then a monthly subscription at this target price, which may change before launch. During Closed Alpha test access there is no charge, and this site takes no card.</p>
+          <p class="small" style="margin:0">Test builds are unsigned, so Windows may show a security prompt when you install. That prompt is expected for this release &mdash; only install from this site.</p>
+          <p class="go" style="margin:16px 0 0"><a class="pill" href="try.html">See how test access works</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="support">
+    <div class="wrap">
+      <h2>Support.</h2>
+      <p class="sub">In the app, use <b>Submit Bug Report</b>. That sends your description and, only if you consent, diagnostics to a private email with a reply path. Reports are not posted to public logs, and diagnostics stay off public channels.</p>
+      <p class="go"><a class="pill quiet" href="mailto:hello@xenithradio.com">hello@xenithradio.com</a><a class="pill quiet" href="https://discord.gg/C5XjrRdTK" rel="noopener">Community on Discord</a></p>
+      <dl class="rows">
+        <div><dt>Will it make me faster?</dt><dd>We do not promise lap-time gains. The honest route is a trial: drive with James, look at your laps, and judge where he helps you.</dd></div>
+        <div><dt>Other sims?</dt><dd>iRacing is the focus today. Broader sim support is a longer-term roadmap item, with no dates promised.</dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
-<dialog class="viewer" id="viewer" aria-label="Picture of the app">
-  <div class="bar"><b id="vname"></b><button type="button" id="vsize" aria-pressed="false">Real size</button><button type="button" id="vclose">Close</button></div>
-  <div class="pan" id="pan" tabindex="0"><img id="vimg" alt=""></div>
-</dialog>
-<footer>
-  <p>Xenith Radio is made in Australia. James is an AI and can be wrong.</p>
-  <p>Independent software. Not affiliated with or endorsed by iRacing, OpenAI or any car maker or circuit named here.</p>
-  <p><a href="privacy.html">Privacy</a>. Set in <a href="assets/inter-LICENSE.txt">Inter</a>. No cookies and no trackers.</p>
+<footer class="site">
+  <div class="wrap">
+    <p>Xenith Radio is made in Australia. James is an AI and can be wrong.</p>
+    <p>Independent software. Not affiliated with or endorsed by iRacing or any car maker or circuit named here.</p>
+    <p><a href="privacy.html">Privacy</a> · <a href="mailto:hello@xenithradio.com">hello@xenithradio.com</a> · No cookies and no trackers on this site.</p>
+  </div>
 </footer>
-<script src="assets/look.js"></script>
-<script src="assets/site.js"></script>
 </body>
 </html>
