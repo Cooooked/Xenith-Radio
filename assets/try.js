@@ -12,7 +12,7 @@
   };
   const API = (apiOverride && isSafeApi(apiOverride) ? apiOverride : main.dataset.api).replace(/\/+$/, '');
   const KEY = 'xenith-web-session-v1';
-  const LOCAL_DL = 'https://github.com/Cooooked/Xenith-Radio/releases/download/p109/Xenith-Radio-Setup.exe';
+  const LOCAL_DL = '';
 
   let session = null;
   try { session = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch {}
@@ -122,8 +122,7 @@
       btn.href = appInfo.download;
       $('dl-meta').textContent = `Latest Windows build: ${appInfo.preview || appInfo.version} (${(appInfo.size / 1048576).toFixed(1)} MB) · SHA-256 verified.`;
     } else {
-      btn.href = LOCAL_DL;
-      $('dl-meta').textContent = `Latest preview build: ${appInfo?.preview || appInfo?.version || '0.8.0-preview.108'} · Windows 10/11 (64-bit).`;
+      $('dl-meta').textContent = 'Public installer downloads are currently paused during private Closed Alpha testing.';
     }
     setStep(3);
   }
