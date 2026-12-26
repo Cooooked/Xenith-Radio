@@ -52,6 +52,8 @@
   }
 
   function showAuth() {
+    currentAccount = currentOffer = null;
+    accountLoad++; showDownload();
     $('acct-auth').hidden = false;
     $('acct-home').hidden = true;
     $('code-form').hidden = true;
@@ -59,20 +61,86 @@
     hintReview();
   }
 
+  // /v1/app is the same release decision the desktop uses. A preview alone
+  // is a hold, even for testers. Never build a URL from the version or plan.
+  function installer(app) {
+    if (typeof app?.preview !== 'string' || !app.preview.trim()) throw new Error();
+    if (!app.download && app.size == null && app.sha256 == null) return null;
+    if (typeof app.download !== 'string' || !Array.isArray(app.hosts)) throw new Error();
+    const url = new URL(app.download);
+    const hosts = [new URL(API).hostname, ...app.hosts];
+    if (url.protocol !== 'https:' || url.username || url.password || url.hash ||
+        !hosts.some(h => h.toLowerCase() === url.hostname) ||
+        !Number.isInteger(app.size) || app.size < 1 || app.size > 2000000000 ||
+        typeof app.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(app.sha256)) throw new Error();
+    return url.href;
+  }
+
+  // accountLoad numbers each look at the account, so an answer that comes after a refresh or a sign-out is dropped.
+  let accountLoad = 0, release = null;
+  function showDownload(state, app) {
+    const link = $('acct-download');
+    dropLink();
+    release = state === 'ready' ? app : null;
+    if (release) {
+      link.href = installer(app);
+      link.download = '';
+      link.dataset.release = app.preview;
+    }
+    for (const s of ['ready', 'held', 'error']) $('acct-download-' + s).hidden = s !== state;
+    sizeDownload();
+  }
+  function sizeDownload() {
+    $('acct-download-size').textContent = release
+      ? new Intl.NumberFormat(dateLoc(), { style: 'unit', unit: 'megabyte', maximumFractionDigits: 0 }).format(Math.max(1, release.size / 1e6))
+      : '';
+  }
+  // While it looks again the panel stays as it was, so nothing jumps, but an old link can't be followed.
+  function dropLink() {
+    const link = $('acct-download');
+    link.removeAttribute('href');
+    link.removeAttribute('download');
+    delete link.dataset.release;
+  }
+  function clearDownload() { accountLoad++; dropLink(); }
+
+  async function loadDownload(load) {
+    let app, state = 'error';
+    try {
+      const response = await fetch(API + '/v1/app', {
+        cache: 'no-store', credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) throw new Error();
+      app = await response.json();
+      state = installer(app) ? 'ready' : 'held';
+    } catch {}
+    if (load === accountLoad && session?.access) showDownload(state, app);
+  }
+
   async function loadAccount() {
+    clearDownload();
+    const load = accountLoad;
     $('acct-err').textContent = '';
-    currentAccount = await api('/v1/account', undefined, true);
+    let account;
+    try { account = await api('/v1/account', undefined, true); }
+    catch (e) { if (load === accountLoad && session?.access) showDownload('error'); throw e; }
+    if (load !== accountLoad || !session?.access) return;
+    currentAccount = account;
     currentOffer = null;
+    loadDownload(load);
     const cardFreeTrial = currentAccount.cardFreeTrial ?? (currentAccount.stage === 'trialing' && !currentAccount.renews && !currentAccount.cancelled && !currentAccount.tester && !currentAccount.guest);
     const needOffer = ['none', 'ended', 'trialing'].includes(currentAccount.stage) && !currentAccount.tester && !currentAccount.guest || cardFreeTrial;
     if (needOffer) {
-      try { currentOffer = await api('/v1/offer', { pc: null }, true); } catch {}
+      const offer = await api('/v1/offer', { pc: null }, true).catch(() => null);
+      if (load !== accountLoad) return;
+      currentOffer = offer;
     }
     renderAccount(currentAccount, currentOffer);
     document.dispatchEvent(new Event('xenith:prefs'));
   }
 
   function renderAccount(a, offer) {
+    sizeDownload();
     $('acct-auth').hidden = true;
     $('acct-home').hidden = false;
     $('acct-email').textContent = a.email || session?.email || '';
@@ -282,8 +350,14 @@
     }
   };
 
-  $('acct-refresh').onclick = () => { next = null; loadAccount().catch(e => { $('acct-err').textContent = e.message; }); };
+  const refreshAccount = () => loadAccount().catch(e => { $('acct-err').textContent = e.message; });
+  $('acct-refresh').onclick = () => { next = null; refreshAccount(); };
+  $('acct-download-retry').onclick = refreshAccount;
+  // Coming back with the browser's back button can bring up the page as it was left, so it looks again.
+  window.addEventListener('pagehide', clearDownload);
+  window.addEventListener('pageshow', e => { if (e.persisted && session?.access) { $('acct-checkout').disabled = false; refreshAccount(); } });
   $('acct-signout').onclick = async () => {
+    clearDownload();
     try { if (session?.access) await api('/v1/auth/signout', {}, true); } catch {}
     saveSession(null); next = null; currentAccount = currentOffer = null;
     showAuth();

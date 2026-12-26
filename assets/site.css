@@ -449,6 +449,9 @@ legend{padding:0;font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.12
 .acct-meter i{display:block;height:100%;width:0;border-radius:4px;background:var(--violet);transition:width .2s}
 .acct-meter.warn i{background:#d2541a}
 .acct-panel{display:grid;gap:12px;margin-top:10px;padding-top:26px;border-top:1px solid var(--line)}
+#acct-app-state{min-height:52px}
+#acct-actions{margin-top:10px;padding-top:26px;border-top:1px solid var(--line)}
+#acct-download-ready{align-items:center;gap:10px 16px;margin-top:0}
 @media(max-width:680px){.flow-card{padding:22px 18px}.badge-tester,.badge-price{max-width:100%;white-space:normal;line-height:1.35}}
 
 /* W49: account page — Google sign-in, divider and the leave-a-review form */
