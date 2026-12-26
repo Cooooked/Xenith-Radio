@@ -84,8 +84,18 @@
     draw(); setStep(2);
   }
 
+  let release = null;
+  async function loadInstaller() {
+    release = await offeredInstaller(API).catch(() => null);
+    linkInstaller($('dl-link'), release);
+    $('dl-app').hidden = !release;
+    $('dl-size').textContent = installerSize(release);
+  }
+
   function showReady(acct) {
+    loadInstaller();
     draw = () => {
+      $('dl-size').textContent = installerSize(release);
       const email = acct.email || session?.email || '';
       $('dl-email').textContent = email;
       $('dl-next').textContent = say('tpReadyP', { email });

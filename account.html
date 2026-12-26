@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://xenithradio.com/assets/og-invite.png">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=h1227">
+<link rel="stylesheet" href="assets/site.css?v=i1227">
 <script src="assets/nav.js?v=d1226" defer></script>
 </head>
 <body>
@@ -109,16 +109,16 @@
       <p class="flow-note" id="acct-text-budget"></p>
     </div>
 
-    <div class="acct-panel" id="acct-app">
+    <div class="acct-panel" id="acct-app" hidden>
       <h2 data-i18n="acctAppH">Get the app</h2>
       <div id="acct-app-state" role="status">
-        <p class="go" id="acct-download-ready" hidden>
+        <p class="go get-app" id="acct-download-ready" hidden>
           <a class="pill" id="acct-download" rel="noreferrer" data-i18n="acctDownload">Download for Windows</a>
           <span class="flow-note" id="acct-download-size" data-no-swap></span>
         </p>
-        <p id="acct-download-held" data-i18n="acctDownloadHeld" hidden>The installer comes with your Closed Alpha invitation. When downloads open, you’ll get it here.</p>
         <p id="acct-download-error" hidden><span data-i18n="acctDownloadError">We couldn’t check for the download.</span> <button class="flow-link" id="acct-download-retry" type="button" data-i18n="acctRefreshBtn">Refresh</button></p>
       </div>
+      <p class="flow-note" id="acct-unsigned" data-i18n="acctUnsigned" hidden>Windows may show a blue warning, because the installer isn’t signed yet. Choose More info, then Run anyway.</p>
       <p><a id="acct-install-guide" href="docs/index.html#getting-started" data-i18n="acctInstallGuide">Setup guide</a></p>
     </div>
 
@@ -220,8 +220,8 @@
   </div>
   <p class="footer-fine">© 2026 <span data-i18n="footFine1">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in</span> <a href="assets/inter-LICENSE.txt">Inter</a><span data-i18n="footFine2">. Essential storage only, no ad trackers.</span></p>
 </footer>
-<script src="assets/i18n.js?v=h1227"></script>
-<script src="assets/site.js?v=g1227"></script>
-<script src="assets/account.js?v=h1227"></script>
+<script src="assets/i18n.js?v=i1227"></script>
+<script src="assets/site.js?v=i1227"></script>
+<script src="assets/account.js?v=i1227"></script>
 </body>
 </html>

@@ -127,6 +127,21 @@ async function offerGoogle(API,row){
   const title=row.parentElement.querySelector('h2');title.dataset.i18n='navSignIn';title.textContent=tr('navSignIn');
   row.querySelector('button').onclick=()=>{location.href=API+'/signin/web/begin?return='+encodeURIComponent(location.origin+location.pathname);};
 }
+// The installer our server is offering, the same answer the app gets, or null while there is none. No address is ever made up here,
+// and one that isn't https on a host the server named is refused, like the app does.
+async function offeredInstaller(API){
+  const r=await fetch(API+'/v1/app',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error();
+  const a=await r.json();if(typeof a?.preview!=='string'||!a.preview.trim())throw new Error();
+  if(!a.download&&a.size==null&&a.sha256==null)return null;
+  const u=new URL(a.download),hosts=[new URL(API).hostname,...a.hosts].map(h=>h.toLowerCase());
+  if(u.protocol!=='https:'||u.username||u.password||u.hash||!hosts.includes(u.hostname)||!Number.isInteger(a.size)||a.size<1||a.size>2e9||!/^[a-f0-9]{64}$/i.test(a.sha256))throw new Error();
+  return {href:u.href,preview:a.preview,size:a.size};
+}
+function linkInstaller(link,app){
+  if(app){link.href=app.href;link.download='';link.dataset.release=app.preview;return;}
+  link.removeAttribute('href');link.removeAttribute('download');delete link.dataset.release;
+}
+const installerSize=app=>app?new Intl.NumberFormat(langPref==='en'?'en-AU':langPref,{style:'unit',unit:'megabyte',maximumFractionDigits:0}).format(Math.max(1,app.size/1e6)):'';
 function backFromGoogle(says){
   const h=new URLSearchParams(location.hash.slice(1)),code=h.get('web_code'),error=h.get('signin_error');if(!code&&!error)return null;
   history.replaceState(null,'',location.pathname+location.search);
