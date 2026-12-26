@@ -103,12 +103,12 @@ const hero=(()=>{
   still.src=file(part,'webp');document.addEventListener('xenith:applied',()=>{words();if(!note.classList.contains(ERR))note.textContent=tr('lapsNote');});words();
 })();
 
-// ---- Crew chief: real recorded calls in the chosen language, with the road showing what each one means. ----
+// ---- Crew chief: real recorded calls in the chosen language. ----
 (()=>{
-  const said=$id('meet-said'),clip=$id('meet-clip'),road=$id('road'),btns=[...document.querySelectorAll('[data-line]')];if(!btns.length||!clip)return;
+  const said=$id('meet-said'),clip=$id('meet-clip'),btns=[...document.querySelectorAll('[data-line]')];if(!btns.length||!clip)return;
   const WORDS={left:'meetLblLeft',clear:'meetLblClear',green:'meetLblGreen',radio:'meetQuoteRadio'};
   let last=null,failed=false;
-  const release=()=>{for(const b of btns)b.setAttribute('aria-pressed','false');if(road.dataset.call==='radio'||road.dataset.call==='green')delete road.dataset.call;};
+  const release=()=>{for(const b of btns)b.setAttribute('aria-pressed','false');};
   const write=()=>{
     if(!last)return;said.classList.toggle('bad',failed);
     if(failed){said.textContent=tr('meetErr');return;}
@@ -117,7 +117,7 @@ const hero=(()=>{
   const fail=()=>{failed=true;release();write();};
   for(const b of btns)b.onclick=()=>{
     failed=false;last=b.dataset.clip;for(const x of btns)x.setAttribute('aria-pressed',x===b);
-    delete road.dataset.call;void road.getBoundingClientRect();road.dataset.call=last;write();
+    write();
     clip.src=`assets/spotter/${personaPref==='female'?'pauline':'paul'}-${langPref}-${last}.wav`;
     clip.play().catch(e=>{if(e.name!=='AbortError')fail();});
   };
@@ -125,7 +125,7 @@ const hero=(()=>{
   document.addEventListener('xenith:applied',()=>{if(last){clip.pause();release();write();}});
 })();
 
-// ---- The three screens of the app, and a picture on its own. It opens at real size on a phone, where the whole window would be too small to read. ----
+// ---- The three screens of the app, and a picture on its own. The whole picture first, then real size where it was touched. On a phone it opens at real size, from its first corner, because the whole window would be too small to read. ----
 (()=>{
   const tabs=[...document.querySelectorAll('[role=tab]')],shot=$id('shot'),shown=$id('shown');if(!tabs.length||!shot)return;
   const picture=shot.querySelector('img'),active=()=>tabs.find(t=>t.getAttribute('aria-selected')==='true');
@@ -141,7 +141,7 @@ const hero=(()=>{
   addEventListener('load',()=>tabs.forEach(t=>{new Image().src=t.dataset.src;}));
   const viewer=$id('viewer'),pan=$id('pan'),big=$id('vimg'),real=$id('vsize'),open=$id('open');if(!viewer)return;
   const sized=(on,x=.5,y=.5)=>{pan.classList.toggle('real',on);real.setAttribute('aria-pressed',on);pan.scrollLeft=pan.scrollWidth*x-pan.clientWidth/2;pan.scrollTop=pan.scrollHeight*y-pan.clientHeight/2;};
-  open.onclick=()=>{const t=active();big.src=t.dataset.src;big.alt=t.dataset.alt;$id('vname').textContent=t.querySelector('b').textContent;document.body.style.overflow='hidden';viewer.showModal();sized(innerWidth<900,.25,.6);};
+  open.onclick=()=>{const t=active();big.src=t.dataset.src;big.alt=t.dataset.alt;$id('vname').textContent=t.querySelector('b').textContent;document.body.style.overflow='hidden';viewer.showModal();sized(innerWidth<900,0,0);};
   real.onclick=()=>sized(!pan.classList.contains('real'));
   big.onclick=e=>{const r=big.getBoundingClientRect();sized(!pan.classList.contains('real'),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);};
   $id('vclose').onclick=()=>viewer.close();

@@ -1,9 +1,9 @@
 'use strict';
+// The free week, in three steps: sign in, start, drive. Words come from assets/i18n.js through tr() in assets/site.js.
 (() => {
   const $ = id => document.getElementById(id);
   const main = $('main');
-  const params = new URLSearchParams(location.search);
-  const apiOverride = params.get('api');
+  const apiOverride = new URLSearchParams(location.search).get('api');
   const isSafeApi = u => {
     try {
       const a = new URL(u);
@@ -12,25 +12,28 @@
   };
   const API = (apiOverride && isSafeApi(apiOverride) ? apiOverride : main.dataset.api).replace(/\/+$/, '');
   const KEY = 'xenith-web-session-v1';
-  const LOCAL_DL = '';
+  const say = (key, vars = {}) => Object.entries(vars).reduce((s, [k, v]) => s.split(`{${k}}`).join(String(v ?? '')), tr(key));
+  // Text that is one entry of the dictionary keeps its key, so a change of language reaches it by itself.
+  const put = (el, key) => { el.dataset.i18n = key; el.textContent = tr(key); };
 
   let session = null;
   try { session = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch {}
-  let currentOffer = null;
-  let currentAccount = null;
+  let currentOffer = null, currentAccount = null, draw = null;
 
   const saveSession = s => {
     session = s;
     try { s ? sessionStorage.setItem(KEY, JSON.stringify(s)) : sessionStorage.removeItem(KEY); } catch {}
+    document.dispatchEvent(new Event('xenith:session'));
   };
 
   function setStep(n) {
     $('step-auth').hidden = n !== 1;
     $('step-trial').hidden = n !== 2;
     $('step-download').hidden = n !== 3;
-    for (const li of $('progress').querySelectorAll('li')) {
+    for (const li of $('progress').children) {
       const k = Number(li.dataset.step);
       li.className = k < n ? 'done' : k === n ? 'now' : '';
+      if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     }
   }
 
@@ -42,225 +45,136 @@
     try {
       r = await fetch(API + path, { method: body !== undefined ? 'POST' : 'GET', headers, body: body !== undefined ? JSON.stringify(body) : undefined });
     } catch {
-      throw new Error('Could not reach the Xenith server. Check your connection and try again.');
+      throw new Error(say('acctErrNetwork'));
     }
     let data = null;
     try { data = await r.json(); } catch {}
     if (!r.ok) {
       if (r.status === 401 && auth) { saveSession(null); setStep(1); }
-      throw new Error(data?.error?.message || `Request failed (${r.status}).`);
+      throw new Error(data?.error?.message || say('acctErrRequest', { status: r.status }));
     }
     return data;
   }
 
-  const fmtDate = ms => ms ? new Date(ms).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  // A button that is waiting says so, and gets its own words back whatever happens.
+  async function busy(button, waiting, err, work) {
+    const own = button.dataset.i18n;
+    err.textContent = ''; button.disabled = true; put(button, waiting);
+    try { await work(); } catch (e) { err.textContent = e.message; } finally { button.disabled = false; put(button, own); }
+  }
+
+  const fmtDate = ms => ms ? new Date(ms).toLocaleDateString(langPref === 'en' ? 'en-AU' : langPref, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
   async function enterSignedIn() {
     currentAccount = await api('/v1/account', undefined, true);
-    const entitled = currentAccount.ready || currentAccount.stage === 'trialing' || currentAccount.stage === 'active';
-    if (entitled) return showDownload(currentAccount);
+    if (currentAccount.ready || currentAccount.stage === 'trialing' || currentAccount.stage === 'active') return showReady(currentAccount);
     currentOffer = await api('/v1/offer', { pc: null }, true);
-    showTrial(currentAccount, currentOffer);
-    document.dispatchEvent(new Event('xenith:prefs'));
+    showStart(currentAccount, currentOffer);
   }
 
-  function showTrial(acct, offer) {
-    $('trial-email').textContent = acct.email || session?.email || '';
-    $('tester-err').textContent = '';
-    $('public-err').textContent = '';
-    const isTester = !!offer.testerEligible;
-    $('tester-panel').hidden = !isTester;
-    $('public-panel').hidden = isTester;
-    $('back-to-tester').hidden = !isTester;
+  const lines = (list, items) => list.replaceChildren(...items.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
 
-    if (isTester) {
-      $('tester-copy').textContent = offer.testerNote || 'You are on the authorized closed-alpha tester list. Activate access with no card details and no charges.';
-      const weeks = offer.testerWeeks || 4;
-      const lines = [
-        `Closed-alpha test access (${weeks} ${weeks === 1 ? 'week' : 'weeks'}) — card-free, zero charges.`,
-        'Your free access includes the same weekly allowance as a standard subscriber.',
-        'Restricted server-side to authorized private testers during closed alpha.'
-      ];
-      $('tester-terms').replaceChildren(...lines.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
-    }
-
-    const canCardFree = acct.stage === 'none' && offer.trial !== false;
-    const badge = offer.placeholder
-      ? `${canCardFree ? '7-day card-free trial · ' : ''}Closed alpha test price ${offer.price}/month (target ${offer.targetPrice || 'US$14.99'}/month)`
-      : `${canCardFree ? '7-day card-free trial · ' : ''}${offer.price}/${offer.every}`;
-    $('public-badge').textContent = badge;
-    $('public-heading').textContent = canCardFree ? 'Start your 7-day card-free James trial' : 'Subscribe to James';
-    $('public-note').hidden = !offer.note;
-    $('public-note').textContent = offer.note || '';
-    $('public-terms').replaceChildren(...(offer.say || []).map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
-    $('stripe-note').textContent = canCardFree
-      ? 'No card required and nothing is charged when your 7-day trial ends. Paul (Crew Chief) and lap analysis stay free either way.'
-      : 'Payments are securely processed by Stripe. Xenith Radio never sees your card details.';
-    $('methods-note').textContent = !canCardFree && offer.paymentMethods?.length
-      ? 'Available payment methods on Stripe Checkout: ' + offer.paymentMethods.join(', ') + '.'
-      : '';
-    $('start-free-trial').hidden = !canCardFree;
-    $('start-free-trial').disabled = offer.startsOpen === false;
-    $('start-checkout').hidden = canCardFree;
-    $('start-checkout').disabled = offer.startsOpen === false;
-    setStep(2);
+  function showStart(acct, offer) {
+    draw = () => {
+      const isTester = !!offer.testerEligible, free = !isTester && acct.stage === 'none' && offer.trial !== false, open = offer.startsOpen !== false;
+      $('trial-email').textContent = acct.email || session?.email || '';
+      if (isTester) $('back-to-tester').hidden = false;
+      // Someone who has had the free week isn't promised another one.
+      put($('try-h'), free || isTester ? 'tpH1' : 'acctHeadingEnded');
+      put($('try-lead'), free || isTester ? 'tpLead' : 'acctSummaryEnded');
+      put($('public-heading'), free ? 'tpStartH' : 'acctOfferHeading');
+      $('public-badge').hidden = free || !open;
+      $('public-badge').textContent = offer.placeholder
+        ? say('acctOfferBadgePlaceholder', { price: offer.price, target: offer.targetPrice || 'US$14.99' })
+        : say('acctOfferBadgePrice', { price: offer.price, unit: say(offer.every === 'year' ? 'acctYearWord' : 'acctMonthWord') });
+      // The free week needs no card, so the payment terms the server sends with every offer belong only to the subscription.
+      lines($('public-terms'), !open ? [] : free ? [say('tpT1'), say('tpT2'), say('tpT3')] : offer.say || []);
+      $('public-note').hidden = open; $('public-note').textContent = open ? '' : say('tpPaused');
+      $('methods-note').textContent = free || !open ? '' : say('acctMethodsStripe');
+      $('start-free-trial').hidden = !free || !open;
+      $('start-checkout').hidden = free || !open;
+    };
+    $('tester-err').textContent = $('public-err').textContent = '';
+    $('tester-panel').hidden = !offer.testerEligible;
+    $('public-panel').hidden = !!offer.testerEligible;
+    $('back-to-tester').hidden = true;
+    draw(); setStep(2);
   }
 
-  async function showDownload(acct) {
-    const email = acct.email || session?.email || '';
-    $('dl-email').textContent = email;
-    $('dl-same-email').textContent = email;
-    $('dl-badge').textContent = acct.tester ? 'Closed Alpha Private Tester — Active' : acct.stage === 'trialing' ? '7-Day Card-Free Trial — Active' : 'Subscription Active';
-    $('dl-status').textContent = acct.tester
-      ? `Card-free closed-alpha test access is active until ${fmtDate(acct.ends)}. No card on file and no charges.`
-      : acct.stage === 'trialing' && !acct.renews
-        ? `Your 7-day card-free James trial is active until ${fmtDate(acct.ends)}. Nothing is charged when it ends.`
-        : `Your ${acct.title || 'Xenith Driver'} plan is active until ${fmtDate(acct.ends)}. Sign into the desktop app with this email and press Start James.`;
-    let appInfo = null;
-    try { appInfo = await api('/v1/app', undefined, false); } catch {}
-    const btn = $('dl-button');
-    if (appInfo?.download) {
-      btn.href = appInfo.download;
-      $('dl-meta').textContent = `Latest Windows build: ${appInfo.preview || appInfo.version} (${(appInfo.size / 1048576).toFixed(1)} MB) · SHA-256 verified.`;
-    } else {
-      $('dl-meta').textContent = 'Public installer downloads are currently paused during private Closed Alpha testing.';
-    }
-    document.dispatchEvent(new Event('xenith:prefs'));
-    setStep(3);
+  function showReady(acct) {
+    draw = () => {
+      const email = acct.email || session?.email || '';
+      $('dl-email').textContent = email;
+      $('dl-next').textContent = say('tpReadyP', { email });
+      $('dl-status').textContent = acct.tester ? say('acctSummaryTester', { date: fmtDate(acct.ends) })
+        : acct.stage === 'trialing' && !acct.renews ? say('tpEnds', { date: fmtDate(acct.ends) })
+        : acct.renews ? say('acctSummaryRenews', { date: fmtDate(acct.ends) }) : say('acctSummaryCancelled', { date: fmtDate(acct.ends) });
+    };
+    draw(); setStep(3);
   }
 
-  // Step 1: Email code sign-in
+  // ---- 1: sign in with a code
+  let sentTo = '';
+  const sent = () => { $('code-sent').textContent = sentTo ? say('acctCodeSent', { email: sentTo }) : ''; };
   $('email-form').onsubmit = async e => {
     e.preventDefault();
     const email = $('email').value.trim();
-    $('auth-err').textContent = '';
-    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { $('auth-err').textContent = 'Enter a valid email address.'; return; }
-    $('send-code').disabled = true; $('send-code').textContent = 'Sending…';
-    try {
+    if (!/^\S+@\S+\.\S{2,}$/.test(email)) { $('auth-err').textContent = say('acctErrEmailInvalid'); $('email').focus(); return; }
+    await busy($('send-code'), 'acctSending', $('auth-err'), async () => {
       await api('/v1/auth/start', { email });
+      sentTo = email; sent();
       $('email-form').hidden = true;
       $('code-form').hidden = false;
-      $('code-sent').textContent = `We sent a 6-digit code to ${email}. It works once, for ten minutes.`;
       $('code').value = '';
       $('code').focus();
-    } catch (err) {
-      $('auth-err').textContent = err.message;
-    } finally {
-      $('send-code').disabled = false; $('send-code').textContent = 'Email me a sign-in code';
-    }
+    });
   };
-
   $('change-email').onclick = () => {
     $('code-form').hidden = true;
     $('email-form').hidden = false;
     $('code-err').textContent = '';
     $('email').focus();
   };
-
   $('code-form').onsubmit = async e => {
     e.preventDefault();
     const email = $('email').value.trim(), code = $('code').value.trim();
-    $('code-err').textContent = '';
-    if (!code) { $('code-err').textContent = 'Enter the 6-digit code from your email.'; return; }
-    $('verify-code').disabled = true; $('verify-code').textContent = 'Checking…';
-    try {
+    if (!code) { $('code-err').textContent = say('acctErrCodeEmpty'); $('code').focus(); return; }
+    await busy($('verify-code'), 'acctChecking', $('code-err'), async () => {
       const tok = await api('/v1/auth/finish', { email, code, device: 'Website signup' });
       saveSession({ access: tok.access, refresh: tok.refresh, email: tok.email || email });
       await enterSignedIn();
-    } catch (err) {
-      $('code-err').textContent = err.message;
-    } finally {
-      $('verify-code').disabled = false; $('verify-code').textContent = 'Continue';
-    }
+    });
   };
 
-  // Step 2a: Authorized card-free tester activation
-  $('activate-tester').onclick = async () => {
-    $('tester-err').textContent = '';
-    $('activate-tester').disabled = true; $('activate-tester').textContent = 'Activating…';
-    try {
-      const acct = await api('/v1/tester/activate', {}, true);
-      currentAccount = acct;
-      await showDownload(acct);
-    } catch (err) {
-      $('tester-err').textContent = err.message;
-    } finally {
-      $('activate-tester').disabled = false; $('activate-tester').textContent = 'Activate free closed-alpha access';
-    }
-  };
-
-  // Step 2b: Card-free 7-day James trial (P105-34 — zero card/checkout redirect)
-  $('start-free-trial').onclick = async () => {
-    $('public-err').textContent = '';
-    $('start-free-trial').disabled = true; $('start-free-trial').textContent = 'Starting trial…';
-    try {
-      const acct = await api('/v1/trial/start', { pc: null }, true);
-      currentAccount = acct;
-      await showDownload(acct);
-    } catch (err) {
-      $('public-err').textContent = err.message;
-    } finally {
-      $('start-free-trial').disabled = false; $('start-free-trial').textContent = 'Start 7-day card-free trial';
-    }
-  };
-
-  $('show-public-preview').onclick = () => { $('tester-panel').hidden = true; $('public-panel').hidden = false; };
+  // ---- 2: start. Testers and the free week need no card and never leave this page; only a subscription goes to Stripe.
+  const begin = (button, waiting, err, path, body) => { button.onclick = () => busy(button, waiting, err, async () => { currentAccount = await api(path, body, true); showReady(currentAccount); }); };
+  begin($('activate-tester'), 'acctActivating', $('tester-err'), '/v1/tester/activate', {});
+  begin($('start-free-trial'), 'tpStarting', $('public-err'), '/v1/trial/start', { pc: null });
+  $('show-public-preview').onclick = () => { $('tester-panel').hidden = true; $('public-panel').hidden = false; $('back-to-tester').hidden = false; };
   $('back-to-tester').onclick = () => { $('public-panel').hidden = true; $('tester-panel').hidden = false; };
+  $('start-checkout').onclick = () => currentOffer && busy($('start-checkout'), 'acctOpeningStripe', $('public-err'), async () => {
+    const res = await api('/v1/checkout', { pc: null, trial: false, amount: currentOffer.amount, currency: currentOffer.currency, returnUrl: location.origin + location.pathname }, true);
+    if (!res?.url) throw new Error(say('acctErrStripeNoUrl'));
+    location.href = res.url;
+  });
 
-  // Step 2c: Post-trial paid Stripe Checkout (redirects back here on completion)
-  $('start-checkout').onclick = async () => {
-    if (!currentOffer) return;
-    $('public-err').textContent = '';
-    $('start-checkout').disabled = true; $('start-checkout').textContent = 'Opening Stripe…';
-    try {
-      const returnUrl = location.origin + location.pathname;
-      const res = await api('/v1/checkout', {
-        pc: null,
-        trial: false,
-        amount: currentOffer.amount,
-        currency: currentOffer.currency,
-        returnUrl
-      }, true);
-      if (res?.url) location.href = res.url;
-      else throw new Error('Stripe checkout did not return a page address.');
-    } catch (err) {
-      $('public-err').textContent = err.message;
-      $('start-checkout').disabled = false;
-      $('start-checkout').textContent = 'Subscribe to James';
-      document.dispatchEvent(new Event('xenith:prefs'));
-    }
-  };
-
-  const doSignOut = async () => {
+  // ---- 3: drive
+  const signOut = async () => {
     try { if (session?.access) await api('/v1/auth/signout', {}, true); } catch {}
-    saveSession(null);
+    saveSession(null); draw = null;
+    put($('try-h'), 'tpH1'); put($('try-lead'), 'tpLead');
     $('code-form').hidden = true;
     $('email-form').hidden = false;
     setStep(1);
   };
-  $('signout-trial').onclick = doSignOut;
-  $('signout-dl').onclick = doSignOut;
+  $('signout-trial').onclick = signOut;
+  $('signout-dl').onclick = signOut;
   $('refresh-account').onclick = () => enterSignedIn().catch(e => { $('dl-status').textContent = e.message; });
-  // Privacy-preserving download click beacon (P107-05)
-  (() => {
-    const qs = new URLSearchParams(location.search);
-    if (qs.get('qa') === '1') try { localStorage.setItem('xenith_qa_test', '1'); } catch {}
-    const isQa = () => { try { return qs.get('qa') === '1' || localStorage.getItem('xenith_qa_test') === '1'; } catch { return qs.get('qa') === '1'; } };
-    const vid = () => { try { let id = localStorage.getItem('xenith_dl_vid'); if (!id) { id = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('xenith_dl_vid', id); } return id; } catch { return ''; } };
-    let lastAt = 0;
-    for (const a of document.querySelectorAll('a[download],a[href*="Xenith-Radio-Setup.exe"]')) {
-      a.addEventListener('click', () => {
-        try { if (localStorage.getItem('xenith_cookie_consent') === 'rejected') return; } catch {}
-        const now = Date.now(); if (now - lastAt < 1500) return; lastAt = now;
-        try { fetch(API + '/v1/events/download', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitorId: vid(), release: '0.8.0-preview.109', page: location.pathname || '/try.html', qaTest: isQa() }), keepalive: true }).catch(() => {}); } catch {}
-      });
-    }
-  })();
 
-  // Resume existing browser session (including return from Stripe ?checkout=paid)
-  if (session?.access) {
-    enterSignedIn().catch(() => { saveSession(null); setStep(1); });
-  } else {
-    setStep(1);
-  }
+  // Another language or the other voices: sentences with a date, a price or an address in them are written again.
+  document.addEventListener('xenith:applied', () => { sent(); draw?.(); });
+
+  // Carry on where this browser left off, also on the way back from Stripe.
+  setStep(1);
+  if (session?.access) enterSignedIn().catch(() => { saveSession(null); setStep(1); });
 })();

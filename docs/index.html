@@ -1,538 +1,101 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU" data-base="../">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xenith Radio &mdash; Customer Guide</title>
-<meta name="description" content="How to get started with Xenith Radio: free Paul &amp; Pauline and lap telemetry, James &amp; Jamie, the four supported simulators, Garage 61 import, privacy, storage and support.">
-<link rel="stylesheet" href="docs.css?v=p125">
-<script src="docs.js" defer></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How to use Xenith Radio | Xenith Radio</title>
+<meta name="description" content="Set up Xenith Radio, get it talking in your sim, and find the answer to anything else. For iRacing, ACC, Le Mans Ultimate and Assetto Corsa EVO.">
+<meta name="theme-color" content="#f0f0f0">
+<link rel="canonical" href="https://xenithradio.com/docs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to use Xenith Radio">
+<meta property="og:description" content="Set up Xenith Radio, get it talking in your sim, and find the answer to anything else. For iRacing, ACC, Le Mans Ultimate and Assetto Corsa EVO.">
+<meta property="og:url" content="https://xenithradio.com/docs/">
+<meta property="og:image" content="https://xenithradio.com/assets/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/inter-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=d1226">
+<link rel="stylesheet" href="docs.css?v=d1226">
+<script src="../assets/nav.js?v=d1226" defer></script>
 </head>
 <body>
-
-<a class="skip" href="#getting-started">Skip to guide content</a>
-
-<aside class="sidebar">
-  <div class="brand">Xenith <span>Radio</span>
-    <small>Customer guide &amp; How-To</small>
+<a class="skip" href="#main">Skip to the page</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
+<header>
+  <a class="mark" href="../index.html" aria-label="Xenith Radio home" data-i18n-attr="aria-label:ariaHome"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith Radio</span></a>
+  <div class="tray" id="nav">
+    <nav aria-label="Main" data-i18n-attr="aria-label:ariaMain">
+      <a href="../index.html#work" data-i18n="navWork">On the radio</a>
+      <a href="../index.html#laps" data-i18n="navLaps">Lap analysis</a>
+      <a href="../index.html#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="index.html" data-i18n="navDocs" aria-current="page">Docs</a>
+    </nav>
+    <div class="top-controls">
+      <label class="lang-picker"><span class="visually-hidden" data-i18n="langLbl">Language</span><select id="lang-select" class="lang-select" aria-label="Language" data-i18n-attr="aria-label:langLbl">
+        <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="tr">Türkçe</option>
+      </select></label>
+      <div class="seg" role="group" aria-label="Race engineer persona" data-i18n-attr="aria-label:personaGroupAria">
+        <button type="button" data-persona-btn="male" aria-pressed="true" title="James &amp; Paul">James</button>
+        <button type="button" data-persona-btn="female" aria-pressed="false" title="Jamie &amp; Pauline">Jamie</button>
+      </div>
+    </div>
   </div>
-
-  <div class="search" role="search">
-    <label for="guide-search">Search this guide</label>
-    <input id="guide-search" type="search" placeholder="e.g. Garage 61, pit window, billing&hellip;" autocomplete="off">
-    <p class="search-status" id="search-status" aria-live="polite"></p>
-  </div>
-
-  <nav aria-label="Guide sections">
-    <p class="nav-group">Start here</p>
-    <a href="#getting-started"><span class="n">1</span>Getting Started &amp; First Radio Check</a>
-    <a href="#free-vs-trial" class="sub">Free Forever vs the James Trial</a>
-    <a href="#session-modes" class="sub">Automatic Session Modes</a>
-
-    <p class="nav-group">Your simulator</p>
-    <a href="#simulators"><span class="n">2</span>Supported Simulators</a>
-    <a href="#sim-iracing" class="sub">iRacing setup</a>
-    <a href="#sim-acc" class="sub">Assetto Corsa Competizione</a>
-    <a href="#sim-lmu" class="sub">Le Mans Ultimate</a>
-    <a href="#sim-acevo" class="sub">Assetto Corsa EVO</a>
-
-    <p class="nav-group">Your crew</p>
-    <a href="#paul-pauline"><span class="n">3</span>Free Paul &amp; Pauline</a>
-    <a href="#crewchief-actions" class="sub">All 21 Crew Chief Actions</a>
-    <a href="#james-jamie"><span class="n">4</span>James &amp; Jamie</a>
-
-    <p class="nav-group">Your laps</p>
-    <a href="#telemetry"><span class="n">5</span>Telemetry, Corner Grader &amp; Garage 61</a>
-    <a href="#garage61-import" class="sub">Importing Your Garage 61 Laps</a>
-    <a href="#garage61-oauth" class="sub">One-Click Garage 61 Recovery</a>
-    <a href="#confounders" class="sub">Fair Comparisons &amp; Confounders</a>
-
-    <p class="nav-group">Your PC, your rules</p>
-    <a href="#privacy-updates"><span class="n">6</span>Privacy, Storage &amp; Updates</a>
-    <a href="#privacy-table" class="sub">What Stays on Your PC</a>
-    <a href="#storage-trim" class="sub">Storage Limit &amp; Auto-Trim</a>
-    <a href="#permissions" class="sub">DeskPilot &amp; Permissions</a>
-
-    <p class="nav-group">Help</p>
-    <a href="#support"><span class="n">7</span>Troubleshooting, Support &amp; Bug Tickets</a>
-    <a href="#bug-tickets" class="sub">&ldquo;Note That Bug&rdquo; Tickets</a>
-    <a href="#byok-accounts" class="sub">BYOK, Cancelling &amp; Deleting</a>
-    <a href="#updates" class="sub">Session-Safe Updates</a>
-  </nav>
-
-  <div class="hold">
-    <strong>Closed Alpha.</strong> Public downloads are on hold while the alpha is polished, so there is
-    deliberately no download button on this page. See <a href="https://xenithradio.com/try.html">Closed Alpha access</a> for current availability.
-  </div>
-</aside>
-
-<main>
-  <h1>Meet your race engineer.<br><span class="thin">A calm guide to Xenith Radio.</span></h1>
-  <p class="lede">Xenith Radio puts a professional race engineer on your radio: free local crew-chief voices
-  for spotting, and James &mdash; the live conversational engineer &mdash; for everything deeper. This guide covers the
-  first radio check, what works in each simulator, and exactly what stays on your PC. Use the search box and
-  sidebar to jump straight to the topic you need.</p>
-
-  <!-- 1 -->
-  <section id="getting-started">
-    <h2><span class="n">1</span>Getting Started &amp; First Radio Check</h2>
-    <p>You need a Windows PC, your simulator, a microphone and speakers (or a headset). Xenith Radio runs
-    beside your sim and is designed to be driven hands-free from the cockpit &mdash; the window can stay minimised.</p>
-    <ol class="step">
-      <li><strong>Install the Closed Alpha build</strong> provided through the
-        <a href="https://xenithradio.com/try.html">Closed Alpha signup</a>. If you already have a copy, just run it.</li>
-      <li><strong>Run first-time setup.</strong> Choose your engineer voice &mdash; James or Jamie for the live
-        engineer, or the free Paul and Pauline for local crew-chief calls (section 3) &mdash; and check your
-        microphone and speakers. James greets you once setup is done.</li>
-      <li><strong>Start your simulator and get in the car.</strong> Xenith notices on its own. In iRacing it
-        asks iRacing to record your laps from the moment you get in until you get out. Your voice, screen and
-        video are never recorded &mdash; only telemetry.</li>
-      <li><strong>Start the radio and talk.</strong> Press <strong>Start</strong>, then simply speak, the way
-        you would to a real engineer. A good first check: <em>&ldquo;James, how was that lap?&rdquo;</em> after a couple
-        of laps, or <em>&ldquo;What can you see?&rdquo;</em> in the garage. He answers from what the sim is really reporting.</li>
-    </ol>
-    <div class="card">
-      <h3>Hands-free from the headset</h3>
-      <p>Everything important works by voice and by your wheel bindings &mdash; push-to-talk, mute and radio start/stop
-      can all live on the wheel. You should never need to reach for the keyboard mid-lap.</p>
-    </div>
-
-    <h3 id="free-vs-trial">Free Forever vs the James Trial</h3>
-    <p>Xenith Radio has two layers, and only one of them ever costs anything:</p>
-    <div class="tablewrap">
-    <table>
-      <tr><th>What</th><th>Cost</th><th>What you need</th></tr>
-      <tr>
-        <td>Paul / Pauline Crew Chief</td>
-        <td><strong>Free forever</strong></td>
-        <td>No card, no account required. Spotter and crew-chief calls run locally on your PC.</td>
-      </tr>
-      <tr>
-        <td>Personal lap telemetry</td>
-        <td><strong>Free forever</strong></td>
-        <td>No card, no account required. Recording, lap comparison and the Corner Grader work on your own laps.</td>
-      </tr>
-      <tr>
-        <td>James / Jamie, the live conversational engineer</td>
-        <td>7-day card-free trial, then <strong>US$14.99/month</strong></td>
-        <td>Press <strong>Try James</strong> inside the app and James starts straight away &mdash; no card, no payment page, and nothing renews automatically at the end of the trial.</td>
-      </tr>
-    </table>
-    </div>
-    <ul>
-      <li><strong>Closed-alpha testers</strong> keep a discounted rate of <strong>US$11.99/month</strong> for as long as they
-        stay continuously subscribed (about 20% off the standard price).</li>
-      <li>A <strong>tentative US$149/year</strong> annual plan is planned; it is labelled tentative wherever it is shown and
-        is not billed while those placeholder terms stand.</li>
-      <li>When the trial week ends, <strong>nothing is charged</strong> and Paul, Pauline and your lap telemetry stay free.
-        Subscribe only if you want to keep talking to James.</li>
-    </ul>
-
-    <h3 id="session-modes">Automatic Session Modes</h3>
-    <p>James changes posture as your session unfolds, so he talks more when there is time to coach and less when
-    there is a race on:</p>
-    <div class="tablewrap">
-    <table>
-      <tr><th>Mode</th><th>When it applies</th><th>How James behaves</th></tr>
-      <tr><td>Practice / Coaching</td><td>Practice, testing, time trial and qualifying sessions</td>
-        <td>Open coaching: corner feedback, debriefs and controlled setup comparisons.</td></tr>
-      <tr><td>Serious Race Mode</td><td>Gridding and racing</td>
-        <td>Short, prioritised calls only: gaps, flags, fuel to the flag and what needs acting on now.</td></tr>
-      <tr><td>Post-Session Review</td><td>After the chequered flag / session end</td>
-        <td>Analysis posture: debrief the run, compare laps and plan the next session.</td></tr>
-    </table>
-    </div>
-    <p>Switching is <strong>automatic</strong> by default (the <strong>Automatic session mode</strong> toggle in Settings, on for
-    new installs): as the sim moves from practice to the grid, to the race, to post-session, James follows.</p>
-    <ul>
-      <li><strong>To override for this session:</strong> pick the mode by hand in Onboarding/Settings (the focus choices
-        Coach / Strategy / Analysis map onto Practice / Race / Post-Session Review). Your choice locks for the rest
-        of the current session and phase changes will not move it; it releases automatically when the next session begins.</li>
-      <li><strong>To turn automatic switching off:</strong> switch <strong>Automatic session mode</strong> off in Settings.
-        James then stays in the mode you picked until you change it.</li>
-    </ul>
-  </section>
-
-  <!-- 2 -->
-  <section id="simulators">
-    <h2><span class="n">2</span>Supported Simulators</h2>
-    <p>Each simulator exposes different data, so capability honestly differs by sim. Xenith says when a channel
-    isn&rsquo;t there rather than inventing a number. Whichever sim you drove, its recorded sessions appear together in
-    <strong>Sessions</strong> and <strong>Analysis</strong>, badged by simulator. Channels a sim never recorded &mdash; setup, weather,
-    GPS &mdash; are left blank and labelled unknown, so a comparison never quietly mixes evidence from two different runs.</p>
-
-    <div class="simcard" id="sim-iracing">
-      <h3>iRacing</h3>
-      <p><strong>What you get:</strong> automatic telemetry from the live iRacing SDK feed, the full live spotter,
-      setup/BoP/weather-aware lap comparison, Garage 61 history, and voice-directed pit commands &mdash; fuel to the
-      finish, all four tyres, clear all services and fast repair &mdash; dialled into pit service with verified readback
-      where the sim supports it.</p>
-      <ol class="step">
-        <li>Make sure iRacing&rsquo;s own <strong>telemetry recording is switched on</strong> in the sim, or laps cannot be kept for analysis.</li>
-        <li>Start Xenith, then start iRacing and get in the car &mdash; recording starts when you get in and stops when you get out.</li>
-        <li>That is it: no plugins to install. Xenith reads the SDK feed directly.</li>
-      </ol>
-      <p class="honest"><strong>Good to know:</strong> live tyre temperatures are only spoken about when the sim actually
-      reports them fresh &mdash; pit-lane samples are never presented as live readings.</p>
-    </div>
-
-    <div class="simcard" id="sim-acc">
-      <h3>Assetto Corsa Competizione (ACC)</h3>
-      <p><strong>What you get:</strong> zero-plugin Windows shared-memory telemetry, a full spotter, the Paul crew
-      chief and local lap recording. Recorded ACC sessions open in the same Analysis views as iRacing laps.
-      Xenith opens ACC&rsquo;s shared-memory pages (<code>Local\acpmf_physics</code>, <code>Local\acpmf_graphics</code>,
-      <code>Local\acpmf_static</code>) read-only &mdash; nothing to install in the sim.</p>
-      <ol class="step">
-        <li>Start Xenith and the radio, then launch ACC and get on track.</li>
-        <li>Xenith picks up speed, RPM, gear, throttle/brake/steer, fuel, tyre temperatures and pressures, flags and gaps, and projects spotter calls from ACC&rsquo;s car coordinates.</li>
-      </ol>
-      <p class="honest"><strong>Honest limits:</strong> ACC shared memory does not expose external pit-menu commands, so pit
-      strategy is verbal/HUD-only &mdash; Xenith will advise but cannot dial services in for you. It also does not expose
-      full setup files (car/track IDs only), so setup metadata stays unknown rather than guessed.</p>
-    </div>
-
-    <div class="simcard" id="sim-lmu">
-      <h3>Le Mans Ultimate (LMU)</h3>
-      <p><strong>What you get:</strong> spotter and Paul crew-chief calls, lap recording, and live telemetry
-      including Hypercar <strong>Virtual Energy</strong> (hybrid) data where the sim provides it &mdash; fuel guidance follows
-      the Virtual Energy figure LMU reports, and stays quiet when it isn&rsquo;t reported. Xenith reads the rFactor 2
-      Shared Memory Map Plugin maps (<code>$rFactor2SMMP_Telemetry$</code> and <code>$rFactor2SMMP_Scoring$</code>) read-only.</p>
-      <ol class="step">
-        <li><strong>Close Le Mans Ultimate</strong> if it is running.</li>
-        <li><strong>Install the rFactor 2 Shared Memory Map Plugin</strong> into LMU: copy the plugin DLL into the sim&rsquo;s
-          <code>Plugins</code> folder (in your Steam library under <code>common\Le Mans Ultimate\Plugins</code>).</li>
-        <li><strong>Start Le Mans Ultimate</strong> and make sure the plugin is loaded/enabled in the sim, then get on track.</li>
-        <li>Start the Xenith radio &mdash; telemetry, scoring gaps and positions flow in, and recording starts with your laps.</li>
-      </ol>
-      <p class="honest"><strong>Honest limits:</strong> the LMU pit menu has no official command interface, so Xenith does
-      <strong>not</strong> use pit macros to press menu buttons for you &mdash; pit strategy stays verbal. Setup metadata is not
-      claimed from LMU either.</p>
-    </div>
-
-    <div class="simcard" id="sim-acevo">
-      <h3>Assetto Corsa EVO</h3>
-      <p><strong>What you get:</strong> Early-Access shared-memory telemetry (the Kunos <code>Local\acpmf_*</code> pages) and
-      local session recording, read through a guarded reader so unpopulated channels simply stay empty and are
-      reported unavailable &mdash; never fabricated.</p>
-      <ol class="step">
-        <li>Start Xenith and the radio, then launch Assetto Corsa EVO and get on track. No plugins to install.</li>
-      </ol>
-      <p class="honest"><strong>Honest limits:</strong> EVO is in Early Access and its published channels are still expanding,
-      so expect fewer live calls than iRacing for now, and honest silence where EVO has not published data yet.
-      Support deepens as the sim&rsquo;s channels grow.</p>
-    </div>
-  </section>
-
-  <!-- 3 -->
-  <section id="paul-pauline">
-    <h2><span class="n">3</span>Free Paul &amp; Pauline</h2>
-    <p>Paul and Pauline are Xenith&rsquo;s free crew-chief voices. They run locally on your PC, call the race as it
-    happens &mdash; <em>&ldquo;Car left&hellip; clear&rdquo;</em>, flags, gaps and pit reminders &mdash; and need no account, microphone
-    conversation or network.</p>
-    <ul>
-      <li><strong>Automatic Crew Chief V4 import:</strong> on first run, if Crew Chief V4 is on your PC, Xenith reads your
-        existing bindings and setup across automatically &mdash; strictly read-only. It never touches, moves or rewrites
-        Crew Chief&rsquo;s own files, so switching over doesn&rsquo;t mean re-binding the wheel, and Crew Chief keeps working as before.</li>
-      <li><strong>Your own audio:</strong> Paul/Pauline have an <strong>independent volume slider</strong> and their own
-        <strong>output-device selection</strong> in Settings, separate from James &mdash; route the crew chief to your headset
-        while James stays on your speakers, or balance them however you like.</li>
-      <li><strong>Voice packs:</strong> pick Paul or Pauline and the pack you prefer for spotter calls.</li>
-      <li><strong>11 languages:</strong> English, Spanish, Portuguese, French, German, Japanese, Korean, Chinese, Arabic,
-        Hindi and Turkish &mdash; studio voice packs, not machine-translated prompts.</li>
-    </ul>
-    <p>Paul and Pauline are also a good first radio check: if spotter calls arrive clearly, your audio routing
-    is right before you ever talk to James.</p>
-
-    <h3 id="crewchief-actions">All 21 Bindable &amp; Voice Crew Chief Actions</h3>
-    <p>Every action below can be bound to a wheel button or keyboard key in Settings &mdash; Talk is <em>hold</em>-to-talk,
-    everything else fires once per press (rapid repeats are debounced, so a resting thumb can&rsquo;t spam you).
-    The same actions are available by voice where hands-free makes sense. Anything a sim doesn&rsquo;t expose is
-    reported unavailable for that sim, never invented.</p>
-    <div class="tablewrap">
-    <table>
-      <tr><th>#</th><th>Action</th><th>What you hear / what happens</th><th>Type</th></tr>
-      <tr><td>1</td><td><strong>Talk to crew chief</strong></td><td>Hold to talk to your crew chief.</td><td>Hold</td></tr>
-      <tr><td>2</td><td><strong>Last lap time</strong></td><td>Hear your last lap time.</td><td>Press</td></tr>
-      <tr><td>3</td><td><strong>Fuel remaining</strong></td><td>Hear how much fuel you have left.</td><td>Press</td></tr>
-      <tr><td>4</td><td><strong>Damage report</strong></td><td>Hear repair times and engine warnings.</td><td>Press</td></tr>
-      <tr><td>5</td><td><strong>Gap ahead and behind</strong></td><td>Hear the gaps to the cars either side.</td><td>Press</td></tr>
-      <tr><td>6</td><td><strong>Pit &amp; tyre status</strong></td><td>Hear pit service selections and the last pit tyre measurement.</td><td>Press</td></tr>
-      <tr><td>7</td><td><strong>Radio check</strong></td><td>Hear a short radio check from your crew chief.</td><td>Press</td></tr>
-      <tr><td>8</td><td><strong>Tyres</strong></td><td>Hear tyre temps, wear and pressures, with honest freshness when live data is unavailable.</td><td>Press</td></tr>
-      <tr><td>9</td><td><strong>Brakes and engine</strong></td><td>Hear brake, oil and water temps and engine warnings, with unavailable channels said plainly.</td><td>Press</td></tr>
-      <tr><td>10</td><td><strong>Sectors</strong></td><td>Hear the last and best sector splits and the sector delta.</td><td>Press</td></tr>
-      <tr><td>11</td><td><strong>Car ahead</strong></td><td>Hear who is ahead: name, class, pace, gap trend and rating when exposed.</td><td>Press</td></tr>
-      <tr><td>12</td><td><strong>Car behind</strong></td><td>Hear who is behind: name, class, pace, gap trend and rating when exposed.</td><td>Press</td></tr>
-      <tr><td>13</td><td><strong>Pit window</strong></td><td>Hear the mandatory-stop state, fuel laps left and the predicted rejoin.</td><td>Press</td></tr>
-      <tr><td>14</td><td><strong>Session status</strong></td><td>Hear position, class position, laps and time left, flags and track temperature.</td><td>Press</td></tr>
-      <tr><td>15</td><td><strong>Quiet mode</strong></td><td>Turn quiet mode on: only critical spotter and flag calls, no routine chatter.</td><td>Press</td></tr>
-      <tr><td>16</td><td><strong>Normal verbosity</strong></td><td>Turn quiet mode off and restore normal call verbosity.</td><td>Press</td></tr>
-      <tr><td>17</td><td><strong>Repeat last message</strong></td><td>Hear the last thing the crew chief said again.</td><td>Press</td></tr>
-      <tr><td>18</td><td><strong>Pit: fuel to finish</strong></td><td>Dial fuel to the finish into pit service, with verified readback where the sim supports it.</td><td>Press</td></tr>
-      <tr><td>19</td><td><strong>Pit: clear all</strong></td><td>Clear every pit service selection, with verified readback where the sim supports it.</td><td>Press</td></tr>
-      <tr><td>20</td><td><strong>Pit: all four tyres</strong></td><td>Select all four tyres for the pit stop, with verified readback where the sim supports it.</td><td>Press</td></tr>
-      <tr><td>21</td><td><strong>Pit: fast repair</strong></td><td>Request a fast repair at the pit stop, with verified readback where the sim supports it.</td><td>Press</td></tr>
-    </table>
-    </div>
-    <p class="note">Pit-service actions (18&ndash;21) only take effect where the sim offers a supported command path with
-    readback &mdash; currently iRacing. In ACC and LMU they are honestly reported unavailable instead of pretending a
-    menu macro worked.</p>
-  </section>
-
-  <!-- 4 -->
-  <section id="james-jamie">
-    <h2><span class="n">4</span>James &amp; Jamie</h2>
-    <p><strong>James</strong> is the live race engineer: a real two-way conversation grounded in your session &mdash;
-    pace, fuel, tyres where the sim reports them, traffic, strategy and your own history. The same engineer is
-    called <strong>Jamie</strong> when you choose a female voice; the name follows the voice, and you can rename
-    either in Settings without losing your choice.</p>
-    <h3>Race mode vs practice coaching</h3>
-    <ul>
-      <li><strong>Serious Race Mode</strong> keeps calls short and prioritised: gaps, flags, fuel to the flag and the
-        things that need acting on now.</li>
-      <li><strong>Practice coaching</strong> talks more: corner-by-corner feedback, debriefs after a run, and
-        controlled setup experiments compared like-for-like.</li>
-      <li><strong>Post-Session Review</strong> switches James to analysis after the flag: debriefs, comparisons and next-session plans.</li>
-    </ul>
-    <p>James follows your session phase automatically &mdash; see <a href="#session-modes">Automatic Session Modes</a>
-    above for how to override or switch that off.</p>
-    <h3>Race objectives</h3>
-    <p>Tell James what the session is for &mdash; <em>&ldquo;I want a clean tenth at the hairpin&rdquo;</em>, <em>&ldquo;get me to the
-    flag with no incidents&rdquo;</em> &mdash; and he tracks that objective through the session rather than wandering off
-    into generic advice.</p>
-    <h3>DeskPilot permissions</h3>
-    <p>DeskPilot is the optional layer that lets the radio help around the PC &mdash; music, looking at a window you
-    choose, opening things you ask for. It is governed by a master switch in Settings: turn DeskPilot off and
-    every sub-permission closes immediately. Each permission explains what it enables before you allow it, and
-    nothing runs on implied consent. See <a href="#permissions">DeskPilot &amp; Permissions</a> under Privacy for the full list.</p>
-  </section>
-
-  <!-- 5 -->
-  <section id="telemetry">
-    <h2><span class="n">5</span>Telemetry Analysis, Corner Grader &amp; Garage 61</h2>
-    <p>After the session, open <strong>Analysis</strong>. Your recorded laps &mdash; from any supported sim &mdash; can be
-    compared corner by corner against your best clean lap, with the biggest losses shown first.</p>
-    <h3>Corner Grader</h3>
-    <p>The Corner Grader scores every verified corner from <strong>0 to 100</strong> and ranks where the time
-    went &mdash; braking point, apex speed and throttle pickup &mdash; then summarises the top losses in plain words you
-    can act on next run. Only corners the telemetry really supports are graded.</p>
-
-    <h3 id="garage61-import">Recovering Your Own History: Importing Garage 61 Laps</h3>
-    <p>Garage 61 is integral to sim racing &mdash; a huge amount of every driver&rsquo;s history lives there &mdash; so Xenith
-    interoperates with it properly: your own Garage 61 laps become first-class comparison material in Xenith,
-    with timestamps, car and track metadata preserved. Import works two ways:</p>
-    <h4>One file at a time</h4>
-    <ol class="step">
-      <li>Open <strong>Analysis</strong> and choose <strong>Import a Garage 61 CSV</strong> (or drop the file onto the page).</li>
-      <li>Xenith matches it against your own lap in the <strong>same car and layout</strong> and keeps the import
-        labelled as a reference lap, separate from your own recordings.</li>
-      <li>Weather, fuel and setup for an imported lap are honestly <strong>unknown</strong> unless the CSV recorded them
-        &mdash; the comparison uses the channels the CSV really contains and says so.</li>
-    </ol>
-    <h4>A whole folder at once</h4>
-    <ol class="step">
-      <li>Sign in at <strong>garage61.net</strong>.</li>
-      <li>Open one of your laps and export/download its CSV (<strong>Garage 61 lap CSV</strong>). Repeat for each lap you
-        want, keeping the downloaded filenames.</li>
-      <li>Put the CSVs in one folder, then in Xenith choose <strong>Analysis: Import Garage 61 CSV folder</strong> and
-        pick that folder &mdash; every lap imports in one go, one bad file never sinks the batch.</li>
-      <li>Xenith deduplicates by Garage 61 lap id: importing the same folder twice adds nothing the second time,
-        and re-syncs can never create duplicates.</li>
-    </ol>
-    <div class="card notice">
-      <p><strong>Honest about the format.</strong> Garage 61 CSVs are not full raw telemetry: lap timing is rebuilt from
-      distance and speed, and weather, setup, fuel and tyres are only as recorded in the export. Xenith never
-      upgrades a CSV into fake raw samples.</p>
-    </div>
-
-    <h3 id="garage61-oauth">One-Click Garage 61 Recovery (OAuth2)</h3>
-    <p>Once Xenith&rsquo;s single Garage 61 application registration is enabled, recovery becomes one click: connect
-    <strong>your own</strong> Garage 61 account using OAuth2 (authorization code + PKCE, <code>driving_data</code> scope &mdash; the
-    standard sign-in redirect, no password handed to Xenith, no personal API key, and no per-user developer app
-    for you to register). Xenith then syncs your Garage 61 events and laps into local storage on this PC,
-    deduplicated by lap id so re-syncs add nothing twice.</p>
-    <ul>
-      <li>Until that registration is switched on, the app says so plainly and the <strong>manual CSV folder import
-        above is the working fallback</strong> &mdash; same laps, same deduplication, no account connection needed.</li>
-      <li>Recovered laps stay <strong>on your PC</strong> (a metadata sidecar plus the verbatim CSV per lap) and are never uploaded anywhere.</li>
-    </ul>
-
-    <h3 id="confounders">Fair Comparisons: How Xenith Flags Confounders</h3>
-    <p>Two laps are only called <strong>like-for-like</strong> when every condition that matters was recorded on both and
-    matches. When it doesn&rsquo;t, Xenith names the difference as a <strong>confounder</strong> &mdash; spoken first, in plain
-    English &mdash; instead of crediting it to your driving:</p>
-    <ul>
-      <li><strong>Setup:</strong> changed wing, brake bias, ride height or setup name (&ldquo;cross-setup&rdquo;), or a fixed setup against an open one.</li>
-      <li><strong>BoP:</strong> changed BoP weight penalty or power adjustment (&ldquo;cross-bop&rdquo;).</li>
-      <li><strong>Weather:</strong> track/air temperature, wind, or a wet surface against a dry one (&ldquo;cross-condition&rdquo;).</li>
-      <li><strong>Fuel and tyres:</strong> different fuel load at lap start, or a different tyre compound code.</li>
-      <li><strong>Not recorded:</strong> if setup, BoP, weather or compound is missing from either lap, Xenith says
-        &ldquo;not recorded &mdash; a difference can&rsquo;t be ruled out&rdquo;. Unknown stays unknown; it is never treated as &ldquo;same&rdquo;.</li>
-    </ul>
-    <div class="card notice">
-      <p><strong>Evidence, not folklore.</strong> A lap from a different car, track or day is never silently
-      mixed into your run. If a comparison can&rsquo;t be made fairly, Xenith says why.</p>
-    </div>
-  </section>
-
-  <!-- 6 -->
-  <section id="privacy-updates">
-    <h2><span class="n">6</span>Privacy, Local Storage, Permissions &amp; Updates</h2>
-
-    <h3 id="privacy-table">What Stays on Your PC vs What Goes to the Cloud</h3>
-    <div class="tablewrap">
-    <table>
-      <tr><th>Stays strictly on your PC</th><th>Goes out, and when</th></tr>
-      <tr>
-        <td>Settings and permission switches; conversation memory and journals; recorded laps and iRacing
-        <code>.ibt</code> recordings; your recovered Garage 61 history store; lap notes, goals and pinned reference laps.</td>
-        <td><strong>Talking to James:</strong> your voice, plus the session context he needs to answer (live car/session
-        facts, and anything you ask him to look at). His voice and reasoning run with OpenAI, routed through
-        Xenith&rsquo;s server (Microsoft Azure); providers don&rsquo;t train on it and may keep safety/misuse logs for up to 30 days.</td>
-      </tr>
-      <tr>
-        <td>A bug report you start with &ldquo;note that bug&rdquo; is saved <strong>on this PC only</strong> &mdash; nothing is sent
-        until you preview it and press submit yourself.</td>
-        <td><strong>Only when you ask:</strong> the words James reads from a screen you shared, contents of folders you
-        added for file reading, and web-search words (search runs via DuckDuckGo). Each switch says exactly this
-        before you turn it on.</td>
-      </tr>
-      <tr>
-        <td>DeskPilot preferences: which apps, windows, monitors and folders James may touch. Off by default.</td>
-        <td><strong>Signing in</strong> and <strong>Anonymous performance diagnostics</strong> (toggle below): route names,
-        latency and success/failure counts only &mdash; <strong>no email, no account, no chat, no audio, no personal telemetry</strong>.</td>
-      </tr>
-    </table>
-    </div>
-    <ul>
-      <li><strong>Session-only notes</strong> stay with the running session instead of becoming permanent memory.</li>
-      <li>Bug-report text is scrubbed of passwords, tokens and keys <strong>before</strong> it is stored or sent.</li>
-    </ul>
-
-    <h3 id="storage-trim">Storage Limit &amp; Automatic Trim</h3>
-    <p>Xenith keeps a lot of laps, so its own managed telemetry folder has an optional budget:</p>
-    <ul>
-      <li><strong>Storage limit:</strong> pick 500 MB, 2 GB, 5 GB or 10 GB &mdash; or <strong>Unlimited</strong> (the default).</li>
-      <li><strong>Trim old telemetry:</strong> switch this on and, when the managed folder is over your limit, Xenith
-        removes the <strong>oldest raw telemetry files first</strong> until it fits again. Trimming is off until you enable it.</li>
-      <li><strong>Never trimmed:</strong> pinned reference laps, lap notes and answers, goals, session summaries and
-        indexes &mdash; and your iRacing <code>.ibt</code> recordings, which trim never touches at all.</li>
-      <li>The trade-off is stated up front in Settings: after a trim, James may not be able to inspect very old
-        raw lap traces that are gone &mdash; everything kept stays fully usable.</li>
-    </ul>
-    <h4>Anonymous performance telemetry</h4>
-    <p>The <strong>Anonymous performance diagnostics</strong> switch (Settings &gt; Diagnostics) sends only anonymous numbers
-    &mdash; how quickly James answers (milliseconds) and how often his tools fail &mdash; so problems can be spotted.
-    It never sends conversations, audio, email or personal telemetry, and turning it off changes nothing else.</p>
-
-    <h3 id="permissions">DeskPilot &amp; Granular Permissions</h3>
-    <p>James starts with <strong>no access to the rest of your PC</strong>. DeskPilot is the opt-in layer that can change
-    that, one named switch at a time; its master switch is <strong>off by default</strong>, and turning it off revokes every
-    sub-permission immediately. Each switch explains what it enables and what leaves the PC before you allow it:</p>
-    <div class="tablewrap">
-    <table>
-      <tr><th>Switch (in Settings)</th><th>What turning it on allows</th><th>What leaves your PC</th></tr>
-      <tr><td>Look at my screen</td><td>One still picture when you ask, only of monitors/windows you pick. Never video, never on a timer.</td><td>The picture itself isn&rsquo;t sent or saved; the words found go to OpenAI with your question.</td></tr>
-      <tr><td>See what&rsquo;s open</td><td>Names of open windows and running programs, so James knows context.</td><td>Only when you ask; window/program names go with your question.</td></tr>
-      <tr><td>Play music</td><td>Play/pause/skip in YouTube Music or your chosen player when you ask.</td><td>YouTube sees the search, like any browser visit.</td></tr>
-      <tr><td>Open web pages</td><td>Open a page in your browser, in the background, when you ask.</td><td>The website sees a normal visit.</td></tr>
-      <tr><td>Open folders</td><td>Open Downloads/Documents-style folders in Explorer. It does not read inside them.</td><td>Nothing leaves this PC.</td></tr>
-      <tr><td>Work with programs</td><td>Start/check everyday programs &mdash; optionally limited to a list you pick.</td><td>Only when you ask; tool results go with your question.</td></tr>
-      <tr><td>Use mouse &amp; keyboard <em>(sensitive)</em></td><td>Click, type and scroll in windows you choose. Never while iRacing is open, never in the Xenith window.</td><td>Only when you ask; what he reads goes with your question.</td></tr>
-      <tr><td>Advanced terminal / commands <em>(sensitive)</em></td><td>Run terminal or system commands when you ask &mdash; a separate opt-in on top of program permissions.</td><td>Only when you ask; command output goes with your question.</td></tr>
-      <tr><td>Read files</td><td>Find/read documents only in folders you add. Files that look like passwords or keys stay closed.</td><td>What James reads out goes to OpenAI with your question.</td></tr>
-      <tr><td>Save files</td><td>Save a new note/debrief when you ask, only in folders you add. Never edits or deletes.</td><td>Nothing leaves this PC.</td></tr>
-    </table>
-    </div>
-    <p>Core racing switches (live sim data, your laps, microphone, clock) are separate from DeskPilot and are
-    described in their own words in Settings. Every refusal is checked where the action would happen, so
-    switching something off counts from that moment &mdash; not from the next restart.</p>
-
-    <h3 id="updates">Session-Safe Updates</h3>
-    <p>Updates are downloaded and hash-checked before anything is offered, and an install <strong>never</strong>
-    happens mid-session: auto-install is allowed only when the radio is off, you are not on track and no
-    simulator is active.</p>
-    <ul>
-      <li><strong>Deferring works.</strong> <em>&ldquo;Later&rdquo;</em> remembers the version you put off across restarts, so
-        you are not nagged about the same copy. A genuinely newer version clears the defer, and checking for
-        updates by hand in Settings always works immediately.</li>
-      <li><strong>Rollback:</strong> before an update is applied, the current working installer is archived
-        beside a hash record. A rollback is offered only if that archived copy still matches its record
-        exactly &mdash; a missing or damaged archive means no rollback is offered, and nothing unverified ever runs.</li>
-    </ul>
-  </section>
-
-  <!-- 7 -->
-  <section id="support">
-    <h2><span class="n">7</span>Troubleshooting, Support &amp; Bug Tickets</h2>
-    <div class="tablewrap">
-    <table>
-      <tr><th>You see</th><th>Try</th></tr>
-      <tr><td>Nothing is heard</td><td>Check the speaker/headset choice in Settings, confirm the voice you picked
-          (James/Jamie or Paul/Pauline) is installed, and run the hear-check in setup. The radio never competes
-          with a live conversation.</td></tr>
-      <tr><td>James can&rsquo;t hear you</td><td>Re-pick the microphone in Settings and check your push-to-talk wheel
-          binding fires &mdash; the same binding list Paul imported from Crew Chief comes from.</td></tr>
-      <tr><td>No laps in Analysis</td><td>Confirm you got <em>in the car</em> (recording starts then) and, in
-          iRacing, that telemetry recording is enabled in the sim itself. In LMU, confirm the Shared Memory
-          Map Plugin is installed and loaded (section 2).</td></tr>
-      <tr><td>The update notice vanished</td><td>You deferred that version &mdash; it is remembered on purpose.
-          Use <strong>Check for updates</strong> in Settings whenever you want it back.</td></tr>
-      <tr><td>The radio goes quiet in a race</td><td>That can be deliberate: Serious Race Mode holds non-urgent
-          calls under braking and in traffic. Ask directly and you&rsquo;ll still get an answer.</td></tr>
-    </table>
-    </div>
-
-    <h3 id="bug-tickets">&ldquo;Note That Bug&rdquo; &amp; the Bug Button</h3>
-    <p>Mid-session, just say <code>Note that bug</code> &mdash; or tap the quiet bug button in the UI. Xenith saves what was
-    just said, what James looked up and the app&rsquo;s own log <strong>on this PC</strong>, then opens a preview with your
-    description and diagnostics attached. Read it, then submit: nothing is emailed anywhere until you press
-    send, and credentials are scrubbed out first.</p>
-    <p>The report becomes a tracked private ticket (a reference like <code>XR-BUG-20261226-0001</code>) and the owner is
-    notified immediately. Quote that reference by email and you go straight to the right conversation.</p>
-
-    <h3>People, not just forms</h3>
-    <ul>
-      <li><strong>Email:</strong> <a href="mailto:support@xenithradio.com">support@xenithradio.com</a> for support and bug follow-ups;
-        <a href="mailto:hello@xenithradio.com">hello@xenithradio.com</a> for general questions and Closed Alpha access.</li>
-      <li><strong>Direct contact:</strong> mention your <code>XR-BUG-&hellip;</code> reference (if you filed one) and you&rsquo;ll be
-        dealing with the actual owner, not a ticket queue.</li>
-    </ul>
-
-    <h3 id="byok-accounts">Accounts: BYOK, Cancelling &amp; Deleting</h3>
-    <details class="faq">
-      <summary>What is Bring-Your-Own-Key (BYOK)? Do I need it?</summary>
-      <p>No &mdash; the normal James subscription needs no key of your own. BYOK is an optional arrangement for drivers
-      who prefer to fund the <em>brain/reasoning</em> part of James with their own OpenAI API key. You still need the
-      same Xenith James subscription; bring-your-own-key never replaces it.</p>
-      <p>Where BYOK helps: a request served by <strong>your own key consumes 0 of your Xenith managed allowance</strong>.
-      What still counts against your Xenith allowance is everything Xenith itself pays for &mdash; notably
-      <strong>managed voice</strong> &mdash; plus any non-BYOK request. And keep the two wallets straight: an ordinary
-      <strong>ChatGPT subscription is separate</strong> from OpenAI API usage &mdash; ChatGPT does not pay your API bill, and
-      API usage is billed by OpenAI under your key, outside Xenith.</p>
-    </details>
-    <details class="faq">
-      <summary>How do I cancel? What happens to my laps?</summary>
-      <p>Open Xenith Radio, go to <strong>Settings &gt; Account</strong> and press <strong>Cancel subscription</strong>. That is a clean
-      cancellation: renewal stops, you keep James until the end of the period you paid for (a trial simply ends
-      and is never charged), and your account stays exactly as it was. Paul, Pauline and your lap analysis remain
-      free &mdash; cancelling never deletes your account, your laps or your history.</p>
-    </details>
-    <details class="faq">
-      <summary>Cancelling vs deleting my account &mdash; what&rsquo;s the difference?</summary>
-      <p><strong>Cancelling</strong> (above) stops billing and nothing more. <strong>Deleting your account</strong> is a separate,
-      explicit request: it is recorded as pending, support is notified, you can cancel the request while it is
-      still pending, and only when it is completed does the account get disabled and its devices signed out.
-      Cancelling a subscription never creates a deletion request and never prompts you for a data export.
-      To request deletion, contact <a href="mailto:support@xenithradio.com">support@xenithradio.com</a>.</p>
-    </details>
-  </section>
-
-  <footer>
-    Xenith Radio &mdash; closed alpha. Capabilities vary by simulator, as described above; where the sim does not
-    report a channel, Xenith says so instead of guessing.
-  </footer>
+  <a class="pill" href="../account.html" data-i18n="navSignIn">Sign in</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span data-i18n="menuLbl">Menu</span></button>
+</header>
+<div class="guide-top" data-no-swap>
+  <h1 id="guide-title">How to use Xenith Radio</h1>
+  <p class="lead" id="guide-lead">Set it up once, then drive. Every answer here is short, and the search covers all of it.</p>
+  <form class="find" id="guide-search" role="search">
+    <label class="visually-hidden" for="guide-find" id="guide-find-name">Search the guide</label>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+    <input id="guide-find" type="search" placeholder="Search the guide" autocomplete="off" enterkeyhint="search">
+  </form>
+</div>
+<main class="guide" id="main" data-no-swap>
+  <div class="contents"><details id="guide-fold" open><summary id="guide-contents">Contents</summary><nav id="guide-list" aria-label="Contents"><div><h2>Start here</h2><ul><li><a href="#getting-started">Set up and do a radio check</a></li><li><a href="#hands-free">Use it in VR, hands on the wheel</a></li><li><a href="#free-vs-trial">What’s free and what isn’t</a></li></ul></div><div><h2>Your sim</h2><ul><li><a href="#simulators">What works in each sim</a></li><li><a href="#sim-iracing">iRacing</a></li><li><a href="#sim-acc">Assetto Corsa Competizione</a></li><li><a href="#sim-lmu">Le Mans Ultimate</a></li><li><a href="#sim-acevo">Assetto Corsa EVO</a></li></ul></div><div><h2>On the radio</h2><ul><li><a href="#paul-pauline">Paul, your crew chief</a></li><li><a href="#crewchief-actions">Buttons for your wheel</a></li><li><a href="#james-jamie">James, your race engineer</a></li><li><a href="#session-modes">Practice, race and afterwards</a></li><li><a href="#desktop">James on your desktop</a></li></ul></div><div><h2>Your laps</h2><ul><li><a href="#telemetry">Compare two laps</a></li><li><a href="#season">Plan your iRacing season</a></li><li><a href="#confounders">When two laps aren’t a fair match</a></li><li><a href="#garage61-import">Bring in laps from Garage 61</a></li><li><a href="#storage-trim">Keep your laps from filling the disk</a></li></ul></div><div><h2>Your PC</h2><ul><li><a href="#privacy-table">What stays on your PC</a></li><li><a href="#permissions">Let James use your PC</a></li><li><a href="#updates">Updates</a></li></ul></div><div><h2>Help</h2><ul><li><a href="#support">Fix a problem</a></li><li><a href="#bug-tickets">Report a bug from the car</a></li><li><a href="#byok-accounts">Your account, cancelling and your own key</a></li></ul></div></nav></details></div>
+  <div><p id="guide-none" role="status" hidden>Nothing found. Try another word.</p><div class="topics" id="guide-topics"><section class="part"><h2>Start here</h2><article id="getting-started"><h3>Set up and do a radio check</h3><p>You need a Windows 10 or 11 PC, one of the four sims, a microphone and headphones.</p><ol class="do"><li>Run the installer from your Closed Alpha invitation.</li><li>Pick your language, then the voice you want to hear.</li><li>Choose your microphone and headphones, and play the test sound.</li><li>Start your sim and get in the car. Xenith Radio notices by itself.</li><li>Press <b class="ui">Start radio</b> and say: “James, radio check.”</li></ol><p>After a couple of laps, ask “How was that lap?”. The answer comes from the lap you just drove.</p><p class="note">Closed Alpha builds aren’t signed yet, so Windows may ask before it runs the installer. Only run a copy that came from your own invitation.</p></article><article id="hands-free"><h3>Use it in VR, hands on the wheel</h3><p>You never have to lift the headset. Put three things on wheel buttons and use your voice for the rest.</p><ol class="do"><li>Open <b class="ui">Crew Chief</b> and find <b class="ui">Talk to crew chief</b>.</li><li>Choose <b class="ui">Bind button</b>, then press the button on your wheel.</li><li>Do the same for <b class="ui">Quiet mode</b> and <b class="ui">Repeat last message</b>.</li></ol><p>To talk to James with a button too, open <b class="ui">Settings</b> and choose <b class="ui">Hold a button</b>.</p><p>Then just ask: “Fuel to the finish.” “What’s the gap behind?” “Skip this song.”</p></article><article id="free-vs-trial"><h3>What’s free and what isn’t</h3><table class="facts pairs"><thead><tr><th scope="col">Part</th><th scope="col">Price</th><th scope="col">What you need</th></tr></thead><tbody><tr><th scope="row">Paul, your crew chief and spotter</th><td data-th="Price">Free forever</td><td data-th="What you need">No account, no card</td></tr><tr><th scope="row">Lap recording and comparison</th><td data-th="Price">Free forever</td><td data-th="What you need">No account, no card</td></tr><tr><th scope="row">James, your race engineer</th><td data-th="Price">7 days free, then US$14.99 a month or US$149 a year</td><td data-th="What you need">An account. No card for the free week</td></tr></tbody></table><p>When the free week ends, James stops and nothing is charged. Paul and your laps carry on.</p><p>Closed Alpha drivers pay US$11.99 a month for as long as they stay subscribed.</p></article></section><section class="part"><h2>Your sim</h2><article id="simulators"><h3>What works in each sim</h3><p>Each sim shares different data. When a sim doesn’t report something, Xenith Radio tells you instead of guessing.</p><table class="ticks"><thead><tr><td></td><th scope="col">iRacing</th><th scope="col">ACC</th><th scope="col">LMU</th><th scope="col">AC EVO</th></tr></thead><tbody><tr><th scope="row">James live on the radio</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td></tr><tr><th scope="row">Fuel, lap times and race calls</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td></tr><tr><th scope="row">Lap recording and comparison</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td></tr><tr><th scope="row">Cars left and right</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden">No</span></td></tr><tr><th scope="row">Hybrid and virtual energy</th><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden">No</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden">No</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden">No</span></td></tr><tr><th scope="row">Pit menu by voice</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden">No</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden">No</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden">No</span></td></tr><tr><th scope="row">Garage 61 import</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden">Yes</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden">No</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden">No</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden">No</span></td></tr></tbody></table></article><article id="sim-iracing"><h3>iRacing</h3><ol class="do"><li>Start Xenith Radio, then iRacing.</li><li>Get in the car. Recording starts by itself and stops when you get out.</li></ol><p>There is nothing to install in the sim. You can also set fuel, tyres and fast repair by voice, and hear them confirmed.</p></article><article id="sim-acc"><h3>Assetto Corsa Competizione</h3><ol class="do"><li>Start Xenith Radio, then ACC.</li><li>Get on track.</li></ol><p>There is nothing to install. ACC doesn’t let other programs change its pit menu, so James tells you what to set and you set it.</p></article><article id="sim-lmu"><h3>Le Mans Ultimate</h3><p>Le Mans Ultimate needs one free plugin, the rFactor 2 Shared Memory Map Plugin.</p><ol class="do"><li>Close Le Mans Ultimate.</li><li>Copy the plugin’s DLL file into <code dir="ltr">Le Mans Ultimate\Plugins</code> in your Steam library.</li><li>Start the sim and check that the plugin is turned on.</li><li>Get on track, then start the radio.</li></ol><p>In a Hypercar, fuel advice follows the virtual energy the sim reports. You change the pit menu yourself.</p></article><article id="sim-acevo"><h3>Assetto Corsa EVO</h3><ol class="do"><li>Start Xenith Radio, then AC EVO.</li><li>Get on track.</li></ol><p>There is nothing to install. EVO is still in early access and shares less data, so you’ll hear fewer calls than in the other sims. There are no left and right calls yet.</p></article></section><section class="part"><h2>On the radio</h2><article id="paul-pauline"><h3>Paul, your crew chief</h3><p>Paul calls what you can’t see: cars alongside, flags, gaps, fuel and the pit lane. The voice is on your PC, so it works without internet.</p><ol class="do"><li>Open <b class="ui">Crew Chief</b> and press <b class="ui">Start Crew Chief</b>.</li><li>Press <b class="ui">Radio check</b> to hear a test call.</li><li>To have it ready every time, tick <b class="ui">Start Crew Chief when I join a session</b>.</li></ol><ul class="points"><li><b>Volume and headphones:</b> set them on the same page. They’re separate from James’s.</li><li><b>Too much talking?</b> Turn on <b class="ui">Quiet mode</b>. You’ll still hear cars alongside and flags.</li><li><b>Coming from Crew Chief V4?</b> Your button bindings are copied across the first time. The old program is left as it was.</li></ul></article><article id="crewchief-actions"><h3>Buttons for your wheel</h3><p>Any of these can go on a wheel button or a key. Open <b class="ui">Crew Chief</b>, choose <b class="ui">Bind button</b> beside it and press the button you want.</p><table class="facts"><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><b class="ui">Talk to crew chief</b></th><td data-th="What it does">Hold it to talk</td></tr><tr><th scope="row"><b class="ui">Radio check</b></th><td data-th="What it does">A short test call</td></tr><tr><th scope="row"><b class="ui">Car ahead</b></th><td data-th="What it does">Who it is, their pace and whether you’re catching them</td></tr><tr><th scope="row"><b class="ui">Car behind</b></th><td data-th="What it does">Who it is, their pace and whether they’re catching you</td></tr><tr><th scope="row"><b class="ui">Last lap time</b></th><td data-th="What it does">Reads your last lap</td></tr><tr><th scope="row"><b class="ui">Fuel remaining</b></th><td data-th="What it does">Litres left, how many laps that is and whether you’ll finish</td></tr><tr><th scope="row"><b class="ui">Damage report</b></th><td data-th="What it does">Repair times and engine warnings</td></tr><tr><th scope="row"><b class="ui">Gap ahead and behind</b></th><td data-th="What it does">The gaps to the cars around you</td></tr><tr><th scope="row"><b class="ui">Pit &amp; tyre status</b></th><td data-th="What it does">What’s ticked for the next stop</td></tr><tr><th scope="row"><b class="ui">Tyres</b></th><td data-th="What it does">Temperatures, wear and pressures</td></tr><tr><th scope="row"><b class="ui">Brakes and engine</b></th><td data-th="What it does">Temperatures and warnings</td></tr><tr><th scope="row"><b class="ui">Sectors</b></th><td data-th="What it does">Your last and best sectors</td></tr><tr><th scope="row"><b class="ui">Pit window</b></th><td data-th="What it does">Laps of fuel left and where you’d rejoin</td></tr><tr><th scope="row"><b class="ui">Session status</b></th><td data-th="What it does">Position, laps left, flags and track temperature</td></tr><tr><th scope="row"><b class="ui">Quiet mode</b></th><td data-th="What it does">Only cars alongside and flags</td></tr><tr><th scope="row"><b class="ui">Normal verbosity</b></th><td data-th="What it does">Turns quiet mode off</td></tr><tr><th scope="row"><b class="ui">Repeat last message</b></th><td data-th="What it does">Says it again</td></tr><tr><th scope="row"><b class="ui">Pit: fuel to finish</b></th><td data-th="What it does">Sets the fuel for the next stop. iRacing only</td></tr><tr><th scope="row"><b class="ui">Pit: clear all</b></th><td data-th="What it does">Unticks everything for the next stop. iRacing only</td></tr><tr><th scope="row"><b class="ui">Pit: all four tyres</b></th><td data-th="What it does">Ticks all four tyres. iRacing only</td></tr><tr><th scope="row"><b class="ui">Pit: fast repair</b></th><td data-th="What it does">Asks for a fast repair. iRacing only</td></tr></tbody></table></article><article id="james-jamie"><h3>James, your race engineer</h3><p>Talk to James the way you’d talk to a person. James knows your car, your laps and the race around you.</p><ul class="points"><li>“Where am I losing time?”</li><li>“Can I make it to the end on this fuel?”</li><li>“Who’s catching me?”</li><li>“What should I change for the next run?”</li></ul><p>You can also set a goal: “I want a clean race today.” James will hold you to it.</p><p>James and Jamie are the same engineer with a different voice. Pick any voice in <b class="ui">Settings</b>.</p></article><article id="session-modes"><h3>Practice, race and afterwards</h3><p>Choose what you want from James at the top of the first page.</p><table class="facts"><thead><tr><th scope="col">Choice</th><th scope="col">What you get</th></tr></thead><tbody><tr><th scope="row"><b class="ui">Follow the session</b></th><td data-th="What you get">Practice, qualifying and race each get what they need</td></tr><tr><th scope="row"><b class="ui">Coach me</b></th><td data-th="What you get">Your corners, one thing to work on at a time</td></tr><tr><th scope="row"><b class="ui">Run my race</b></th><td data-th="What you get">Gaps, flags, fuel and stops. Little about your driving</td></tr><tr><th scope="row"><b class="ui">Talk afterwards</b></th><td data-th="What you get">Quiet in the car. You go through it together when you’re done</td></tr></tbody></table><p>It changes with the session by itself. Pick one yourself and it stays until the next session. To stop it changing, turn off <b class="ui">Auto-switch session mode</b> in <b class="ui">Settings</b>.</p></article><article id="desktop"><h3>James on your desktop</h3><p>A small cloud of particles floats above your other windows, so James is there without the app in front.</p><ul class="points"><li><b>Talk:</b> click it. Click again to stop.</li><li><b>Type:</b> rest the mouse on it and a text bar appears underneath.</li><li><b>Move it:</b> drag it anywhere. It remembers the place.</li><li><b>Hide it:</b> right-click it. To bring it back, look in <b class="ui">Settings</b>.</li></ul><p>It gets out of the way when a game fills the screen.</p></article></section><section class="part"><h2>Your laps</h2><article id="telemetry"><h3>Compare two laps</h3><ol class="do"><li>Open <b class="ui">Analysis</b>.</li><li>Choose the lap you want to improve. Your best clean lap is already there to compare.</li><li>Click a corner on the map, or drag across any part of the traces.</li><li>Ask: “Why am I slower here?”</li></ol><p>The corners are ranked by the time you lost, so start at the top. You can keep any answer as a note on that corner.</p><p>Under <b class="ui">Lap tools</b> you can grade your corners, pin a lap to compare with, or export a lap as a CSV.</p></article><article id="season"><h3>Plan your iRacing season</h3><ol class="do"><li>Open <b class="ui">Season</b> and pick a week.</li><li>Search for a series, a car or a track, or choose your licence.</li><li>Mark a week as <b class="ui">Race</b>, <b class="ui">Practice</b> or <b class="ui">Off week</b>.</li></ol><p>Give a planned week a goal or a target lap time and it shows up in your timeline. The schedule is iRacing’s published one, and the dates are in UTC.</p></article><article id="confounders"><h3>When two laps aren’t a fair match</h3><p>A different setup, fuel load, tyre or track temperature can explain a time gap. Xenith Radio names the difference first, so you don’t chase a mistake you didn’t make.</p><p>If a sim didn’t record one of these, you’ll see “not recorded”. It’s never assumed to be the same.</p></article><article id="garage61-import"><h3>Bring in laps from Garage 61</h3><ol class="do"><li>Sign in to Garage 61 and open one of your laps.</li><li>Download it as a CSV.</li><li>In Xenith Radio, open <b class="ui">Analysis</b>, then the Garage 61 section.</li><li>Choose <b class="ui">Import a Garage 61 CSV</b>, or type in a folder to bring in many at once.</li></ol><p>Importing the same folder twice adds nothing twice. These files hold less than a full recording, so weather, setup and tyres may show “not recorded”.</p></article><article id="storage-trim"><h3>Keep your laps from filling the disk</h3><p>In <b class="ui">Settings</b>, under <b class="ui">Kept on this PC</b>, choose a <b class="ui">Storage limit</b>: 500 MB, 2 GB, 5 GB, 10 GB or unlimited. Turn on <b class="ui">Trim old telemetry</b> to remove the oldest recordings when you reach it.</p><p>Pinned laps, notes, goals and session summaries are always kept. iRacing’s own files are never touched.</p></article></section><section class="part"><h2>Your PC</h2><article id="privacy-table"><h3>What stays on your PC</h3><p><b>These stay on your PC</b></p><ul class="points"><li>Your recorded laps, notes and goals</li><li>Your settings and past conversations</li></ul><p><b>These are sent</b></p><ul class="points"><li>Your voice, while the radio is on. No recording of it is kept on your PC</li><li>The race facts James needs to answer you</li><li>A bug report, after you’ve read it and pressed send</li></ul><p>James runs on OpenAI, through our server on Microsoft Azure. Your conversations aren’t used to train their models. They may keep safety logs for up to 30 days.</p><p>The full list is in the <a href="../privacy.html">privacy policy</a>.</p></article><article id="permissions"><h3>Let James use your PC</h3><p>This is off until you turn it on in <b class="ui">Settings</b>. Each switch says what it allows and what leaves your PC. Turn off <b class="ui">DeskPilot</b> and they all close at once.</p><table class="facts"><thead><tr><th scope="col">Switch</th><th scope="col">What it allows</th></tr></thead><tbody><tr><th scope="row"><b class="ui">Look at my screen</b></th><td data-th="What it allows">One still picture, only when you ask. Never video</td></tr><tr><th scope="row"><b class="ui">See what's open</b></th><td data-th="What it allows">The names of open windows and programs</td></tr><tr><th scope="row"><b class="ui">Play music</b></th><td data-th="What it allows">Play, pause and skip in your music player</td></tr><tr><th scope="row"><b class="ui">Open web pages</b></th><td data-th="What it allows">Opens a page in your browser when you ask</td></tr><tr><th scope="row"><b class="ui">Open folders</b></th><td data-th="What it allows">Opens a folder. It doesn’t read what’s inside</td></tr><tr><th scope="row"><b class="ui">Work with programs</b></th><td data-th="What it allows">Starts and checks the programs you allow</td></tr><tr><th scope="row"><b class="ui">Use the mouse and keyboard</b></th><td data-th="What it allows">Clicks and types in other windows for you. Never while iRacing is open</td></tr><tr><th scope="row"><b class="ui">Run scripts and system changes</b></th><td data-th="What it allows">Scripts, drivers and firewall rules, when you ask</td></tr><tr><th scope="row"><b class="ui">Advanced terminal / system commands</b></th><td data-th="What it allows">Runs system commands when you ask</td></tr><tr><th scope="row"><b class="ui">Read files</b></th><td data-th="What it allows">Only in folders you add</td></tr><tr><th scope="row"><b class="ui">Save files</b></th><td data-th="What it allows">Saves new notes in folders you add. Never changes or deletes a file</td></tr></tbody></table></article><article id="updates"><h3>Updates</h3><p>Xenith Radio never updates while you’re driving. It waits until the radio is off and no sim is running, and it checks the download before it installs.</p><p>Choose <b class="ui">Later</b> and it won’t ask about that version again. To get it any time, choose <b class="ui">Check for a newer copy</b> at the bottom of <b class="ui">Settings</b>.</p></article></section><section class="part"><h2>Help</h2><article id="support"><h3>Fix a problem</h3><table class="facts"><thead><tr><th scope="col">What’s wrong</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">You hear nothing</th><td data-th="What to do">Check the headphones in <b class="ui">Settings</b>, then play the test sound</td></tr><tr><th scope="row">James can’t hear you</th><td data-th="What to do">Pick your microphone again, then check your talk button</td></tr><tr><th scope="row">No laps in <b class="ui">Analysis</b></th><td data-th="What to do">Get in the car, then drive a full lap. In Le Mans Ultimate, check the plugin</td></tr><tr><th scope="row">James goes quiet in a race</th><td data-th="What to do"><b class="ui">Run my race</b> keeps calls short. Ask, and you’ll still get an answer</td></tr><tr><th scope="row">The update notice is gone</th><td data-th="What to do">Choose <b class="ui">Check for a newer copy</b> in <b class="ui">Settings</b></td></tr></tbody></table><p>Still stuck? Email <a href="mailto:support@xenithradio.com">support@xenithradio.com</a>.</p></article><article id="bug-tickets"><h3>Report a bug from the car</h3><ol class="do"><li>Say: “Note that bug.” Or press the small bug at the top of the app.</li><li>Finish your drive.</li><li>Read the report. You can see everything that’s attached.</li><li>Press <b class="ui">Send bug report</b>, or close it.</li></ol><p>Nothing leaves your PC before you press send. Passwords and keys are taken out first.</p><p>You then get a private ticket with its own reference, like <code dir="ltr">XR-BUG-20261226-0001</code>. The app also shows whether we’ve been told about it. Use the reference if you email us, and don’t post it in public.</p></article><article id="byok-accounts"><h3>Your account, cancelling and your own key</h3><p>Manage everything on <a href="../account.html">your account page</a>.</p><ul class="points"><li><b>Cancel:</b> James stays until the end of the time you’ve paid for. Your account and your laps stay.</li><li><b>Delete your account:</b> email <a href="mailto:support@xenithradio.com">support@xenithradio.com</a> from the address you sign in with.</li><li><b>Your own OpenAI key:</b> add it in <b class="ui">Settings</b>. Those answers don’t use your weekly allowance. The key is stored encrypted on your PC.</li></ul></article></section></div></div>
 </main>
-
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="mark" href="../index.html" aria-label="Xenith Radio home" data-i18n-attr="aria-label:ariaHome"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith Radio</span></a>
+      <p data-i18n="footTagline">Free crew chief and lap telemetry forever.</p>
+    </div>
+    <nav aria-label="Product" data-i18n-attr="aria-label:footProduct">
+      <h3 data-i18n="footProduct">Product</h3>
+      <ul>
+        <li><a href="../index.html#work" data-i18n="navWork">On the radio</a></li>
+        <li><a href="../index.html#laps" data-i18n="navLaps">Lap analysis</a></li>
+        <li><a href="../index.html#meet" data-i18n="footMeet">Meet Paul</a></li>
+        <li><a href="../index.html#sims" data-i18n="footSims">Supported Sims</a></li>
+        <li><a href="../index.html#pricing" data-i18n="navPricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Help" data-i18n-attr="aria-label:footHelp">
+      <h3 data-i18n="footHelp">Help</h3>
+      <ul>
+        <li><a href="index.html" data-i18n="footHowTo">How-To Docs</a></li>
+        <li><a href="../account.html" data-i18n="navAccount">My Account</a></li>
+        <li><a href="mailto:support@xenithradio.com" dir="ltr">support@<wbr>xenithradio.com</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footTerms">
+      <h3>Xenith Radio</h3>
+      <ul>
+        <li><a href="../privacy.html" data-i18n="footPrivacy">Privacy Policy</a></li>
+        <li><a href="../terms.html" data-i18n="footTerms">Terms of Service</a></li>
+        <li><a href="../cookies.html" data-i18n="footCookies">Cookie Policy</a></li>
+        <li><button type="button" data-cookie-settings data-i18n="footSettings">Cookie Settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="footer-fine">© 2026 <span data-i18n="footFine1">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in</span> <a href="../assets/inter-LICENSE.txt">Inter</a><span data-i18n="footFine2">. Essential storage only, no ad trackers.</span></p>
+</footer>
+<script src="../assets/i18n.js?v=d1226"></script>
+<script src="../assets/site.js?v=d1226"></script>
+<script src="docs.js?v=d1226"></script>
 </body>
 </html>

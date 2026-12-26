@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://xenith-radio-beta.azurewebsites.net http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
-<title>Download &amp; Account — Xenith Radio</title>
-<meta name="description" content="Download Xenith Radio free for Windows — Paul (Crew Chief) and lap analysis need no card, and your 7-day card-free James trial starts inside the app.">
+<title data-i18n-title="tpDocTitle">Try James | Xenith Radio</title>
+<meta name="description" content="Try James, your race engineer, free for a week. No card, and nothing is charged when it ends.">
 <meta name="theme-color" content="#f0f0f0">
 <link rel="canonical" href="https://xenithradio.com/try.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="You're invited.">
-<meta property="og:description" content="Join the private closed alpha testing for Xenith Radio — your conversational AI race engineer, free standalone crew chief, and personal telemetry desk for iRacing, ACC, Le Mans Ultimate, and Assetto Corsa EVO.">
+<meta property="og:title" content="Try James | Xenith Radio">
+<meta property="og:description" content="Try James, your race engineer, free for a week. No card, and nothing is charged when it ends.">
 <meta property="og:url" content="https://xenithradio.com/try.html">
 <meta property="og:image" content="https://xenithradio.com/assets/og-invite.png">
 <meta property="og:image:width" content="1200">
@@ -50,102 +50,83 @@
   <a class="pill" href="account.html" data-i18n="navSignIn">Sign in</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span data-i18n="menuLbl">Menu</span></button>
 </header>
-<main id="main" class="narrow" data-api="https://xenith-radio-beta.azurewebsites.net">
-  <section class="flow-card" id="free-download">
-    <span class="badge-tester">Free Download · No Account or Card Needed</span>
-    <h1>Download Xenith Radio for Windows</h1>
-    <p>Paul (Crew Chief &amp; live spotter) and full personal lap telemetry are free forever. Launch your optional 7-day card-free James trial right inside the app — nothing is charged when it ends.</p>
-    <p class="go">
-      <span class="pill quiet" id="direct-dl" aria-disabled="true">Public download paused (Closed Alpha)</span>
-    </p>
-    <p class="flow-note" id="direct-dl-meta">Windows 10 or 11 (64-bit) · Installs into your profile with no admin prompt. Closed-alpha builds are currently unsigned; if Windows SmartScreen asks, choose <b>More info → Run anyway</b>.</p>
-    <ol class="flow-list">
-      <li><b>Run the Xenith Radio installer</b> when public downloads open, and review the Closed Alpha terms.</li>
-      <li><b>Complete welcome setup</b> — pick your language, Crew Chief mode, voice and headset.</li>
-      <li><b>Use Paul &amp; telemetry free</b>, or click <b>Try James (7-day free trial)</b> inside the app with no card.</li>
-    </ol>
-  </section>
+<main id="main" class="entry" data-api="https://xenith-radio-beta.azurewebsites.net">
+  <section class="entry-in">
+    <div>
+      <h1 id="try-h" data-i18n="tpH1">A week with James, free.</h1>
+      <p class="lead" id="try-lead" data-i18n="tpLead">Sign in, start your week and drive. No card, and nothing is charged when it ends.</p>
+      <ul class="ticked"><li data-i18n="tpPt1">Ask James about your laps, your car and the race around you</li><li data-i18n="tpPt2">Paul and your lap recordings stay free, with or without James</li><li data-i18n="tpPt3">US$14.99 a month if you want to keep James after that</li></ul>
+      <p class="small" data-i18n="tpInstaller">Don’t have the app yet? The installer comes with your Closed Alpha invitation.</p>
+    </div>
+    <div>
+      <ol class="flow-steps" id="progress" aria-label="Steps" data-i18n-attr="aria-label:tpStepsAria">
+        <li data-step="1" class="now"><i>1</i><span data-i18n="tpS1">Sign in</span></li>
+        <li data-step="2"><i>2</i><span data-i18n="tpS2">Start</span></li>
+        <li data-step="3"><i>3</i><span data-i18n="tpS3">Drive</span></li>
+      </ol>
 
-  <ol class="flow-steps" id="progress" aria-label="Account and subscription steps">
-    <li data-step="1" class="now"><i>1</i><span>Sign in</span></li>
-    <li data-step="2"><i>2</i><span>Trial or subscribe</span></li>
-    <li data-step="3"><i>3</i><span>Active status</span></li>
-  </ol>
-
-  <section class="flow-card" id="step-auth">
-    <h2>Account, closed-alpha access &amp; subscriptions</h2>
-    <p>Already finished your 7-day card-free James trial, or activating authorized closed-alpha tester access? Sign in here with your email — no password to remember.</p>
-    <form id="email-form" novalidate>
-      <div class="field">
-        <label for="email">Your email address</label>
-        <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="driver@example.com" required>
+      <div class="flow-card" id="step-auth">
+      <h2 data-i18n="acctSignH">Sign in with your email</h2>
+      <form id="email-form" novalidate>
+        <div class="field">
+          <label for="email" data-i18n="acctEmailLbl">Your email address</label>
+          <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="driver@example.com" required>
+        </div>
+        <p class="wrong" id="auth-err" role="alert"></p>
+        <button class="pill" id="send-code" type="submit" data-i18n="acctSendCode">Email me a sign-in code</button>
+      </form>
+      <form id="code-form" hidden novalidate>
+        <p id="code-sent" data-no-swap></p>
+        <div class="field">
+          <label for="code" data-i18n="acctCodeLbl">6-digit code</label>
+          <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required>
+        </div>
+        <p class="wrong" id="code-err" role="alert"></p>
+        <p class="go">
+          <button class="pill" id="verify-code" type="submit" data-i18n="acctContinue">Continue</button>
+          <button class="pill quiet" id="change-email" type="button" data-i18n="acctChangeEmail">Use another email</button>
+        </p>
+      </form>
+      <p class="flow-note" data-i18n="acctNoPassword">There’s no password. We email you a code. Signing in starts nothing and charges nothing.</p>
       </div>
-      <p class="wrong" id="auth-err" role="alert"></p>
-      <p class="go"><button class="pill" id="send-code" type="submit">Email me a sign-in code</button></p>
-    </form>
-    <form id="code-form" hidden novalidate>
-      <p id="code-sent"></p>
-      <div class="field">
-        <label for="code">6-digit code</label>
-        <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required>
+
+      <div class="flow-card" id="step-trial" hidden>
+        <div class="flow-meta">
+          <span><span data-i18n="acctSignedInAs">Signed in as</span> <b id="trial-email" data-no-swap></b></span>
+          <button class="flow-link" id="signout-trial" type="button" data-i18n="acctSignOut">Sign out</button>
+        </div>
+        <div id="tester-panel" hidden>
+          <h2 data-i18n="acctTesterH">Your Closed Alpha access is ready</h2>
+          <p data-i18n="acctTesterCopy">Your email is on the tester list. Turn it on and try James on track. No card and nothing to pay.</p>
+          <p class="wrong" id="tester-err" role="alert"></p>
+          <button class="pill" id="activate-tester" type="button" data-i18n="acctActivateTester">Turn on my access</button>
+          <p><button class="flow-link" id="show-public-preview" type="button" data-i18n="tpSeePrice">See what a subscription costs</button></p>
+        </div>
+        <div id="public-panel" hidden>
+          <h2 id="public-heading" data-i18n="tpStartH">Start your free week</h2>
+          <p class="price-line" id="public-badge"></p>
+          <p id="public-note" hidden></p>
+          <ul class="flow-terms" id="public-terms"></ul>
+          <p class="flow-note" id="methods-note"></p>
+          <p class="wrong" id="public-err" role="alert"></p>
+          <p class="go">
+            <button class="pill" id="start-free-trial" type="button" data-i18n="tpStartBtn">Start my free week</button>
+            <button class="pill" id="start-checkout" type="button" data-i18n="acctCheckoutTrial" hidden>Continue to payment</button>
+            <button class="pill quiet" id="back-to-tester" type="button" data-i18n="tpBack" hidden>Back</button>
+          </p>
+        </div>
       </div>
-      <p class="wrong" id="code-err" role="alert"></p>
-      <p class="go">
-        <button class="pill" id="verify-code" type="submit">Continue</button>
-        <button class="pill quiet" id="change-email" type="button">Use another email</button>
-      </p>
-    </form>
-    <p class="flow-note">Signing in starts nothing and charges nothing. Paul (Crew Chief) and your lap analysis stay free either way.</p>
-  </section>
 
-  <section class="flow-card" id="step-trial" hidden>
-    <div class="flow-meta">
-      <span>Signed in as <b id="trial-email"></b></span>
-      <button class="flow-link" id="signout-trial" type="button">Sign out</button>
+      <div class="flow-card" id="step-download" hidden>
+        <div class="flow-meta">
+          <span><span data-i18n="acctSignedInAs">Signed in as</span> <b id="dl-email" data-no-swap></b></span>
+          <span class="flow-links"><button class="flow-link" id="refresh-account" type="button" data-i18n="acctRefreshBtn">Refresh</button><button class="flow-link" id="signout-dl" type="button" data-i18n="acctSignOut">Sign out</button></span>
+        </div>
+        <h2 data-i18n="tpReadyH">You’re ready to drive</h2>
+        <p id="dl-next" data-no-swap></p>
+        <p class="flow-note" id="dl-status" data-no-swap></p>
+      </div>
     </div>
-
-    <div id="tester-panel" hidden>
-      <span class="badge-tester">Closed Alpha Private Tester — Card-Free Test Flow</span>
-      <h2>Activate your closed-alpha access</h2>
-      <p id="tester-copy">You are on the authorized closed-alpha tester list. Activate access with no card details collected and no charges.</p>
-      <ul class="flow-terms" id="tester-terms"></ul>
-      <p class="wrong" id="tester-err" role="alert"></p>
-      <p class="go">
-        <button class="pill" id="activate-tester" type="button">Activate free closed-alpha access</button>
-      </p>
-      <p class="flow-note">Server-enforced private tester flow. <button class="flow-link" id="show-public-preview" type="button">View paid subscription terms</button></p>
-    </div>
-
-    <div id="public-panel" hidden>
-      <span class="badge-price" id="public-badge">7-day card-free trial · Target US$14.99/month afterwards</span>
-      <h2 id="public-heading">Try James free for 7 days</h2>
-      <p id="public-note" hidden></p>
-      <ul class="flow-terms" id="public-terms"></ul>
-      <p class="flow-note" id="stripe-note">No card required for the 7-day trial. Paid subscriptions after trial expiry are securely processed by Stripe; Xenith Radio never sees your card details.</p>
-      <p class="flow-note" id="methods-note"></p>
-      <p class="wrong" id="public-err" role="alert"></p>
-      <p class="go">
-        <button class="pill" id="start-free-trial" type="button">Start 7-day card-free trial</button>
-        <button class="pill" id="start-checkout" type="button" hidden>Subscribe to James</button>
-        <button class="pill quiet" id="back-to-tester" type="button" hidden>Back to card-free tester flow</button>
-      </p>
-    </div>
-  </section>
-
-  <section class="flow-card" id="step-download" hidden>
-    <div class="flow-meta">
-      <span>Signed in as <b id="dl-email"></b></span>
-      <button class="flow-link" id="signout-dl" type="button">Sign out</button>
-    </div>
-    <span class="badge-tester" id="dl-badge">Account active</span>
-    <h2>You’re all set for James</h2>
-    <p id="dl-status"></p>
-    <p class="go">
-      <span class="pill quiet" id="dl-button" aria-disabled="true">Installer temporarily paused during private testing</span>
-      <button class="pill quiet" id="refresh-account" type="button">Refresh status</button>
-    </p>
-    <p class="flow-note" id="dl-meta"></p>
-    <p class="flow-note">Sign in with <b id="dl-same-email"></b> inside Xenith Radio and press <b>Start James</b>. There is no payment screen inside the app.</p>
   </section>
 </main>
 <footer>
@@ -184,8 +165,8 @@
   </div>
   <p class="footer-fine">© 2026 <span data-i18n="footFine1">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in</span> <a href="assets/inter-LICENSE.txt">Inter</a><span data-i18n="footFine2">. Essential storage only, no ad trackers.</span></p>
 </footer>
-<script src="assets/try.js?v=d1226"></script>
 <script src="assets/i18n.js?v=d1226"></script>
 <script src="assets/site.js?v=d1226"></script>
+<script src="assets/try.js?v=d1226"></script>
 </body>
 </html>

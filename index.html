@@ -69,10 +69,10 @@
 <section class="work" id="work">
   <h2 class="top"><span class="lead-ink" data-i18n="workH1a">One engineer.</span> <span data-i18n="workH1b">The whole race weekend.</span></h2>
   <div class="radio">
-    <article class="call"><h3 data-i18n="wk1H">Practice</h3><i class="wave" aria-hidden="true"></i><p class="ask" data-i18n="wk1Q">What should I work on this run?</p><p class="reply" data-i18n="wk1A">One thing: your exits. You’re two tenths down at both Lesmos after the apex. Squeeze the power on later and don’t lift again.</p></article>
-    <article class="call"><h3 data-i18n="wk2H">Qualifying</h3><i class="wave" aria-hidden="true"></i><p class="ask" data-i18n="wk2Q">Have I got time for one more?</p><p class="reply" data-i18n="wk2A">Yes, one. Go now. There’s a gap behind the two leaving the pits, and you’ll cross the line with twenty seconds to spare.</p></article>
-    <article class="call"><h3 data-i18n="wk3H">Race</h3><i class="wave" aria-hidden="true"></i><p class="ask" data-i18n="heroYouFuel">How are we looking on fuel?</p><p class="reply" data-i18n="heroSaidFuel">Short answer: tight. You’ve got about ten laps’ worth in the tank and fifteen laps still to run. So unless something changes, you’ll need to save fuel, pit, or both to make it.</p><button class="listen" id="listen" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="go-i" d="M4 2.5v11l9-5.5z"/><path class="stop-i" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span data-i18n="wkPlay">Hear this answer</span></button></article>
-    <article class="call"><h3 data-i18n="wk4H">Debrief</h3><i class="wave" aria-hidden="true"></i><p class="ask" data-i18n="wk4Q">Where did that race get away from me?</p><p class="reply" data-i18n="wk4A">At the stop. You came in a lap late and rejoined behind two slower cars. Your pace was good enough for fourth.</p></article>
+    <article class="call"><h3 data-i18n="wk1H">Practice</h3><p class="ask" data-i18n="wk1Q">What should I work on this run?</p><p class="reply" data-i18n="wk1A">One thing: your exits. You’re two tenths down at both Lesmos after the apex. Squeeze the power on later and don’t lift again.</p></article>
+    <article class="call"><h3 data-i18n="wk2H">Qualifying</h3><p class="ask" data-i18n="wk2Q">Have I got time for one more?</p><p class="reply" data-i18n="wk2A">Yes, one. Go now. There’s a gap behind the two leaving the pits, and you’ll cross the line with twenty seconds to spare.</p></article>
+    <article class="call"><h3 data-i18n="wk3H">Race</h3><p class="ask" data-i18n="heroYouFuel">How are we looking on fuel?</p><p class="reply" data-i18n="heroSaidFuel">Short answer: tight. You’ve got about ten laps’ worth in the tank and fifteen laps still to run. So unless something changes, you’ll need to save fuel, pit, or both to make it.</p><button class="listen" id="listen" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="go-i" d="M4 2.5v11l9-5.5z"/><path class="stop-i" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span data-i18n="wkPlay">Hear this answer</span></button></article>
+    <article class="call"><h3 data-i18n="wk4H">Debrief</h3><p class="ask" data-i18n="wk4Q">Where did that race get away from me?</p><p class="reply" data-i18n="wk4A">At the stop. You came in a lap late and rejoined behind two slower cars. Your pace was good enough for fourth.</p></article>
   </div>
   <p class="small" data-i18n="wkNote">Example exchanges. The fuel answer is a real recording of James with a made-up race.</p>
 </section>
@@ -115,21 +115,13 @@
       <p class="lead" data-i18n="meetLead">Paul is your crew chief and spotter. Cars alongside, flags, gaps, fuel and the pit lane, called the moment they matter. Free forever, no account, no card.</p>
       <p class="roles" data-i18n="meetRoles">Paul makes the calls. James is there for the conversation.</p>
     </div>
-    <div class="spot">
-      <svg class="road" id="road" viewBox="0 0 420 300" aria-hidden="true">
-        <rect class="tar" width="420" height="300" rx="10"/>
-        <path class="kerb" d="M52 0v300M368 0v300"/><path class="dash" d="M157 -40v380M263 -40v380"/>
-        <g class="glow"><ellipse cx="104" cy="160" rx="46" ry="78"/></g>
-        <g class="car rival"><path d="M84 112c0-16 8-22 20-22s20 6 20 22l3 62c0 20-6 28-23 28s-23-8-23-28z"/><path class="glass" d="M90 128c4-7 24-7 28 0l-3 14H93zM92 182h24l2-14H90z"/></g>
-        <g class="car own"><path d="M190 122c0-16 8-22 20-22s20 6 20 22l3 62c0 20-6 28-23 28s-23-8-23-28z"/><path class="glass" d="M196 138c4-7 24-7 28 0l-3 14h-22zM198 192h24l2-14h-28z"/></g>
-        <g class="lights"><circle cx="158" cy="46" r="13"/><circle cx="184" cy="46" r="13"/><circle cx="210" cy="46" r="13"/><circle cx="236" cy="46" r="13"/><circle cx="262" cy="46" r="13"/></g>
-        <g class="bars"><path d="M150 26v40"/><path d="M165 26v40"/><path d="M180 26v40"/><path d="M195 26v40"/><path d="M210 26v40"/><path d="M225 26v40"/><path d="M240 26v40"/><path d="M255 26v40"/><path d="M270 26v40"/></g>
-      </svg>
+    <div class="sample-card">
+      <h3 data-i18n="meetTryH">Try a line or three</h3>
       <div class="sample-lines">
-        <button class="sample-btn" type="button" data-line="Car left." data-clip="left" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span data-i18n="meetLblLeft">Car left.</span></button>
-        <button class="sample-btn" type="button" data-line="Clear left." data-clip="clear" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span data-i18n="meetLblClear">Clear left.</span></button>
-        <button class="sample-btn" type="button" data-line="Green, green, green!" data-clip="green" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span data-i18n="meetLblGreen">Green, green, green!</span></button>
-        <button class="sample-btn" type="button" data-line="Loud and clear. Radio check good." data-clip="radio" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span data-i18n="meetLblRadio">Radio check.</span></button>
+        <button class="sample-btn" type="button" data-line="Car left." data-clip="left" aria-pressed="false"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3v10l8-5z"/></svg></span><span data-i18n="meetLblLeft">Car left.</span></button>
+        <button class="sample-btn" type="button" data-line="Clear left." data-clip="clear" aria-pressed="false"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3v10l8-5z"/></svg></span><span data-i18n="meetLblClear">Clear left.</span></button>
+        <button class="sample-btn" type="button" data-line="Green, green, green!" data-clip="green" aria-pressed="false"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3v10l8-5z"/></svg></span><span data-i18n="meetLblGreen">Green, green, green!</span></button>
+        <button class="sample-btn" type="button" data-line="Loud and clear. Radio check good." data-clip="radio" aria-pressed="false"><span class="play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3v10l8-5z"/></svg></span><span data-i18n="meetLblRadio">Radio check.</span></button>
       </div>
       <audio id="meet-clip" preload="none" src="assets/spotter/paul-en-left.wav"></audio>
       <p class="meet-said" id="meet-said" aria-live="polite"><b>Paul</b><span data-i18n="meetPress">: press a line to hear it.</span></p>

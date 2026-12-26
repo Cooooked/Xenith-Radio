@@ -193,6 +193,13 @@ applyPrefs();
 // Page scripts that render account text asynchronously re-dispatch this so a stored
 // Jamie/Pauline persona (and language labels) also lands on their dynamic strings.
 document.addEventListener('xenith:prefs',applyPrefs);
+// Someone who is signed in isn't asked to sign in again.
+const accountLink=document.querySelector('header .pill[href$="account.html"]');
+function nameAccountLink(){
+  let inside=false;try{inside=!!JSON.parse(sessionStorage.getItem('xenith-web-session-v1')||'null')?.access;}catch{}
+  if(accountLink){accountLink.dataset.i18n=inside?'navAccount':'navSignIn';accountLink.textContent=tr(accountLink.dataset.i18n);}
+}
+document.addEventListener('xenith:session',nameAccountLink);nameAccountLink();
 
 // Privacy-preserving download CTA click tracking (P107-05): non-blocking, anonymous first-party browser ID, isolated QA path (?qa=1).
 // Honours a rejected cookie choice, and no download links ship while the public download hold is active (DOWNLOAD_LINKS = 0).

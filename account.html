@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://xenith-radio-beta.azurewebsites.net http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
-<title data-i18n-title="acctDocTitle">Your Account — Xenith Radio</title>
-<meta name="description" content="Manage your Xenith Radio account, 7-day card-free James trial, weekly allowance, and optional subscription.">
+<title data-i18n-title="acctDocTitle">Your account | Xenith Radio</title>
+<meta name="description" content="See your free week, your weekly time and your subscription for Xenith Radio.">
 <meta name="theme-color" content="#f0f0f0">
 <link rel="canonical" href="https://xenithradio.com/account.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="You're invited.">
-<meta property="og:description" content="Join the private closed alpha testing for Xenith Radio — your conversational AI race engineer, free standalone crew chief, and personal telemetry desk for iRacing, ACC, Le Mans Ultimate, and Assetto Corsa EVO.">
+<meta property="og:title" content="Your account | Xenith Radio">
+<meta property="og:description" content="See your free week, your weekly time and your subscription for Xenith Radio.">
 <meta property="og:url" content="https://xenithradio.com/account.html">
 <meta property="og:image" content="https://xenithradio.com/assets/og-invite.png">
 <meta property="og:image:width" content="1200">
@@ -50,51 +50,55 @@
   <a class="pill" href="account.html" data-i18n="navSignIn">Sign in</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span data-i18n="menuLbl">Menu</span></button>
 </header>
-<main id="main" class="narrow" data-api="https://xenith-radio-beta.azurewebsites.net">
-  <section class="flow-card" id="acct-auth">
-    <span class="badge-price" data-i18n="acctBadge">Xenith Radio Account</span>
-    <h1 data-i18n="acctH1">Account &amp; subscription</h1>
-    <p data-i18n="acctIntro">Sign in with your email to check your 7-day card-free James trial, weekly allowance, or manage a subscription. Paul (Crew Chief) and local lap analysis stay free either way.</p>
-    <div class="google-row">
-      <button class="pill google-btn" id="google-signin" type="button" data-i18n="googleBtn">Continue with Google</button>
-      <p class="flow-note" id="google-note" role="status" data-i18n="googleNote">Google sign-in is being connected — use your email code below right now</p>
+<main id="main" class="entry" data-api="https://xenith-radio-beta.azurewebsites.net">
+  <section class="entry-in" id="acct-auth">
+    <div>
+      <h1 data-i18n="acctH1">Your account</h1>
+      <p class="lead" data-i18n="acctIntro">See your free week, how much of this week’s time with James is left, and your subscription.</p>
+      <ul class="ticked"><li data-i18n="acPt1">See how much of your week is left</li><li data-i18n="acPt2">Change your card or get a receipt</li><li data-i18n="acPt3">Cancel with one button</li></ul>
     </div>
-    <p class="or-divider"><span data-i18n="acctOrEmail">or use email</span></p>
-    <form id="email-form" novalidate>
-      <div class="field">
-        <label for="email" data-i18n="acctEmailLbl">Your email address</label>
-        <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="driver@example.com" required>
+    <div class="flow-card">
+      <h2 data-i18n="acctSignH">Sign in with your email</h2>
+      <div class="google-row" id="google-row" hidden>
+        <button class="pill quiet google-btn" id="google-signin" type="button" data-i18n="googleBtn">Continue with Google</button>
+        <p class="or-divider"><span data-i18n="acctOrEmail">or use email</span></p>
       </div>
-      <p class="wrong" id="auth-err" role="alert"></p>
-      <p class="go"><button class="pill" id="send-code" type="submit" data-i18n="acctSendCode">Email me a sign-in code</button></p>
-    </form>
-    <form id="code-form" hidden novalidate>
-      <p id="code-sent"></p>
-      <div class="field">
-        <label for="code" data-i18n="acctCodeLbl">6-digit code</label>
-        <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required>
-      </div>
-      <p class="wrong" id="code-err" role="alert"></p>
-      <p class="go">
-        <button class="pill" id="verify-code" type="submit" data-i18n="acctContinue">Continue</button>
-        <button class="pill quiet" id="change-email" type="button" data-i18n="acctChangeEmail">Use another email</button>
-      </p>
-    </form>
-    <p class="flow-note" data-i18n="acctNoPassword">No password needed. Signing in starts nothing and charges nothing.</p>
+      <form id="email-form" novalidate>
+        <div class="field">
+          <label for="email" data-i18n="acctEmailLbl">Your email address</label>
+          <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="driver@example.com" required>
+        </div>
+        <p class="wrong" id="auth-err" role="alert"></p>
+        <button class="pill" id="send-code" type="submit" data-i18n="acctSendCode">Email me a sign-in code</button>
+      </form>
+      <form id="code-form" hidden novalidate>
+        <p id="code-sent" data-no-swap></p>
+        <div class="field">
+          <label for="code" data-i18n="acctCodeLbl">6-digit code</label>
+          <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456" required>
+        </div>
+        <p class="wrong" id="code-err" role="alert"></p>
+        <p class="go">
+          <button class="pill" id="verify-code" type="submit" data-i18n="acctContinue">Continue</button>
+          <button class="pill quiet" id="change-email" type="button" data-i18n="acctChangeEmail">Use another email</button>
+        </p>
+      </form>
+      <p class="flow-note" data-i18n="acctNoPassword">There’s no password. We email you a code. Signing in starts nothing and charges nothing.</p>
+    </div>
   </section>
 
   <section class="flow-card" id="acct-home" hidden>
     <div class="flow-meta">
-      <span><span data-i18n="acctSignedInAs">Signed in as</span> <b id="acct-email"></b></span>
-      <button class="flow-link" id="acct-signout" type="button" data-i18n="acctSignOut">Sign out</button>
+      <span><span data-i18n="acctSignedInAs">Signed in as</span> <b id="acct-email" data-no-swap></b></span>
+      <span class="flow-links"><button class="flow-link" id="acct-refresh" type="button" data-i18n="acctRefreshBtn">Refresh</button><button class="flow-link" id="acct-signout" type="button" data-i18n="acctSignOut">Sign out</button></span>
     </div>
-    <span class="badge-tester" id="acct-badge">Account</span>
-    <h1 id="acct-heading">Your James status</h1>
+    <span class="badge-tester" id="acct-badge">Free</span>
+    <h1 id="acct-heading">Your account</h1>
     <p id="acct-summary"></p>
 
     <div class="acct-meter-box" id="acct-meter-box" hidden>
       <div class="acct-meter-row">
-        <b id="acct-used-label">0% of this week used</b>
+        <b id="acct-used-label">0% used this week</b>
         <span class="flow-note" id="acct-reset-label"></span>
       </div>
       <div class="acct-meter" role="meter" aria-label="Weekly allowance used" data-i18n-attr="aria-label:acctMeterAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="acct-meter-bar">
@@ -104,68 +108,64 @@
     </div>
 
     <div class="acct-panel" id="acct-tester-box" hidden>
-      <span class="badge-tester" data-i18n="acctTesterBadge">Closed Alpha Private Tester — Card-Free</span>
-      <h2 data-i18n="acctTesterH">Activate your closed-alpha access</h2>
+      <h2 data-i18n="acctTesterH">Your Closed Alpha access is ready</h2>
       <p id="acct-tester-copy"></p>
-      <p class="go"><button class="pill" id="acct-activate-tester" type="button" data-i18n="acctActivateTester">Activate free closed-alpha access</button></p>
+      <p class="go"><button class="pill" id="acct-activate-tester" type="button" data-i18n="acctActivateTester">Turn on my access</button></p>
     </div>
 
     <div class="acct-panel" id="acct-subscribe-box" hidden>
-      <span class="badge-price" id="acct-offer-badge">Optional subscription</span>
-      <h2 id="acct-offer-heading">Subscribe to keep James</h2>
+      <h2 id="acct-offer-heading">Subscribe to James</h2>
+      <p class="price-line" id="acct-offer-badge"></p>
       <ul class="flow-terms" id="acct-offer-terms"></ul>
       <p class="flow-note" id="acct-methods-note"></p>
       <p class="go">
-        <button class="pill" id="acct-checkout" type="button">Subscribe with Stripe</button>
+        <button class="pill" id="acct-checkout" type="button">Continue to payment</button>
       </p>
     </div>
 
     <p class="wrong" id="acct-err" role="alert"></p>
     <p class="go" id="acct-actions">
-      <button class="pill quiet" id="acct-portal" type="button" hidden data-i18n="acctPortalBtn">Receipts &amp; payment method</button>
-      <button class="pill quiet" id="acct-cancel" type="button" hidden data-i18n="acctCancelBtn">Cancel subscription</button>
       <button class="pill" id="acct-resume" type="button" hidden data-i18n="acctResumeBtn">Keep my subscription</button>
-      <button class="pill quiet" id="acct-refresh" type="button" data-i18n="acctRefreshBtn">Refresh status</button>
-      <span class="pill quiet" id="acct-download" aria-disabled="true" data-i18n="acctDownloadPaused">Public download paused (Closed Alpha)</span>
+      <button class="pill quiet" id="acct-portal" type="button" hidden data-i18n="acctPortalBtn">Receipts and card</button>
+      <button class="pill quiet" id="acct-cancel" type="button" hidden data-i18n="acctCancelBtn">Cancel subscription</button>
     </p>
-    <p class="flow-note" data-i18n="acctFreeNote">Paul (live Crew Chief &amp; spotter) and personal lap telemetry stay free forever inside Xenith Radio.</p>
+    <p class="flow-note" data-i18n="acctFreeNote">Paul and your lap recordings are free, with or without a plan.</p>
   </section>
 
-  <section class="flow-card" id="acct-help">
-    <span class="badge-price" data-i18n="acctHelpBadge">BYOK &amp; account</span>
-    <h2 data-i18n="acctHelpH">BYOK, cancelling &amp; deleting your account</h2>
-    <p data-i18n="acctHelpP">You can bring your own OpenAI API key while staying on the same Xenith subscription: turns funded by your key use 0 of your Xenith allowance, Xenith-managed services such as hosted voice count normally, and your key stays encrypted on your PC. Cancelling ends premium James at the end of your billing period without deleting your account or local telemetry, and Paul and telemetry remain free forever. Deleting your account and personal data is a separate, explicit request inside My Account.</p>
-    <p class="go"><a class="pill quiet" href="docs/index.html#byok-accounts" data-i18n="acctDocsLink">Read the BYOK &amp; account guide</a></p>
-  </section>
-
-  <section class="flow-card" id="review">
-    <span class="badge-price" data-i18n="reviewBadge">Reviews</span>
-    <h2 data-i18n="reviewTitle">Leave a review</h2>
-    <p id="review-hint" data-i18n="reviewHintOut">Sign in above with your email code (or Google when it is connected), then tell us what Xenith Radio is like to drive with. Reviews appear on the home page once approved.</p>
-    <form id="review-form" novalidate>
-      <div class="field">
-        <label for="review-rating" data-i18n="reviewRatingLbl">Your rating</label>
-        <select id="review-rating">
-          <option value="" data-i18n="reviewChooseRating">Choose a rating…</option>
-          <option value="5">★★★★★ (5)</option>
-          <option value="4">★★★★☆ (4)</option>
-          <option value="3">★★★☆☆ (3)</option>
-          <option value="2">★★☆☆☆ (2)</option>
-          <option value="1">★☆☆☆☆ (1)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="review-tag" data-i18n="reviewTagLbl">Sim / car (optional)</label>
-        <input id="review-tag" type="text" maxlength="120" placeholder="iRacing · Ferrari 296 GT3" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="review-text" data-i18n="reviewTextLbl">Your review</label>
-        <textarea id="review-text" maxlength="1000" placeholder="What did Xenith Radio get right — and what should the next driver know?" data-i18n-attr="placeholder:reviewTextPh" required></textarea>
-      </div>
-      <p class="wrong" id="review-err" role="alert"></p>
-      <p class="go"><button class="pill" id="review-submit" type="submit" data-i18n="reviewSubmit">Post review</button></p>
-      <p class="flow-note" id="review-done" role="status"></p>
-    </form>
+  <section class="entry-more">
+    <div id="acct-help">
+      <h2 data-i18n="acctHelpH">Cancelling, deleting your account, or using your own key</h2>
+      <p data-i18n="acctHelpP">If you cancel, James stays until the end of the time you’ve paid for, and your laps stay on your PC. The rest is in the guide.</p>
+      <p><a href="docs/index.html#byok-accounts" data-i18n="acctDocsLink">Open the guide</a></p>
+    </div>
+    <div id="review">
+      <h2 data-i18n="reviewTitle">Leave a review</h2>
+      <p id="review-hint" data-i18n="reviewHintOut">Sign in first, then tell the next driver what it’s like. We read every review before it goes on the home page.</p>
+      <form id="review-form" novalidate hidden>
+        <div class="field">
+          <label for="review-rating" data-i18n="reviewRatingLbl">Your rating</label>
+          <select id="review-rating">
+            <option value="" data-i18n="reviewChooseRating">Choose a rating…</option>
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="review-tag" data-i18n="reviewTagLbl">Sim / car (optional)</label>
+          <input id="review-tag" type="text" maxlength="120" placeholder="iRacing · Ferrari 296 GT3" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="review-text" data-i18n="reviewTextLbl">Your review</label>
+          <textarea id="review-text" maxlength="1000" placeholder="What works well? What should the next driver know?" data-i18n-attr="placeholder:reviewTextPh" required></textarea>
+        </div>
+        <p class="wrong" id="review-err" role="alert"></p>
+        <button class="pill" id="review-submit" type="submit" data-i18n="reviewSubmit">Post review</button>
+        <p class="flow-note" id="review-done" role="status"></p>
+      </form>
+    </div>
   </section>
 </main>
 <footer>
@@ -204,8 +204,8 @@
   </div>
   <p class="footer-fine">© 2026 <span data-i18n="footFine1">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in</span> <a href="assets/inter-LICENSE.txt">Inter</a><span data-i18n="footFine2">. Essential storage only, no ad trackers.</span></p>
 </footer>
-<script src="assets/account.js?v=d1226"></script>
 <script src="assets/i18n.js?v=d1226"></script>
 <script src="assets/site.js?v=d1226"></script>
+<script src="assets/account.js?v=d1226"></script>
 </body>
 </html>
