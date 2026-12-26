@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://xenith-radio-beta.azurewebsites.net; base-uri 'none'; form-action 'none'">
 <title data-i18n-title="docTitle">Xenith Radio: a race engineer you can talk to</title>
-<meta name="description" content="Talk to James, your AI race engineer on the pit wall — live pace, strategy and corner-by-corner lap analysis in 11 languages for iRacing, ACC, Le Mans Ultimate and Assetto Corsa EVO on Windows. Includes Paul, your free standalone crew chief &amp; spotter.">
+<meta name="description" content="Talk to James, a race engineer who knows your car, your laps and the race around you. For iRacing, ACC, Le Mans Ultimate and Assetto Corsa EVO on Windows, in 11 languages. Crew chief, spotter and lap telemetry are free.">
 <meta name="theme-color" content="#f0f0f0">
 <link rel="canonical" href="https://xenithradio.com/">
 <meta property="og:type" content="website">
@@ -22,181 +22,213 @@
 <meta name="twitter:image" content="https://xenithradio.com/assets/og-invite.png">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=p125">
-<script src="assets/nav.js" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=d1226">
+<script src="assets/nav.js?v=d1226" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skipLink">Skip to the page</a>
 <svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
 <header>
-  <a class="mark" href="#main" aria-label="Xenith Radio home" data-i18n-attr="aria-label:ariaHome"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith<span class="mark-radio"> Radio</span></span></a>
-  <div class="top-controls">
-    <label class="lang-picker"><span class="visually-hidden" data-i18n="langLbl">Language</span><select id="lang-select" class="lang-select" aria-label="Language" data-i18n-attr="aria-label:langLbl">
-      <option value="en">English</option>
-      <option value="es">Español</option>
-      <option value="pt">Português</option>
-      <option value="fr">Français</option>
-      <option value="de">Deutsch</option>
-      <option value="ja">日本語</option>
-      <option value="ko">한국어</option>
-      <option value="zh">中文</option>
-      <option value="ar">العربية</option>
-      <option value="hi">हिन्दी</option>
-      <option value="tr">Türkçe</option>
-    </select></label>
-    <div class="seg" role="group" aria-label="Race engineer persona" data-i18n-attr="aria-label:personaGroupAria">
-      <button type="button" data-persona-btn="male" aria-pressed="true" title="James &amp; Paul" aria-label="James and Paul">♂</button>
-      <button type="button" data-persona-btn="female" aria-pressed="false" title="Jamie &amp; Pauline" aria-label="Jamie and Pauline">♀</button>
+  <a class="mark" href="index.html" aria-label="Xenith Radio home" data-i18n-attr="aria-label:ariaHome"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith Radio</span></a>
+  <div class="tray" id="nav">
+    <nav aria-label="Main" data-i18n-attr="aria-label:ariaMain">
+      <a href="#work" data-i18n="navWork">On the radio</a>
+      <a href="#laps" data-i18n="navLaps">Lap analysis</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="docs/index.html" data-i18n="navDocs">Docs</a>
+    </nav>
+    <div class="top-controls">
+      <label class="lang-picker"><span class="visually-hidden" data-i18n="langLbl">Language</span><select id="lang-select" class="lang-select" aria-label="Language" data-i18n-attr="aria-label:langLbl">
+        <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="tr">Türkçe</option>
+      </select></label>
+      <div class="seg" role="group" aria-label="Race engineer persona" data-i18n-attr="aria-label:personaGroupAria">
+        <button type="button" data-persona-btn="male" aria-pressed="true" title="James &amp; Paul">James</button>
+        <button type="button" data-persona-btn="female" aria-pressed="false" title="Jamie &amp; Pauline">Jamie</button>
+      </div>
     </div>
   </div>
   <a class="pill" href="account.html" data-i18n="navSignIn">Sign in</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span data-i18n="menuLbl">Menu</span></button>
-  <nav id="nav" aria-label="Main" data-i18n-attr="aria-label:ariaMain">
-    <a href="#laps" data-i18n="navLaps">Lap analysis</a>
-    <a href="#app" data-i18n="navApp">The app</a>
-    <a href="#data" data-i18n="navData">Your data</a>
-    <a href="#need" data-i18n="navNeed">What you need</a>
-    <a href="account.html" data-i18n="navAccount">My Account</a>
-  </nav>
 </header>
 <main id="main">
 <div class="hero" id="hero">
-  <div>
-    <p class="eyebrow" data-i18n="heroEyebrow">For Windows · iRacing, ACC, Le Mans Ultimate &amp; Assetto Corsa EVO</p>
+  <div class="pitch">
+    <p class="eyebrow">iRacing · ACC · Le Mans Ultimate · AC EVO</p>
     <h1 data-i18n="heroH1">Your race engineer is always on the radio.</h1>
-    <p class="lead" data-i18n="heroLead">Talk to James like a real race engineer on the pit wall — live pace, strategy, and corner-by-corner lap analysis in 11 languages. Includes Paul, your free standalone crew chief &amp; spotter, and full personal telemetry.</p>
+    <p class="lead" data-i18n="heroLead">James knows your car, your laps and the race around you. Ask out loud and get an answer you can use before the next corner.</p>
     <p class="go"><a class="pill" href="account.html" data-i18n="ctaAlpha">Closed Alpha access</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
+    <p class="small" data-i18n="heroFree">Crew chief and lap telemetry are free forever. James is free for 7 days, no card.</p>
   </div>
-  <div class="stage"><div class="screen"><div id="james"></div>
-    <div class="said" id="said" aria-live="polite"><p class="you" data-i18n="heroYouIdle">Where am I losing time?</p><p data-i18n="heroSaidIdle">Most of it goes at Ascari, three tenths a lap. You usually brake 14 metres earlier there than on your best lap.</p></div>
+  <div class="stage"><div class="screen live">
+    <div class="track" id="james"><p class="where" id="where" dir="ltr"></p><p class="pin" id="pin" hidden><b></b></p></div>
+    <div class="said" id="said"><p class="you" data-i18n="heroYouIdle">Where am I losing time?</p><p data-i18n="adv_monza">Ascari, three tenths a lap. You’re braking 14 metres earlier than on your best lap. Brake later and keep the entry speed.</p></div>
   </div></div>
   <audio id="clip" preload="none" src="assets/james-fuel.mp3"></audio>
 </div>
 
+<section class="work" id="work">
+  <h2 class="top"><span class="lead-ink" data-i18n="workH1a">One engineer.</span> <span data-i18n="workH1b">The whole race weekend.</span></h2>
+  <div class="radio">
+    <article class="call"><h3 data-i18n="wk1H">Practice</h3><i class="wave" aria-hidden="true"></i><p class="ask" data-i18n="wk1Q">What should I work on this run?</p><p class="reply" data-i18n="wk1A">One thing: your exits. You’re two tenths down at both Lesmos after the apex. Squeeze the power on later and don’t lift again.</p></article>
+    <article class="call"><h3 data-i18n="wk2H">Qualifying</h3><i class="wave" aria-hidden="true"></i><p class="ask" data-i18n="wk2Q">Have I got time for one more?</p><p class="reply" data-i18n="wk2A">Yes, one. Go now. There’s a gap behind the two leaving the pits, and you’ll cross the line with twenty seconds to spare.</p></article>
+    <article class="call"><h3 data-i18n="wk3H">Race</h3><i class="wave" aria-hidden="true"></i><p class="ask" data-i18n="heroYouFuel">How are we looking on fuel?</p><p class="reply" data-i18n="heroSaidFuel">Short answer: tight. You’ve got about ten laps’ worth in the tank and fifteen laps still to run. So unless something changes, you’ll need to save fuel, pit, or both to make it.</p><button class="listen" id="listen" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="go-i" d="M4 2.5v11l9-5.5z"/><path class="stop-i" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span data-i18n="wkPlay">Hear this answer</span></button></article>
+    <article class="call"><h3 data-i18n="wk4H">Debrief</h3><i class="wave" aria-hidden="true"></i><p class="ask" data-i18n="wk4Q">Where did that race get away from me?</p><p class="reply" data-i18n="wk4A">At the stop. You came in a lap late and rejoined behind two slower cars. Your pace was good enough for fourth.</p></article>
+  </div>
+  <p class="small" data-i18n="wkNote">Example exchanges. The fuel answer is a real recording of James with a made-up race.</p>
+</section>
+
+<section class="vr" id="vr">
+  <div class="vr-in">
+    <div>
+      <h2><span class="lead-ink" data-i18n="vrH1a">Headset on.</span> <span data-i18n="vrH1b">Hands on the wheel. Just say it.</span></h2>
+      <p class="lead" data-i18n="vrLead">In VR you can’t see the keyboard. You don’t need to.</p>
+      <p class="small" data-i18n="vrNote">Pit menu by voice works in iRacing. Control of other apps is off until you turn it on.</p>
+    </div>
+    <dl class="spoken">
+      <div><dt data-i18n="vr1Q">Put in 40 litres, no tyres.</dt><dd data-i18n="vr1A">Set in the pit menu before you reach the lane.</dd></div>
+      <div><dt data-i18n="vr2Q">What’s the gap behind?</dt><dd data-i18n="vr2A">2.4 seconds, closing two tenths a lap. Six laps before it matters.</dd></div>
+      <div><dt data-i18n="vr3Q">Play my racing playlist.</dt><dd data-i18n="vr3A">Music on. Skip or pause it the same way.</dd></div>
+      <div><dt data-i18n="vr4Q">Open Discord for me.</dt><dd data-i18n="vr4A">Open on your desktop. You choose which apps James may use.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="laps" id="laps">
   <h2 class="top"><span class="lead-ink" data-i18n="lapsH1a">Point at a corner.</span> <span data-i18n="lapsH1b">Ask him why.</span></h2>
-  <div class="stage"><video id="film" muted playsinline controls preload="none" poster="assets/film.webp" width="1360" height="850" aria-label="The Analysis page in use, with no sound: two laps at Monza are compared, Ascari is opened, James is asked why the lap was slower there, and his answer is kept as a note." data-i18n-attr="aria-label:videoAria"><source src="assets/analysis.mp4" type="video/mp4"></video></div>
-  <div class="parts" id="parts">
-    <button type="button" data-at="compare" aria-pressed="false"><b data-i18n="lapsPart1H">Compare</b><span data-i18n="lapsPart1P">Up to six laps of the same track, lined up by where you were on it. The traces, the map and the time gap move together.</span></button>
-    <button type="button" data-at="zoom" aria-pressed="false"><b data-i18n="lapsPart2H">Zoom in</b><span data-i18n="lapsPart2P">Pick a corner or a sector, or drag across any stretch you like.</span></button>
-    <button type="button" data-at="ask" aria-pressed="false"><b data-i18n="lapsPart3H">Ask</b><span data-i18n="lapsPart3P">James has the same laps and figures in front of him. He says what was measured, what he’s guessing, and one thing to try.</span></button>
-    <button type="button" data-at="keep" aria-pressed="false"><b data-i18n="lapsPart4H">Keep it</b><span data-i18n="lapsPart4P">Save his answer or write your own. It stays pinned to that piece of track.</span></button>
+  <div class="film">
+    <div class="parts" id="parts" role="group" aria-label="Lap analysis" data-i18n-attr="aria-label:navLaps">
+      <button type="button" data-at="compare" aria-pressed="true"><b data-i18n="lapsPart1H">Compare</b><span data-i18n="lapsPart1P">Your laps lined up corner by corner. The map, the traces and the time gap move together.</span></button>
+      <button type="button" data-at="zoom" aria-pressed="false"><b data-i18n="lapsPart2H">Zoom in</b><span data-i18n="lapsPart2P">Pick a corner, a sector or any stretch. The loss shows up right there.</span></button>
+      <button type="button" data-at="ask" aria-pressed="false"><b data-i18n="lapsPart3H">Ask</b><span data-i18n="lapsPart3P">James reads the same laps you’re looking at, and gives you one thing to change.</span></button>
+      <button type="button" data-at="keep" aria-pressed="false"><b data-i18n="lapsPart4H">Keep it</b><span data-i18n="lapsPart4P">Pin the answer to that corner and find it there next week.</span></button>
+    </div>
+    <p class="part-now" id="part-now" aria-live="polite"></p>
+    <div class="stage"><div class="reel" id="reel"><img id="still" src="assets/film/compare.webp" width="1360" height="850" alt=""><video id="film" muted playsinline preload="none" width="1360" height="850" aria-label="The Analysis page in use, with no sound: two laps at Monza are compared, Ascari is opened, James is asked why the lap was slower there, and his answer is kept as a note." data-i18n-attr="aria-label:videoAria"></video><i class="run" id="run" aria-hidden="true"></i></div></div>
   </div>
-  <p class="small" data-i18n="lapsNote">Filmed in the current preview with two real laps. James’s answer is real. The few seconds he spent thinking are cut. No sound.</p>
+  <p class="small" id="film-note" data-i18n="lapsNote">Two real laps and a real answer from James. No sound.</p>
+</section>
+
+<section class="meet" id="meet">
+  <div class="meet-in">
+    <div>
+      <h2 class="top"><span class="lead-ink" data-i18n="meetH">Meet Paul.</span> <span data-i18n="meetH2b">Your eyes in traffic.</span></h2>
+      <p class="lead" data-i18n="meetLead">Paul is your crew chief and spotter. Cars alongside, flags, gaps, fuel and the pit lane, called the moment they matter. Free forever, no account, no card.</p>
+      <p class="roles" data-i18n="meetRoles">Paul makes the calls. James is there for the conversation.</p>
+    </div>
+    <div class="spot">
+      <svg class="road" id="road" viewBox="0 0 420 300" aria-hidden="true">
+        <rect class="tar" width="420" height="300" rx="10"/>
+        <path class="kerb" d="M52 0v300M368 0v300"/><path class="dash" d="M157 -40v380M263 -40v380"/>
+        <g class="glow"><ellipse cx="104" cy="160" rx="46" ry="78"/></g>
+        <g class="car rival"><path d="M84 112c0-16 8-22 20-22s20 6 20 22l3 62c0 20-6 28-23 28s-23-8-23-28z"/><path class="glass" d="M90 128c4-7 24-7 28 0l-3 14H93zM92 182h24l2-14H90z"/></g>
+        <g class="car own"><path d="M190 122c0-16 8-22 20-22s20 6 20 22l3 62c0 20-6 28-23 28s-23-8-23-28z"/><path class="glass" d="M196 138c4-7 24-7 28 0l-3 14h-22zM198 192h24l2-14h-28z"/></g>
+        <g class="lights"><circle cx="158" cy="46" r="13"/><circle cx="184" cy="46" r="13"/><circle cx="210" cy="46" r="13"/><circle cx="236" cy="46" r="13"/><circle cx="262" cy="46" r="13"/></g>
+        <g class="bars"><path d="M150 26v40"/><path d="M165 26v40"/><path d="M180 26v40"/><path d="M195 26v40"/><path d="M210 26v40"/><path d="M225 26v40"/><path d="M240 26v40"/><path d="M255 26v40"/><path d="M270 26v40"/></g>
+      </svg>
+      <div class="sample-lines">
+        <button class="sample-btn" type="button" data-line="Car left." data-clip="left" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span data-i18n="meetLblLeft">Car left.</span></button>
+        <button class="sample-btn" type="button" data-line="Clear left." data-clip="clear" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span data-i18n="meetLblClear">Clear left.</span></button>
+        <button class="sample-btn" type="button" data-line="Green, green, green!" data-clip="green" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span data-i18n="meetLblGreen">Green, green, green!</span></button>
+        <button class="sample-btn" type="button" data-line="Loud and clear. Radio check good." data-clip="radio" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span data-i18n="meetLblRadio">Radio check.</span></button>
+      </div>
+      <audio id="meet-clip" preload="none" src="assets/spotter/paul-en-left.wav"></audio>
+      <p class="meet-said" id="meet-said" aria-live="polite"><b>Paul</b><span data-i18n="meetPress">: press a line to hear it.</span></p>
+    </div>
+  </div>
 </section>
 
 <section id="app">
-  <h2 class="top"><span class="lead-ink" data-i18n="appH1a">The rest of the app.</span> <span data-i18n="appH1b">Talk, look back, and decide what he can use.</span></h2>
+  <h2 class="top"><span class="lead-ink" data-i18n="appH1a">Everything in one place.</span> <span data-i18n="appH1b">And nothing in your way.</span></h2>
   <div class="show">
     <div class="tabs" role="tablist" aria-label="Screens of the app" aria-orientation="vertical" data-i18n-attr="aria-label:appTabsAria">
-      <button role="tab" id="t1" aria-controls="shot" aria-selected="true" data-src="assets/app-james.webp" data-alt="The James page: a question about losing time, his answer about Ascari, and the driver's best lap at Monza" data-i18n-alt="appTab1Alt"><b data-i18n="appTab1H">Talk</b><span data-i18n="appTab1P">Press Start and speak normally. There are no set phrases to learn, and you can type instead.</span></button>
-      <button role="tab" id="t2" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-sessions.webp" data-alt="The Sessions page: best lap, typical lap, clean laps, and the three corners that cost the most time" data-i18n-alt="appTab2Alt"><b data-i18n="appTab2H">Look back</b><span data-i18n="appTab2P">Every session you’ve driven, with the corners that cost you the most and why.</span></button>
-      <button role="tab" id="t3" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-control.webp" data-alt="Settings: switches for live iRacing data and recorded laps, each saying what leaves the PC" data-i18n-alt="appTab3Alt"><b data-i18n="appTab3H">Decide</b><span data-i18n="appTab3P">A switch for each thing James can use. Each one says what leaves your PC, and he can’t change them himself.</span></button>
+      <button role="tab" id="t1" aria-controls="shot" aria-selected="true" data-src="assets/app-james.webp" data-alt="The James page: a question about losing time, his answer about Ascari, and the driver's best lap at Monza" data-i18n-alt="appTab1Alt"><b data-i18n="appTab1H">Talk</b><span data-i18n="appTab1P">Press Start and speak normally. Type instead whenever you like.</span></button>
+      <button role="tab" id="t2" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-sessions.webp" data-alt="The Sessions page: best lap, typical lap, clean laps, and the three corners that cost the most time" data-i18n-alt="appTab2Alt"><b data-i18n="appTab2H">Look back</b><span data-i18n="appTab2P">Every session you’ve driven, with the corners that cost you most.</span></button>
+      <button role="tab" id="t3" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-control.webp" data-alt="Settings: switches for live iRacing data and recorded laps, each saying what leaves the PC" data-i18n-alt="appTab3Alt"><b data-i18n="appTab3H">Decide</b><span data-i18n="appTab3P">A switch for each thing James can use, and what leaves your PC.</span></button>
     </div>
-    <p class="now-shown" id="shown">Press Start and speak normally. There are no set phrases to learn, and you can type instead.</p>
+    <p class="now-shown" id="shown">Press Start and speak normally. Type instead whenever you like.</p>
     <div class="stage shot" id="shot" role="tabpanel" aria-labelledby="t1"><button type="button" id="open" aria-label="Open this picture full size" data-i18n-attr="aria-label:openAria"><img src="assets/app-james.webp" width="2048" height="1280" alt="The James page: a question about losing time, his answer about Ascari, and the driver's best lap at Monza"><span data-i18n="appFullSize">Full size</span></button></div>
   </div>
 </section>
 
-<section id="does">
-  <h2 class="top"><span class="lead-ink" data-i18n="doesH1a">What James does.</span> <span data-i18n="doesH1b">And where he’s still being proven.</span></h2>
-  <div class="does">
-    <div><h3 data-i18n="does1H">Answers while you drive</h3><p data-i18n="does1P">Fuel, tyres, gaps, lap times and flags come straight from iRacing’s own live data.</p></div>
-    <div><h3 data-i18n="does2H">Finds where the time goes</h3><p data-i18n="does2P">He compares your laps corner by corner: braking, speed, gears, steering, line and throttle.</p></div>
-    <div><h3 data-i18n="does3H">Compares cars and days</h3><p data-i18n="does3P">Ask which car you were quicker in. He finds the sessions, and tells you when there aren’t enough clean laps to be sure.</p></div>
-    <div><h3 data-i18n="does4H">Live crew chief &amp; spotter</h3><p data-i18n="does4P">Car left, car right, clear, flags, pit limiter, fuel and strategy — all from iRacing’s live telemetry, with customisable personality and call frequency.</p></div>
-    <div><h3 data-i18n="does5H">Records your laps &amp; imports Garage 61</h3><p data-i18n="does5P">Recording starts when you get in the car and stops when you get out. Drop a Garage 61 CSV to compare reference laps against your own.</p></div>
-    <div><h3 data-i18n="does6H">Talk in your language</h3><p data-i18n="does6P">Supports 11 languages across James, app menus, and natural studio-recorded Paul voice packs — speak or type naturally in your own language.</p></div>
-    <div><h3 data-i18n="does7H">Plays your music</h3><p data-i18n="does7P">Ask for a song or a playlist without leaving the car.</p></div>
-    <div><h3 data-i18n="does8H">Free Paul, free telemetry</h3><p data-i18n="does8P">Paul (Crew Chief &amp; spotter) and personal lap telemetry are free forever with no card. James starts with an instant 7-day card-free trial inside the app.</p></div>
+<section class="sims" id="sims">
+  <h2 class="top"><span class="lead-ink" data-i18n="simsH1a">Four sims.</span> <span data-i18n="simsH1b">One radio.</span></h2>
+  <table class="grid4">
+    <thead><tr><th scope="col" data-i18n="simCol">What works</th><th scope="col">iRacing</th><th scope="col"><abbr title="Assetto Corsa Competizione">ACC</abbr></th><th scope="col"><span class="long">Le Mans Ultimate</span><abbr class="short" title="Le Mans Ultimate">LMU</abbr></th><th scope="col"><span class="long">Assetto Corsa EVO</span><abbr class="short" title="Assetto Corsa EVO">EVO</abbr></th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-i18n="simR1">James live on the radio</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td></tr>
+      <tr><th scope="row" data-i18n="simR2">Crew chief: fuel, lap times, race calls</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td></tr>
+      <tr><th scope="row" data-i18n="simR4">Lap recording and comparison</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td></tr>
+      <tr><th scope="row" data-i18n="simR3">Spotter: cars left and right</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden" data-i18n="simNo">No</span></td></tr>
+      <tr><th scope="row" data-i18n="simR5">Hybrid and virtual energy</th><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden" data-i18n="simNo">No</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden" data-i18n="simNo">No</span></td><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden" data-i18n="simNo">No</span></td></tr>
+      <tr><th scope="row" data-i18n="simR6">Pit menu by voice</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden" data-i18n="simNo">No</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden" data-i18n="simNo">No</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden" data-i18n="simNo">No</span></td></tr>
+      <tr><th scope="row" data-i18n="simR7">Garage 61 lap import</th><td><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span class="visually-hidden" data-i18n="simYes">Yes</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden" data-i18n="simNo">No</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden" data-i18n="simNo">No</span></td><td><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 10h8"/></svg><span class="visually-hidden" data-i18n="simNo">No</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small" data-i18n="simsNote">Le Mans Ultimate needs the free rF2 shared memory plugin. The guide shows you where it goes.</p>
+</section>
+
+<section class="made" id="made">
+  <h2><span class="lead-ink" data-i18n="madeH1a">Made by sim racers,</span> <span data-i18n="madeH1b">for sim racers.</span></h2>
+  <p class="lead" data-i18n="madeP">We race too. Every part of Xenith Radio was built on a rig, for the moments when you can’t take your hands off the wheel and there’s nobody else to ask.</p>
+  <div class="reviews" id="reviews">
+    <h3 data-i18n="reviewsH">What drivers say</h3>
+    <div id="reviews-list" data-no-swap aria-live="polite"></div>
+    <p class="small" id="reviews-note" data-i18n="reviewsLead" hidden>Published with each driver’s permission.</p>
   </div>
 </section>
 
 <section class="frontier" id="frontier">
-  <h2><span data-i18n="frontierH1">ChatGPT gets smarter?</span> <span class="accent" data-i18n="frontierH2">So do I.</span></h2>
-  <p class="promise" data-i18n="frontierP">Xenith Radio is built directly on OpenAI’s frontier language models — and engineered for fast upgrades. As OpenAI releases smarter generations, James moves up with them: better reasoning over your laps, steadier answers beside you, and the same voice you already talk to. No new app to learn. Your race engineer simply gets better at the job.</p>
-  <div class="frontier-points">
-    <div><h3 data-i18n="fp1H">Frontier first</h3><p data-i18n="fp1P">Built on OpenAI’s newest language models and engineered to adopt each new generation as it arrives — that is the architecture, not an afterthought.</p></div>
-    <div><h3 data-i18n="fp2H">Your engineer evolves</h3><p data-i18n="fp2P">Smarter models mean sharper answers from the same live data James already reads — your laps, fuel, tyres and traffic. Same co-driver, clearer thinking.</p></div>
-    <div><h3 data-i18n="fp3H">Nothing to relearn</h3><p data-i18n="fp3P">You keep talking exactly as you do now. The upgrade happens on our side, and James just gets smarter beside you.</p></div>
-  </div>
+  <h2 data-i18n="frontierH">ChatGPT gets smarter, so does James.</h2>
+  <p class="lead" data-i18n="frontierP">James runs on OpenAI’s latest models. When they improve, your race engineer improves with them. Same voice, same radio, sharper answers, nothing to relearn.</p>
 </section>
 
-<section id="meet">
-  <h2 class="top" data-i18n="meetH">Meet Paul</h2>
-  <div class="meet-grid">
-    <div>
-      <p class="lead" data-i18n="meetLead">Your free standalone Crew Chief. Paul calls traffic, flags, gaps, fuel and the pit lane from live telemetry — car left, car right, clear — in 11 languages with selectable natural studio voice packs, no account and no card. Paul is free forever. James is the optional conversational extra on top.</p>
+<section class="pricing" id="pricing">
+  <h2 class="top"><span class="lead-ink" data-i18n="priceH1a">Start free.</span> <span data-i18n="priceH1b">Stay for James.</span></h2>
+  <div class="plans">
+    <div class="plan">
+      <h3 data-i18n="prFree">Free forever</h3>
+      <p class="amount"><b dir="ltr">US$0</b></p>
+      <ul><li data-i18n="prFree1">Paul, your crew chief and spotter</li><li data-i18n="prFree2">Every lap recorded and compared, corner by corner</li><li data-i18n="prFree3">No account and no card</li></ul>
     </div>
-    <div class="sample-card">
-      <h3 data-i18n="meetTryH">Try a line or three</h3>
-      <div class="sample-lines">
-        <button class="sample-btn" type="button" data-line="Car left." data-clip="left" aria-pressed="false"><span class="play" aria-hidden="true">▶</span><span data-i18n="meetLblLeft">Car left.</span></button>
-        <button class="sample-btn" type="button" data-line="Clear left." data-clip="clear" aria-pressed="false"><span class="play" aria-hidden="true">▶</span><span data-i18n="meetLblClear">Clear left.</span></button>
-        <button class="sample-btn" type="button" data-line="Green, green, green!" data-clip="green" aria-pressed="false"><span class="play" aria-hidden="true">▶</span><span data-i18n="meetLblGreen">Green, green, green!</span></button>
-        <button class="sample-btn" type="button" data-line="Loud and clear. Radio check good." data-clip="radio" aria-pressed="false"><span class="play" aria-hidden="true">▶</span><span data-i18n="meetLblRadio">Radio check.</span></button>
-      </div>
-      <audio id="meet-clip" preload="none" src="assets/spotter/paul-en-left.wav"></audio>
-      <p class="meet-said" id="meet-said" aria-live="polite"><b>Paul</b><span data-i18n="meetPress">: press a line to hear it.</span></p>
-      <p class="small" data-i18n="meetNote">Press a line to hear a real recorded Paul spotter call. In Xenith Radio, Paul’s calls follow your live session as it happens.</p>
+    <div class="plan main">
+      <h3 data-name="engineer">James</h3>
+      <p class="amount"><b dir="ltr">US$14.99</b> <span data-i18n="prMonth">a month</span></p>
+      <p class="first" data-i18n="prTrial">7 days free first. No card.</p>
+      <ul><li data-i18n="prJ1">Talk live while you drive, in 11 languages</li><li data-i18n="prJ2">Coaching from your own laps</li><li data-i18n="prJ3">Strategy, pit menu and music, by voice</li></ul>
+      <p class="small" data-i18n="prYear">Or US$149 a year, which works out at US$12.42 a month.</p>
+      <p class="alpha"><b data-i18n="prAlphaH">Closed Alpha drivers</b> <span data-i18n="prAlpha">US$11.99 a month for as long as you stay subscribed.</span></p>
     </div>
   </div>
+  <p class="small" data-i18n="needLine">You need Windows 10 or 11, one of the four sims, a microphone, headphones and an internet connection.</p>
 </section>
 
-<section class="data" id="data">
-  <h2 class="top"><span class="lead-ink" data-i18n="dataH1a">Your data.</span> <span data-i18n="dataH1b">What’s used, and where it goes.</span></h2>
-  <table>
-    <thead><tr><th scope="col" data-i18n="dataCol1">What James uses</th><th scope="col" data-i18n="dataCol2">What it’s for</th><th scope="col" data-i18n="dataCol3">What leaves your PC</th></tr></thead>
-    <tbody>
-      <tr><th scope="row" data-i18n="dataRow1H">Your voice</th><td data-is="What it’s for" data-i18n="dataRow1P1" data-i18n-attr="data-is:dataCol2">He hears you from Start until Stop, and a light shows when he’s listening.</td><td data-is="What leaves your PC" data-i18n="dataRow1P2" data-i18n-attr="data-is:dataCol3">What you say goes to OpenAI, because his voice and thinking run there.</td></tr>
-      <tr><th scope="row" data-i18n="dataRow2H">Live iRacing data</th><td data-is="What it’s for" data-i18n="dataRow2P1" data-i18n-attr="data-is:dataCol2">Answers about the car and the race.</td><td data-is="What leaves your PC" data-i18n="dataRow2P2" data-i18n-attr="data-is:dataCol3">It goes to OpenAI while you’re talking to James.</td></tr>
-      <tr><th scope="row" data-i18n="dataRow3H">Your recorded laps</th><td data-is="What it’s for" data-i18n="dataRow3P1" data-i18n-attr="data-is:dataCol2">Speed, throttle, brake, steering, tyres and fuel. The recordings hold no voice, screen or video.</td><td data-is="What leaves your PC" data-i18n="dataRow3P2" data-i18n-attr="data-is:dataCol3">The recordings stay on your PC. When you ask about them, the figures he reads go to OpenAI with your question.</td></tr>
-      <tr><th scope="row" data-i18n="dataRow4H">Past conversations</th><td data-is="What it’s for" data-i18n="dataRow4P1" data-i18n-attr="data-is:dataCol2">Lets you carry on where you left off. You can turn it off.</td><td data-is="What leaves your PC" data-i18n="dataRow4P2" data-i18n-attr="data-is:dataCol3">The words are kept on your PC. The parts that matter go to OpenAI when you talk.</td></tr>
-    </tbody>
-  </table>
-  <p class="small"><span data-i18n="dataNotePre">See our full</span> <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a><span data-i18n="dataNotePost">.</span></p>
-</section>
-
-<section id="sims">
-  <h2 class="top"><span class="lead-ink" data-i18n="simsH1a">Built for four sims.</span> <span data-i18n="simsH1b">Honest about what each exposes.</span></h2>
-  <div class="does">
-    <div><h3 data-i18n="sims1H">iRacing</h3><p data-i18n="sims1P">Full live telemetry, race spotting, automatic lap recording, setup/BoP/weather-aware lap comparison, Garage 61 CSV import, and live voice-directed pit fuel &amp; tyre commands.</p></div>
-    <div><h3 data-i18n="sims2H">Assetto Corsa Competizione (ACC)</h3><p data-i18n="sims2P">Direct Windows shared-memory telemetry (speed, gear, fuel, tyre pressures/temps, aero &amp; suspension damage, flags), multi-car left/right spotter projection, live Paul Crew Chief answers, and local lap recording. External pit-menu commands and full garage setup files are not exposed by ACC’s shared memory.</p></div>
-    <div><h3 data-i18n="sims3H">Le Mans Ultimate (LMU)</h3><p data-i18n="sims3P">Live rF2 Shared Memory Map Plugin telemetry including Hypercar virtual energy/hybrid state, fuel, tyres, dent damage, scoring gaps, left/right spotter projection, Paul Crew Chief answers, and lap recording. Requires the rF2 shared-memory plugin; automated pit-menu macros are intentionally not used.</p></div>
-    <div><h3 data-i18n="sims4H">Assetto Corsa EVO</h3><p data-i18n="sims4P">Early-Access shared-memory telemetry (speed, RPM, gear, fuel, lap timing) and local lap recording, with honest null handling for Early-Access channels not yet populated by the sim. Spotter coordinates and pit controls expand as Kunos’s SDK matures.</p></div>
-  </div>
-</section>
-
-<section class="reviews" id="reviews">
-  <h2 class="top" data-i18n="reviewsH">What drivers say</h2>
-  <p class="lead" data-i18n="reviewsLead">Real feedback from real drivers, published with their permission. Nothing here is bought or invented — and if there are no approved reviews yet, this section says so plainly.</p>
-  <div id="reviews-list" data-no-swap aria-live="polite"></div>
-</section>
-
-<section class="now" id="need">
+<section class="more" id="data">
   <div>
-    <h2><span class="lead-ink" data-i18n="needH1a">What you need.</span> <span data-i18n="needH1b">And what it costs.</span></h2>
-    <ul class="need">
-      <li><b data-i18n="need1H">A supported racing sim</b><span data-i18n="need1P">iRacing, Assetto Corsa Competizione, Le Mans Ultimate, or Assetto Corsa EVO on Windows.</span></li>
-      <li><b data-i18n="need2H">A Windows PC</b><span data-i18n="need2P">Windows 10 or 11, the one you race on.</span></li>
-      <li><b data-i18n="need3H">A microphone and headphones</b><span data-i18n="need3P">He listens and talks. You can type instead, but not while you drive.</span></li>
-      <li><b data-i18n="need4H">An internet connection</b><span data-i18n="need4P">His voice and thinking run online. Your laps are recorded and measured on your PC.</span></li>
-    </ul>
+    <h2><span class="lead-ink" data-i18n="dataH1a">Your data.</span> <span data-i18n="dataH1b">What’s used, and where it goes.</span></h2>
+    <div class="faq-list">
+      <details class="faq-item"><summary data-i18n="dataRow1H">Your voice</summary><p data-i18n="dataRow1P1">James hears you from Start until Stop, and a light shows when he’s listening.</p><p data-i18n="dataRow1P2">What you say goes to OpenAI, because his voice and thinking run there.</p></details>
+      <details class="faq-item"><summary data-i18n="dataRow2H">Live sim data</summary><p data-i18n="dataRow2P1">Answers about the car and the race.</p><p data-i18n="dataRow2P2">It goes to OpenAI while you’re talking to James.</p></details>
+      <details class="faq-item"><summary data-i18n="dataRow3H">Your recorded laps</summary><p data-i18n="dataRow3P1">Speed, throttle, brake, steering, tyres and fuel. The recordings hold no voice, screen or video.</p><p data-i18n="dataRow3P2">The recordings stay on your PC. When you ask about them, the figures he reads go to OpenAI with your question.</p></details>
+      <details class="faq-item"><summary data-i18n="dataRow4H">Past conversations</summary><p data-i18n="dataRow4P1">Lets you carry on where you left off. You can turn it off.</p><p data-i18n="dataRow4P2">The words are kept on your PC. The parts that matter go to OpenAI when you talk.</p></details>
+    </div>
+    <p class="small"><span data-i18n="dataNotePre">See our full</span> <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a><span data-i18n="dataNotePost">.</span></p>
   </div>
-  <div class="faq-list">
-    <details class="faq-item"><summary data-i18n="faq1Q">What does it cost?</summary><p data-i18n="faq1A">Paul (live Crew Chief &amp; spotter) and personal telemetry analysis are free with no card. James (conversational AI race engineer) starts with an instant 7-day card-free trial inside the app, then US$14.99/month (genuine closed-alpha testers receive US$11.99/month while continuously subscribed; a tentative US$149/year annual plan is also planned). Bring-your-own-key subscribers remain on the same plan, with only Xenith-managed services counting against your Xenith allowance. If you decline or cancel, Paul and telemetry remain free.</p></details>
-    <details class="faq-item"><summary data-i18n="faq2Q">Do I need other telemetry software?</summary><p data-i18n="faq2A">No. James reads iRacing’s own live data and recordings directly, and you can also import Garage 61 CSV reference laps.</p></details>
-    <details class="faq-item"><summary data-i18n="faq3Q">How do I get started?</summary><p data-i18n="faq3A">Download Xenith Radio free for Windows — no account or card required. Paul (Crew Chief) and personal lap telemetry work immediately, and you can launch your 7-day card-free James trial right inside the app.</p></details>
-    <details class="faq-item"><summary data-i18n="faq4Q">Does it include a spotter?</summary><p data-i18n="faq4A">Yes. Xenith Radio includes live race spotting — car left/right, clear, flags and pit limiter — alongside full voice race engineering. You can also keep your existing spotter if you prefer.</p></details>
-    <details class="faq-item"><summary data-i18n="faq5Q">Can I bring my own OpenAI API key (BYOK)?</summary><p data-i18n="faq5A">Yes — on the same Xenith subscription. If you bring your own OpenAI API key, the James turns funded by your key use 0 of your Xenith allowance, while Xenith-managed services such as hosted voice still count normally. An ordinary ChatGPT subscription is separate from OpenAI API usage and does not pay your API bill. Your key stays encrypted on your PC and is never sent to Xenith.</p></details>
-    <details class="faq-item"><summary data-i18n="faq6Q">What happens if I cancel or want my account deleted?</summary><p data-i18n="faq6A">Cancelling ends premium James at the end of your billing period without deleting your account or your local telemetry, and Paul and telemetry remain free forever. Deleting your full account and personal data is a separate, explicit request inside My Account.</p></details>
+  <div id="faq">
+    <h2 data-i18n="faqH">Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item"><summary data-i18n="faq3Q">How do I get started?</summary><p data-i18n="faq3A">Create your account and ask for Closed Alpha access. Your account page tells you when it’s ready, and the app walks you through the rest: your sim, your headset, your talk button, then you’re on track.</p></details>
+      <details class="faq-item"><summary data-i18n="faq2Q">Do I need other telemetry software?</summary><p data-i18n="faq2A">No. Xenith Radio reads your sim directly and records your laps itself. You can bring in Garage 61 laps to compare against.</p></details>
+      <details class="faq-item"><summary data-i18n="faq4Q">Does it include a spotter?</summary><p data-i18n="faq4A">Yes. Paul calls cars left and right, flags, the pit limiter and more, free. Already have a spotter you like? Keep it and use James alongside.</p></details>
+      <details class="faq-item"><summary data-i18n="faq5Q">Can I bring my own OpenAI API key (BYOK)?</summary><p data-i18n="faq5A">Yes, on the same subscription. Anything your key pays for doesn’t use your James allowance. The key stays encrypted on your PC and never goes to Xenith.</p></details>
+      <details class="faq-item"><summary data-i18n="faq6Q">What happens if I cancel or want my account deleted?</summary><p data-i18n="faq6A">James stays until the end of the period you’ve paid for. Paul and your telemetry stay free. Deleting your account is a separate choice inside My Account.</p></details>
+    </div>
   </div>
 </section>
 
 <section class="last" id="try">
-  <h2 data-i18n="tryH">Ready to race?</h2>
-  <p class="lead" data-i18n="tryLead">Download Xenith Radio free for Windows — Paul (Crew Chief) and lap telemetry are free forever, and your 7-day card-free James trial starts inside the app with no card required.</p>
-  <p class="go"><a class="pill" href="account.html" data-i18n="tryCta">Account &amp; Closed Alpha status</a></p>
+  <h2 data-i18n="tryH">Next session, take James with you.</h2>
+  <p class="lead" data-i18n="tryLead">Closed Alpha places are open to drivers in all four sims.</p>
+  <p class="go"><a class="pill" href="account.html" data-i18n="ctaAlpha">Closed Alpha access</a></p>
 </section>
 </main>
 <dialog class="viewer" id="viewer" aria-label="Picture of the app" data-i18n-attr="aria-label:viewerAria">
@@ -206,52 +238,43 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="mark" href="index.html" aria-label="Xenith Radio home" data-i18n-attr="aria-label:ariaHome"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith<span class="mark-radio"> Radio</span></span></a>
-      <p data-i18n="footTagline">Free Paul Crew Chief and lap telemetry forever — James joins whenever you are ready.</p>
+      <a class="mark" href="index.html" aria-label="Xenith Radio home" data-i18n-attr="aria-label:ariaHome"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith Radio</span></a>
+      <p data-i18n="footTagline">Free crew chief and lap telemetry forever.</p>
     </div>
     <nav aria-label="Product" data-i18n-attr="aria-label:footProduct">
       <h3 data-i18n="footProduct">Product</h3>
       <ul>
-        <li><a href="index.html#does" data-i18n="footFeatures">Features</a></li>
-        <li><a href="index.html#meet" data-i18n="footMeet">Meet Paul</a></li>
-        <li><a href="index.html#sims" data-i18n="footSims">Supported Sims</a></li>
-        <li><a href="index.html#need" data-i18n="footPricing">Pricing &amp; Trial</a></li>
-        <li><a href="account.html" data-i18n="navAccount">My Account</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Supported sims" data-i18n-attr="aria-label:footSims">
-      <h3 data-i18n="footSims">Supported Sims</h3>
-      <ul>
-        <li><a href="index.html#sims">iRacing</a></li>
-        <li><a href="index.html#sims">Assetto Corsa Competizione</a></li>
-        <li><a href="index.html#sims">Le Mans Ultimate</a></li>
-        <li><a href="index.html#sims">Assetto Corsa EVO</a></li>
+        <li><a href="#work" data-i18n="navWork">On the radio</a></li>
+        <li><a href="#laps" data-i18n="navLaps">Lap analysis</a></li>
+        <li><a href="#meet" data-i18n="footMeet">Meet Paul</a></li>
+        <li><a href="#sims" data-i18n="footSims">Supported Sims</a></li>
+        <li><a href="#pricing" data-i18n="navPricing">Pricing</a></li>
       </ul>
     </nav>
     <nav aria-label="Help" data-i18n-attr="aria-label:footHelp">
       <h3 data-i18n="footHelp">Help</h3>
       <ul>
         <li><a href="docs/index.html" data-i18n="footHowTo">How-To Docs</a></li>
-        <li><a href="account.html" data-i18n="footSignInAccount">Sign In &amp; Account</a></li>
+        <li><a href="account.html" data-i18n="navAccount">My Account</a></li>
+        <li><a href="mailto:support@xenithradio.com" dir="ltr">support@<wbr>xenithradio.com</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footTerms">
+      <h3>Xenith Radio</h3>
+      <ul>
         <li><a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a></li>
         <li><a href="terms.html" data-i18n="footTerms">Terms of Service</a></li>
         <li><a href="cookies.html" data-i18n="footCookies">Cookie Policy</a></li>
-        <li><a href="mailto:support@xenithradio.com">support@xenithradio.com</a></li>
+        <li><button type="button" data-cookie-settings data-i18n="footSettings">Cookie Settings</button></li>
       </ul>
     </nav>
   </div>
-  <div class="footer-legal">
-    <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
-    <a href="terms.html" data-i18n="footTerms">Terms of Service</a>
-    <a href="cookies.html" data-i18n="footCookies">Cookie Policy</a>
-    <button type="button" data-cookie-settings data-i18n="footSettings">Cookie Settings</button>
-    <span class="copyright" data-i18n="footCopyright">© 2026 Xenith Radio. Made in Australia.</span>
-  </div>
-  <p class="footer-fine"><span data-i18n="footFine1">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in</span> <a href="assets/inter-LICENSE.txt">Inter</a><span data-i18n="footFine2">. Essential storage only — no ad trackers.</span></p>
+  <p class="footer-fine">© 2026 <span data-i18n="footFine1">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in</span> <a href="assets/inter-LICENSE.txt">Inter</a><span data-i18n="footFine2">. Essential storage only, no ad trackers.</span></p>
 </footer>
 <script src="assets/circuit.js?v=p120"></script>
-<script src="assets/look.js?v=p118"></script>
-<script src="assets/i18n.js?v=p125"></script>
-<script src="assets/site.js?v=p124"></script>
+<script src="assets/look.js?v=d1226"></script>
+<script src="assets/i18n.js?v=d1226"></script>
+<script src="assets/site.js?v=d1226"></script>
+<script src="assets/home.js?v=d1226"></script>
 </body>
 </html>

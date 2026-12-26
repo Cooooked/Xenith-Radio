@@ -22,42 +22,33 @@
 <meta name="twitter:image" content="https://xenithradio.com/assets/og-invite.png">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=p125">
-<script src="assets/nav.js" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=d1226">
+<script src="assets/nav.js?v=d1226" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
 <header>
-  <a class="mark" href="./" aria-label="Xenith Radio home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith<span class="mark-radio"> Radio</span></span></a>
-  <div class="top-controls">
-    <label class="lang-picker"><span class="visually-hidden">Language</span><select id="lang-select" class="lang-select" aria-label="Language">
-      <option value="en">English</option>
-      <option value="es">Español</option>
-      <option value="pt">Português</option>
-      <option value="fr">Français</option>
-      <option value="de">Deutsch</option>
-      <option value="ja">日本語</option>
-      <option value="ko">한국어</option>
-      <option value="zh">中文</option>
-      <option value="ar">العربية</option>
-      <option value="hi">हिन्दी</option>
-      <option value="tr">Türkçe</option>
-    </select></label>
-    <div class="seg" role="group" aria-label="Race engineer persona">
-      <button type="button" data-persona-btn="male" aria-pressed="true" title="James &amp; Paul" aria-label="James and Paul">♂</button>
-      <button type="button" data-persona-btn="female" aria-pressed="false" title="Jamie &amp; Pauline" aria-label="Jamie and Pauline">♀</button>
+  <a class="mark" href="index.html" aria-label="Xenith Radio home" data-i18n-attr="aria-label:ariaHome"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith Radio</span></a>
+  <div class="tray" id="nav">
+    <nav aria-label="Main" data-i18n-attr="aria-label:ariaMain">
+      <a href="index.html#work" data-i18n="navWork">On the radio</a>
+      <a href="index.html#laps" data-i18n="navLaps">Lap analysis</a>
+      <a href="index.html#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="docs/index.html" data-i18n="navDocs">Docs</a>
+    </nav>
+    <div class="top-controls">
+      <label class="lang-picker"><span class="visually-hidden" data-i18n="langLbl">Language</span><select id="lang-select" class="lang-select" aria-label="Language" data-i18n-attr="aria-label:langLbl">
+        <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="tr">Türkçe</option>
+      </select></label>
+      <div class="seg" role="group" aria-label="Race engineer persona" data-i18n-attr="aria-label:personaGroupAria">
+        <button type="button" data-persona-btn="male" aria-pressed="true" title="James &amp; Paul">James</button>
+        <button type="button" data-persona-btn="female" aria-pressed="false" title="Jamie &amp; Pauline">Jamie</button>
+      </div>
     </div>
   </div>
   <a class="pill" href="account.html" data-i18n="navSignIn">Sign in</a>
-  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span>Menu</span></button>
-  <nav id="nav" aria-label="Main">
-    <a href="./#laps" data-i18n="navLaps">Lap analysis</a>
-    <a href="./#app" data-i18n="navApp">The app</a>
-    <a href="./#data" data-i18n="navData">Your data</a>
-    <a href="./#need" data-i18n="navNeed">What you need</a>
-    <a href="account.html" data-i18n="navAccount">My Account</a>
-  </nav>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span data-i18n="menuLbl">Menu</span></button>
 </header>
 <main id="main" class="narrow" data-api="https://xenith-radio-beta.azurewebsites.net">
   <section class="flow-card" id="free-download">
@@ -160,50 +151,41 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <a class="mark" href="index.html" aria-label="Xenith Radio home"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith<span class="mark-radio"> Radio</span></span></a>
-      <p data-i18n="footTagline">Free Paul Crew Chief and lap telemetry forever — James joins whenever you are ready.</p>
+      <a class="mark" href="index.html" aria-label="Xenith Radio home" data-i18n-attr="aria-label:ariaHome"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith Radio</span></a>
+      <p data-i18n="footTagline">Free crew chief and lap telemetry forever.</p>
     </div>
-    <nav aria-label="Product">
+    <nav aria-label="Product" data-i18n-attr="aria-label:footProduct">
       <h3 data-i18n="footProduct">Product</h3>
       <ul>
-        <li><a href="index.html#does" data-i18n="footFeatures">Features</a></li>
+        <li><a href="index.html#work" data-i18n="navWork">On the radio</a></li>
+        <li><a href="index.html#laps" data-i18n="navLaps">Lap analysis</a></li>
         <li><a href="index.html#meet" data-i18n="footMeet">Meet Paul</a></li>
         <li><a href="index.html#sims" data-i18n="footSims">Supported Sims</a></li>
-        <li><a href="index.html#need" data-i18n="footPricing">Pricing &amp; Trial</a></li>
-        <li><a href="account.html" data-i18n="navAccount">My Account</a></li>
+        <li><a href="index.html#pricing" data-i18n="navPricing">Pricing</a></li>
       </ul>
     </nav>
-    <nav aria-label="Supported sims">
-      <h3 data-i18n="footSims">Supported Sims</h3>
-      <ul>
-        <li><a href="index.html#sims">iRacing</a></li>
-        <li><a href="index.html#sims">Assetto Corsa Competizione</a></li>
-        <li><a href="index.html#sims">Le Mans Ultimate</a></li>
-        <li><a href="index.html#sims">Assetto Corsa EVO</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Help">
+    <nav aria-label="Help" data-i18n-attr="aria-label:footHelp">
       <h3 data-i18n="footHelp">Help</h3>
       <ul>
-        <li><a href="account.html" data-i18n="footSignInAccount">Sign In &amp; Account</a></li>
+        <li><a href="docs/index.html" data-i18n="footHowTo">How-To Docs</a></li>
+        <li><a href="account.html" data-i18n="navAccount">My Account</a></li>
+        <li><a href="mailto:support@xenithradio.com" dir="ltr">support@<wbr>xenithradio.com</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footTerms">
+      <h3>Xenith Radio</h3>
+      <ul>
         <li><a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a></li>
         <li><a href="terms.html" data-i18n="footTerms">Terms of Service</a></li>
         <li><a href="cookies.html" data-i18n="footCookies">Cookie Policy</a></li>
-        <li><a href="mailto:support@xenithradio.com">support@xenithradio.com</a></li>
+        <li><button type="button" data-cookie-settings data-i18n="footSettings">Cookie Settings</button></li>
       </ul>
     </nav>
   </div>
-  <div class="footer-legal">
-    <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
-    <a href="terms.html" data-i18n="footTerms">Terms of Service</a>
-    <a href="cookies.html" data-i18n="footCookies">Cookie Policy</a>
-    <button type="button" data-cookie-settings data-i18n="footSettings">Cookie Settings</button>
-    <span class="copyright">© 2026 Xenith Radio. Made in Australia.</span>
-  </div>
-  <p class="footer-fine">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in <a href="assets/inter-LICENSE.txt">Inter</a>. Essential storage only — no ad trackers.</p>
+  <p class="footer-fine">© 2026 <span data-i18n="footFine1">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in</span> <a href="assets/inter-LICENSE.txt">Inter</a><span data-i18n="footFine2">. Essential storage only, no ad trackers.</span></p>
 </footer>
-<script src="assets/try.js"></script>
-<script src="assets/i18n.js?v=p125"></script>
-<script src="assets/site.js?v=p123"></script>
+<script src="assets/try.js?v=d1226"></script>
+<script src="assets/i18n.js?v=d1226"></script>
+<script src="assets/site.js?v=d1226"></script>
 </body>
 </html>
