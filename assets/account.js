@@ -28,6 +28,7 @@
   try { session = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch {}
   let currentAccount = null;
   let currentOffer = null;
+  let next = null; // what to do after starting, as a key of the dictionary
 
   const saveSession = s => {
     session = s;
@@ -77,7 +78,7 @@
     currentAccount = await api('/v1/account', undefined, true);
     currentOffer = null;
     const cardFreeTrial = currentAccount.cardFreeTrial ?? (currentAccount.stage === 'trialing' && !currentAccount.renews && !currentAccount.cancelled && !currentAccount.tester && !currentAccount.guest);
-    const needOffer = currentAccount.stage === 'none' || currentAccount.stage === 'ended' || cardFreeTrial;
+    const needOffer = ['none', 'ended', 'trialing'].includes(currentAccount.stage) && !currentAccount.tester && !currentAccount.guest || cardFreeTrial;
     if (needOffer) {
       try { currentOffer = await api('/v1/offer', { pc: null }, true); } catch {}
     }
@@ -106,6 +107,11 @@
       badge.className = 'badge-tester'; badge.textContent = T('acctBadgeTrial');
       $('acct-heading').textContent = T('acctHeadingTrial');
       $('acct-summary').textContent = T('acctSummaryTrial', { date: fmtDateTime(a.ends) });
+    } else if (a.stage === 'trialing' && a.renews) {
+      // Started with a card: free until a date, then charged. Both are said, with the price.
+      badge.className = 'badge-tester'; badge.textContent = T('acctBadgeTrial');
+      $('acct-heading').textContent = T('acctHeadingTrial');
+      $('acct-summary').textContent = T('acctSummaryTrialCard', { date: fmtDateTime(a.ends), price: offer ? offerPrice(offer) : offerMoney(1499, 'usd') });
     } else if (a.stage === 'active' || a.stage === 'trialing') {
       badge.className = 'badge-tester'; badge.textContent = a.renews ? T('acctBadgeActive') : T('acctBadgeCancelledActive');
       $('acct-heading').textContent = T('acctHeadingDriver');
@@ -123,7 +129,7 @@
     } else {
       badge.className = 'badge-price'; badge.textContent = T('acctBadgeFree');
       $('acct-heading').textContent = T('acctHeadingFree');
-      $('acct-summary').textContent = T('acctSummaryFree');
+      $('acct-summary').textContent = T(a.requiresCard && (!offer || offer.startsOpen === false) ? 'tpPaused' : 'acctSummaryFree');
     }
 
     const activeMeter = a.stage === 'trialing' || a.stage === 'active';
@@ -147,24 +153,25 @@
       $('acct-tester-copy').textContent = T('acctTesterCopy');
     }
 
-    // Optional voluntary Stripe subscription (for ended plans OR voluntary conversion during card-free trial — P108-03)
-    const showSub = !!(offer && !showTester && (a.stage === 'ended' || cardFreeTrial) && offer.startsOpen !== false);
-    $('acct-subscribe-box').hidden = !showSub;
+    // Starting the free week with a card, subscribing after it has ended, or keeping James after a card-free week (P108-03).
+    const withCard = a.stage === 'none' && !!a.requiresCard, starting = withCard && offer?.trial === true;
+    const showSub = !!(offer && !showTester && (a.stage === 'ended' || cardFreeTrial || withCard) && offer.startsOpen !== false);
+    $('acct-subscribe-box').hidden = !showSub || next === 'acctConfirming';
     if (showSub) {
-      const unit = offer.every === 'year' ? T('acctYearWord') : T('acctMonthWord');
-      $('acct-checkout').dataset.i18nDyn = cardFreeTrial ? 'acctCheckoutTrial' : 'acctOfferHeading';
-      $('acct-offer-badge').textContent = offer.placeholder
-        ? T('acctOfferBadgePlaceholder', { price: offer.price, target: offer.targetPrice || 'US$14.99' })
-        : T('acctOfferBadgePrice', { price: offer.price, unit });
-      $('acct-offer-heading').textContent = cardFreeTrial
-        ? T('acctOfferHeadingTrial')
-        : T('acctOfferHeading');
-      $('acct-offer-terms').replaceChildren(...(offer.say || []).map(t => {
+      const button = starting ? 'acctAddCard' : cardFreeTrial ? 'acctCheckoutTrial' : 'acctOfferHeading';
+      $('acct-checkout').dataset.i18nDyn = button;
+      $('acct-checkout').textContent = T(button);
+      $('acct-offer-heading').textContent = T(starting ? 'tpStartH' : cardFreeTrial ? 'acctOfferHeadingTrial' : 'acctOfferHeading');
+      $('acct-offer-badge').textContent = offerLine(offer);
+      $('acct-offer-terms').replaceChildren(...offerTerms(offer).map(t => {
         const li = document.createElement('li'); li.textContent = t; return li;
       }));
       $('acct-methods-note').textContent = T('acctMethodsStripe');
-      $('acct-checkout').textContent = cardFreeTrial ? T('acctCheckoutTrial') : T('acctOfferHeading');
     }
+    // The panel under it says the same and has the button, so the summary would only be in the way.
+    $('acct-summary').hidden = a.stage === 'none' && (showTester || showSub);
+    $('acct-next').hidden = !next;
+    $('acct-next').textContent = next ? T(next, { email: a.email || session?.email || '', refresh: T('acctRefreshBtn') }) : '';
 
     // Paid Stripe subscription controls — NEVER shown on card-free trial (P108-02/03)
     $('acct-portal').hidden = !hasPortal;
@@ -219,6 +226,7 @@
     $('acct-activate-tester').disabled = true; $('acct-activate-tester').textContent = T('acctActivating');
     try {
       await api('/v1/tester/activate', {}, true);
+      next = 'tpReadyP';
       await loadAccount();
     } catch (err) {
       $('acct-err').textContent = err.message;
@@ -235,7 +243,7 @@
       const returnUrl = location.origin + location.pathname;
       const res = await api('/v1/checkout', {
         pc: null,
-        trial: false,
+        trial: currentOffer.trial === true,
         amount: currentOffer.amount,
         currency: currentOffer.currency,
         returnUrl
@@ -245,7 +253,7 @@
     } catch (err) {
       $('acct-err').textContent = err.message;
       $('acct-checkout').disabled = false;
-      $('acct-checkout').textContent = $('acct-checkout').dataset.i18nDyn === 'acctCheckoutTrial' ? T('acctCheckoutTrial') : T('acctOfferHeading');
+      $('acct-checkout').textContent = T($('acct-checkout').dataset.i18nDyn);
     }
   };
 
@@ -288,10 +296,10 @@
     }
   };
 
-  $('acct-refresh').onclick = () => loadAccount().catch(e => { $('acct-err').textContent = e.message; });
+  $('acct-refresh').onclick = () => { next = null; loadAccount().catch(e => { $('acct-err').textContent = e.message; }); };
   $('acct-signout').onclick = async () => {
     try { if (session?.access) await api('/v1/auth/signout', {}, true); } catch {}
-    saveSession(null);
+    saveSession(null); next = null; currentAccount = currentOffer = null;
     showAuth();
   };
 
@@ -388,10 +396,24 @@
   if (langSel) langSel.addEventListener('change', () => setTimeout(refreshDynamic, 0));
   document.querySelectorAll('[data-persona-btn]').forEach(b => b.addEventListener('click', () => setTimeout(refreshDynamic, 0)));
 
+  // Stripe can send the browser back a moment before it tells our server. Wait for it, so nobody is offered the same thing twice.
+  const running = () => ['trialing', 'active'].includes(currentAccount?.stage) && !!currentAccount.renews;
+  async function confirmed() {
+    for (let i = 0; i < 12 && !running(); i++) {
+      if (i) await new Promise(r => setTimeout(r, 1500));
+      if (!session?.access) return;
+      currentAccount = await api('/v1/account', undefined, true);
+    }
+    next = running() ? 'tpReadyP' : 'acctConfirmSlow';
+    await loadAccount();
+  }
+
   (async () => {
+    const paid = backFromStripe() === 'paid';
     await exchangeWebCode();
     if (session?.access) {
-      loadAccount().catch(() => { saveSession(null); showAuth(); });
+      if (paid) next = 'acctConfirming';
+      loadAccount().then(() => paid && confirmed()).catch(() => { saveSession(null); showAuth(); });
     } else {
       showAuth();
     }

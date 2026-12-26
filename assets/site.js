@@ -77,6 +77,27 @@ function fillI18n(s,female,isEn){
 }
 const trCanon=k=>{const d=I18N[k];if(!d)return k;const raw=i18nRaw(k,false);if(raw==null)return k;return fillI18n(raw,false,langPref==='en'||!d[langPref]);};
 const tr=k=>{const d=I18N[k];if(!d)return k;const female=personaPref==='female';const raw=i18nRaw(k,female);if(raw==null)return k;return fillI18n(raw,female,langPref==='en'||(!d[langPref]&&!(female&&d[langPref+'F'])));};
+// What James costs and when, in the reader's own language: shown on the account and free-week pages before any card is asked for.
+const trFill=(k,vars)=>Object.entries(vars).reduce((s,[n,v])=>s.split('{'+n+'}').join(String(v??'')),tr(k));
+const offerMoney=(cents,currency)=>{
+  const n=(cents/100).toLocaleString(langPref==='ar'?'ar-u-nu-latn':langPref,{minimumFractionDigits:2,maximumFractionDigits:2});
+  return currency==='usd'?'US$'+n:n+' '+currency.toUpperCase();
+};
+const offerPrice=o=>offerMoney(o.amount,o.currency);
+// A test price that isn't the real one is never shown on its own.
+const offerLine=o=>o.placeholder&&!(o.currency==='usd'&&o.amount===o.targetUsdCents)
+  ?trFill('acctOfferBadgePlaceholder',{price:offerPrice(o),target:offerMoney(o.targetUsdCents||1499,'usd')})
+  :o.firstCharge>Date.now()+3600000?trFill('acctPriceAfter',{price:offerPrice(o)})
+  :trFill('acctOfferBadgePrice',{price:offerPrice(o),unit:tr(o.every==='year'?'acctYearWord':'acctMonthWord')});
+function offerTerms(o){
+  const later=o.firstCharge>Date.now()+3600000,date=new Date(o.firstCharge).toLocaleDateString(langPref==='en'?'en-AU':langPref,{day:'numeric',month:'long',year:'numeric'});
+  return [...(later?['termFree','termCharge','termCancel','tpT2']:['termNow','termAny']),...(o.placeholder?['termTest']:[])].map(k=>trFill(k,{price:offerPrice(o),date}));
+}
+// Stripe sends the browser back with ?checkout=. It is read once and taken out of the address, so a reload can't repeat it.
+function backFromStripe(){
+  const u=new URL(location.href),how=u.searchParams.get('checkout');if(!how)return null;
+  u.searchParams.delete('checkout');history.replaceState(null,'',u.pathname+u.search+u.hash);return how;
+}
 const textCanon=new WeakMap(),attrCanon=new WeakMap();
 function canonFor(current,snap){
   if(snap!=null&&(current===snap||current===femText(snap)))return snap;

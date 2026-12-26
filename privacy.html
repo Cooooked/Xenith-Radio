@@ -52,11 +52,20 @@
 <h2>Payments &amp; Trial Eligibility</h2>
 <ul>
   <li><b>Payments via Stripe.</b> Payments are securely processed by Stripe. Xenith Radio never sees or stores your card details.</li>
-  <li><b>One free trial per driver and PC.</b> Standard public trials are limited to one 7-day free trial per account and per Windows PC. To check trial eligibility fairly without identifying you, the desktop app may derive a one-way cryptographic hash of the local Windows machine identifier when checking public trial eligibility; the service uses it to check trial eligibility.</li>
-  <li><b>Closed Alpha Private Testers.</b> Authorized closed-alpha testers receive card-free test access enforced server-side with no payment details collected and no charges.</li>
+  <li><b>One free trial for each driver.</b> A trial is limited to one for each account, and we may also limit how many can start on one Windows PC. To check that without identifying you, the desktop app may send a one-way cryptographic hash of the local Windows machine identifier.</li>
+  <li><b>Closed Alpha Private Testers.</b> Drivers on the tester list use James without a card. No payment details are collected and nothing is charged.</li>
 </ul>
 <h2>The app</h2>
-<p><a href="./#data">What the app uses, and what leaves your PC</a>, is on the main page. Every permission switch in Settings tells you what leaves your PC and can be turned off at any time.</p>
+<p>These stay on your PC: your recorded laps, notes and goals, your settings and your past conversations. Paul and lap analysis work there without an account.</p>
+<p>James’s voice and thinking run on OpenAI’s models, at OpenAI or on Microsoft Azure, and reach them through our server. While you use him, these leave your PC:</p>
+<ul>
+  <li><b>Your voice</b>, and anything else your microphone picks up, from when you start the radio until you stop it. Muting James stops him talking; it doesn’t stop the microphone.</li>
+  <li><b>What you type or ask</b>, with the parts of your past conversations, goals and notes that matter to the answer.</li>
+  <li><b>Race and lap figures</b>: the car, the session, the timing screen, and the figures he reads from your recordings. The recordings themselves aren’t uploaded.</li>
+  <li><b>Anything else you’ve switched on</b> in Settings, such as the words on a screen, in a window or in a folder you picked. These are off until you turn them on, and each switch says what leaves your PC.</li>
+  <li><b>A bug report</b>, once you’ve read it and pressed send.</li>
+</ul>
+<p>Our server keeps your email address, your plan, and when and how much you used James. We don’t save recordings of your voice. <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI</a> and <a href="https://learn.microsoft.com/azure/ai-foundry/responsible-ai/openai/data-privacy">Microsoft</a> say that, by default, they don’t use what is sent this way to train their models. They check it for misuse, and may keep or look at some of it for that.</p>
 </main>
 <footer>
   <div class="footer-grid">
@@ -94,7 +103,7 @@
   </div>
   <p class="footer-fine">© 2026 <span data-i18n="footFine1">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in</span> <a href="assets/inter-LICENSE.txt">Inter</a><span data-i18n="footFine2">. Essential storage only, no ad trackers.</span></p>
 </footer>
-<script src="assets/i18n.js?v=b1227"></script>
-<script src="assets/site.js?v=a1227"></script>
+<script src="assets/i18n.js?v=c1227"></script>
+<script src="assets/site.js?v=b1227"></script>
 </body>
 </html>

@@ -67,8 +67,9 @@
 
   async function enterSignedIn() {
     currentAccount = await api('/v1/account', undefined, true);
-    if (currentAccount.ready || currentAccount.stage === 'trialing' || currentAccount.stage === 'active') return showReady(currentAccount);
-    currentOffer = await api('/v1/offer', { pc: null }, true);
+    const running = currentAccount.ready || currentAccount.stage === 'trialing' || currentAccount.stage === 'active';
+    if (!running || currentAccount.renews) try { currentOffer = await api('/v1/offer', { pc: null }, true); } catch (e) { if (!running) throw e; }
+    if (running) return showReady(currentAccount);
     showStart(currentAccount, currentOffer);
   }
 
@@ -76,23 +77,23 @@
 
   function showStart(acct, offer) {
     draw = () => {
-      const isTester = !!offer.testerEligible, free = !isTester && acct.stage === 'none' && offer.trial !== false, open = offer.startsOpen !== false;
+      // A new driver starts with a card. Someone the server lets in without one, like an invited tester, never sees a price.
+      const isTester = !!offer.testerEligible, open = offer.startsOpen !== false, fresh = !isTester && acct.stage === 'none';
+      const free = fresh && !acct.requiresCard, card = fresh && !free && offer.trial === true;
       $('trial-email').textContent = acct.email || session?.email || '';
       if (isTester) $('back-to-tester').hidden = false;
       // Someone who has had the free week isn't promised another one.
-      put($('try-h'), free || isTester ? 'tpH1' : 'acctHeadingEnded');
-      put($('try-lead'), free || isTester ? 'tpLead' : 'acctSummaryEnded');
-      put($('public-heading'), free ? 'tpStartH' : 'acctOfferHeading');
+      put($('try-h'), free || card || isTester ? 'tpH1' : 'acctHeadingEnded');
+      put($('try-lead'), card ? 'tpLead' : free || isTester ? 'tpLeadFree' : 'acctSummaryEnded');
+      put($('public-heading'), free || card ? 'tpStartH' : 'acctOfferHeading');
       $('public-badge').hidden = free || !open;
-      $('public-badge').textContent = offer.placeholder
-        ? say('acctOfferBadgePlaceholder', { price: offer.price, target: offer.targetPrice || 'US$14.99' })
-        : say('acctOfferBadgePrice', { price: offer.price, unit: say(offer.every === 'year' ? 'acctYearWord' : 'acctMonthWord') });
-      // The free week needs no card, so the payment terms the server sends with every offer belong only to the subscription.
-      lines($('public-terms'), !open ? [] : free ? [say('tpT1'), say('tpT2'), say('tpT3')] : offer.say || []);
+      $('public-badge').textContent = offerLine(offer);
+      lines($('public-terms'), !open ? [] : free ? [say('tpT1'), say('tpT2'), say('tpT3')] : offerTerms(offer));
       $('public-note').hidden = open; $('public-note').textContent = open ? '' : say('tpPaused');
       $('methods-note').textContent = free || !open ? '' : say('acctMethodsStripe');
       $('start-free-trial').hidden = !free || !open;
       $('start-checkout').hidden = free || !open;
+      put($('start-checkout'), card ? 'acctAddCard' : 'acctCheckoutTrial');
     };
     $('tester-err').textContent = $('public-err').textContent = '';
     $('tester-panel').hidden = !offer.testerEligible;
@@ -108,6 +109,7 @@
       $('dl-next').textContent = say('tpReadyP', { email });
       $('dl-status').textContent = acct.tester ? say('acctSummaryTester', { date: fmtDate(acct.ends) })
         : acct.stage === 'trialing' && !acct.renews ? say('tpEnds', { date: fmtDate(acct.ends) })
+        : acct.renews && acct.stage === 'trialing' ? say('acctSummaryTrialCard', { date: fmtDate(acct.ends), price: currentOffer ? offerPrice(currentOffer) : offerMoney(1499, 'usd') })
         : acct.renews ? say('acctSummaryRenews', { date: fmtDate(acct.ends) }) : say('acctSummaryCancelled', { date: fmtDate(acct.ends) });
     };
     draw(); setStep(3);
@@ -153,7 +155,7 @@
   $('show-public-preview').onclick = () => { $('tester-panel').hidden = true; $('public-panel').hidden = false; $('back-to-tester').hidden = false; };
   $('back-to-tester').onclick = () => { $('public-panel').hidden = true; $('tester-panel').hidden = false; };
   $('start-checkout').onclick = () => currentOffer && busy($('start-checkout'), 'acctOpeningStripe', $('public-err'), async () => {
-    const res = await api('/v1/checkout', { pc: null, trial: false, amount: currentOffer.amount, currency: currentOffer.currency, returnUrl: location.origin + location.pathname }, true);
+    const res = await api('/v1/checkout', { pc: null, trial: currentOffer.trial === true, amount: currentOffer.amount, currency: currentOffer.currency, returnUrl: location.origin + location.pathname }, true);
     if (!res?.url) throw new Error(say('acctErrStripeNoUrl'));
     location.href = res.url;
   });
@@ -176,5 +178,16 @@
 
   // Carry on where this browser left off, also on the way back from Stripe.
   setStep(1);
-  if (session?.access) enterSignedIn().catch(() => { saveSession(null); setStep(1); });
+  const paid = backFromStripe() === 'paid';
+  // Stripe can send the browser back a moment before it tells our server, so wait before offering the same thing again.
+  const settle = async () => {
+    for (let i = 0; paid && i < 12; i++) {
+      if (['trialing', 'active'].includes((await api('/v1/account', undefined, true)).stage)) break;
+      if (!i) { $('send-code').disabled = true; put($('try-lead'), 'acctConfirming'); }
+      await new Promise(r => setTimeout(r, 1500));
+    }
+    $('send-code').disabled = false; put($('try-lead'), 'tpLead');
+    await enterSignedIn();
+  };
+  if (session?.access) settle().catch(() => { saveSession(null); setStep(1); });
 })();
