@@ -64,7 +64,14 @@ const look=(()=>{
   const nextMorphTrack=()=>{if(activeTrack)return activeTrack;const ids=laneIds();if(!ids.length)return null;const id=ids[cycleIdx%ids.length];cycleIdx=(cycleIdx+1)%ids.length;return id;};
   const MORPH=[[0,6.5],[1,7],[0,8],[1,7],[0,7.5],[1,6]];
   let mood='off',driving=false,hidden=false,looping=false,raf=0,last=0;
-  const idle=()=>hidden||driving;
+  // On track the graphics rest. In the app James first finishes becoming the circuit the car is on, a few seconds at most, and rests on that picture.
+  let droveAt=-1e9;
+  const settling=()=>{
+    if(!live||clock()-droveAt>8000)return false;
+    if(waiting()||clock()-droveAt<600)return true; // always long enough to draw him once
+    const p=pose();return p.out?p.form<1||p.age<2.7:p.form>0||!!live.track;
+  };
+  const idle=()=>hidden||driving&&!settling();
   const fit=c=>{
     const d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;
     if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);c.fresh=true;}
@@ -97,27 +104,83 @@ const look=(()=>{
   const N=900,points=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;return [Math.cos(a)*r,y,Math.sin(a)*r];});
   // Calm idle (W38): off/muted turn slower with roughly half the wave energy; talking keeps the full live level.
   const moods={off:[.11,.013,.82],starting:[.7,.055,.85],listening:[.34,.045,1],talking:[.55,.12,1],muted:[.05,.007,.66],failed:[.04,.006,.6]};
+
+  // ---- one James, more than one view ----
+  // In the app the program keeps James's state, because he also floats on the desktop (Host/App/JamesLive.cs). join() says where to ask for
+  // it; follow() takes a shot of it. Between shots beat() does the same sums in the same fixed steps, so both arrive at the same numbers.
+  // Nobody joins on the website: there each orb keeps its own time, as before.
+  const BEAT=1/60,TOUR=[[6.5,7],[8,7],[7.5,6]],CHECK=4000;
+  const clock=()=>typeof performance!=='undefined'&&performance.now?performance.now():Date.now();
+  let live=null,source=null,askedAt=0,held=0;
+  function beat(l,p,s){
+    const want=moods[l.mood]||moods.off,ease=Math.min(1,s*4),plan=()=>l.track?[l.every*.6,l.every*.4]:TOUR[p.lap%TOUR.length];
+    p.spin+=(want[0]-p.spin)*ease;p.loud+=(want[1]-p.loud)*ease;p.glow+=(want[2]-p.glow)*ease;
+    p.grey+=((l.mood==='muted'||l.mood==='failed'?1:0)-p.grey)*ease;
+    p.age+=s;
+    if(p.out){
+      const wrong=p.real?p.id!==l.track:!!l.track||l.desk;
+      if(wrong||p.age>=plan()[1]&&!(l.driving&&p.real)){p.out=false;p.lap++;p.age=wrong&&l.track?plan()[0]-3.2:0;}
+    }else if(p.form<=0&&p.age>=plan()[0]&&(l.track||!l.desk)){
+      const ids=laneIds();
+      p.real=!!l.track;p.id=l.track||(ids.length?ids[p.toured++%ids.length]:null);
+      if(p.id){p.out=true;p.kick=0;p.run=0;}
+      p.age=0;
+    }
+    if(p.form<=0)p.back=0;else if(p.form>=1)p.back=1;
+    const gap=(p.out?1:0)-p.form;
+    p.form=Math.min(1,Math.max(0,p.form+Math.sign(gap)*Math.min(s/(p.out?2.2:2.6),Math.abs(gap))));
+    const e=p.form*p.form*(3-2*p.form);
+    p.turn+=s*Math.max(p.spin-e*.08,.16*e);
+    if(p.form>0)p.run+=s*.011;
+    p.t+=s;p.kick+=s;
+  }
+  function follow(shot){
+    if(!shot?.s||live&&shot.n<live.n)return;
+    // How old the shot is comes from the wall clock both sides share; from there on a clock that can't be set back takes over.
+    live={n:shot.n||0,mood:shot.mood,track:shot.track||null,desk:!!shot.desk,driving:!!shot.driving,every:shot.every||45,s:{...shot.s},at:clock()-Math.max(0,Math.min(2000,Date.now()-shot.at))};
+    held=0;
+  }
+  function pose(){
+    const l=live,n=Math.min(3600,Math.max(0,Math.floor((clock()-l.at)/1000/BEAT)));
+    for(let i=0;i<n;i++)beat(l,l.s,BEAT);
+    l.at+=n*BEAT*1000;
+    const p={...l.s};beat(l,p,Math.min(BEAT,Math.max(0,(clock()-l.at)/1000)));
+    return p;
+  }
+  function askNow(){askedAt=clock();try{Promise.resolve(source()).then(follow,()=>{held=0;});}catch(_){held=0;}}
+  // Coming back after a rest, James waits a moment for word of where he is, so he never jumps.
+  const waiting=()=>held>0&&clock()-held<400;
+  function join(ask){source=ask;held=clock();askNow();}
   const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),stops=[[250,185,154],[214,140,214],[168,124,242],[96,120,255]];
   const wear={cool:[[128,222,214],[96,170,240],[110,120,250],[150,96,240]],warm:stops};
   const rgb01=s=>s.map(p=>p.map(v=>v/255));
   function orb2d(getCanvas,own,opts={}){
     const paint=t=>{const s=own?wear[own]:stops,x=Math.min(.999,Math.max(0,t))*3,i=Math.floor(x);return mix(s[i],s[i+1],x-i);};
     let turn=.6,t=0,now=[...moods.off],grey=0,form2=0,phase2=0,age2=0,lanePts=null,laneId2=null,tour2=0;
+    const lay=id=>{const st=stageOf(id);if(st){lanePts=points.map((_,i)=>{const q=Math.floor(i/points.length*ROAD)*4;return [st.road[q],st.road[q+1],st.road[q+2]];});laneId2=id;}};
     return {draw(dt){
       const c=getCanvas();
       const [g,w,h]=fit(c);if(!g||!w||!h)return false;
+      if(!own&&waiting())return false;
+      const one=!own&&live?pose():null;
       const feel=own?c.dataset.on?'talking':'listening':mood,s=Math.min(1,dt/1000),want=moods[feel]||moods.off,ease=Math.min(1,s*4);
       now=mix(now,want,ease);grey+=((feel==='muted'||feel==='failed'?1:0)-grey)*ease;
+      if(one){
+        now=[one.spin,one.loud,one.glow];grey=one.grey;
+        if(one.id&&one.id!==laneId2)lay(one.id);
+      }
       // The no-WebGL2 fallback morphs on the same schedule, swapping lanes at the sphere; voice orbs (!own) never morph.
-      if(!own&&hasLane()){
+      else if(!own&&hasLane()){
         age2+=s;if(opts.hold?.()&&MORPH[phase2][0]===0)age2=Math.min(age2,MORPH[0][1]-1.2);
         if(age2>=MORPH[phase2][1]){age2=0;phase2=(phase2+1)%MORPH.length;
-          if(MORPH[phase2][0]===1){const id=activeTrack||!opts.ids?nextMorphTrack():opts.ids[tour2++%opts.ids.length];if(id&&id!==laneId2){const st=stageOf(id);if(st){lanePts=points.map((_,i)=>{const q=Math.floor(i/points.length*ROAD)*4;return [st.road[q],st.road[q+1],st.road[q+2]];});laneId2=id;}}}}
+          if(MORPH[phase2][0]===1){const id=activeTrack||!opts.ids?nextMorphTrack():opts.ids[tour2++%opts.ids.length];if(id&&id!==laneId2)lay(id);}}
       }
       const target2=!own&&lanePts?MORPH[phase2][0]:0;
       form2+=Math.sign(target2-form2)*Math.min(s/2.2,Math.abs(target2-form2));
+      if(one)form2=laneId2===one.id?one.form:0;
       const e2=form2*form2*(3-2*form2),calm=1-e2*(1-.28); // track displacement damped to a living 28% shimmer, matching the shader (W50)
       turn+=s*Math.max(now[0]*(1-e2*.65),.16*e2);t+=s*(1.4+now[1]*34); // turntable floor ~0.16 rad/s while morphed, so the track never looks frozen
+      if(one)turn=one.turn;
       const R=Math.min(w,h)*.4,cx=w/2,cy=h/2,ct=Math.cos(turn),st=Math.sin(turn),lean=.68*e2,cl=Math.cos(lean),sl=Math.sin(lean);
       // Seen from above by the same angle as the full version. Without it the circuit is edge-on and reads as a line.
       const seen=(X,Y,Z)=>[cx+X*R,cy-(cl*Y-sl*Z)*R,sl*Y+cl*Z];
@@ -268,23 +331,26 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
     const first=!own&&hasLane()?stageOf(activeTrack||(tour||laneIds())[0]):null;
     // Main orb morphs automatically and periodically through track shapes with varied timing (P107-04).
     // Voice/personality orbs (!first) remain smoothly rotating spherical orbs and never morph (P105-02/26/27).
-    let gpu=null,mode='pending',feelWas='',now=[...moods.off],grey=0,clock=0,waitTries=0,phaseIdx=0,phaseAge=opts.soon?Math.max(0,plan[0][1]-opts.soon):0,stand=first;
+    let frozen=false,gpu=null,mode='pending',feelWas='',now=[...moods.off],grey=0,clock=0,waitTries=0,phaseIdx=0,phaseAge=opts.soon?Math.max(0,plan[0][1]-opts.soon):0,stand=first;
     // Swapping in a fresh <canvas> guarantees recovery when Chromium cannot restore a lost WebGL2 context (e.g. after WebView2 Park/Wake)
     // and guarantees a working 2D fallback (a canvas that once owned a webgl2 context can never obtain a 2d context).
-    const replaceCanvas=()=>{
+    const replaceCanvas=still=>{
       if(!c.parentNode)return false;
       const fresh=document.createElement('canvas');
       fresh.className=c.className;fresh.setAttribute('aria-hidden','true');
       if(c.dataset.on)fresh.dataset.on=c.dataset.on;
+      if(still){fresh.width=c.width;fresh.height=c.height;fresh.style.objectFit='contain';fresh.getContext('2d')?.drawImage?.(c,0,0);}
       c.parentNode.replaceChild(fresh,c);
       c=fresh;
       if(item)item.canvas=fresh;
       return true;
     };
     const fallback=orb2d(()=>c,own,opts);
-    const item={every:33,orb:true,stop(){gpu?.stop();gpu=null;mode='pending';waitTries=0;},live:()=>!!gpu?.live,draw(dt){
+    const item={every:33,orb:true,main:!own,still(){if(!own&&live&&gpu?.live&&!frozen)frozen=replaceCanvas(true);},stop(){gpu?.stop();gpu=null;mode='pending';waitTries=0;},live:()=>!!gpu?.live,draw(dt){
       if(!c.isConnected){gpu?.stop();gpu=null;return false;}
       if(idle()){gpu?.stop();return false;}
+      if(!own&&waiting())return false;
+      if(frozen){frozen=false;replaceCanvas();}
       if(mode==='pending'){
         try{
           let ctx=null;try{ctx=c.getContext('webgl2',GLATTR);}catch(_){}
@@ -320,10 +386,14 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
           catch(_){gpu=null;replaceCanvas();mode='2d';return fallback.draw(dt);}
         }else return false;
       }
+      const one=!own&&live?pose():null;
       const feel=own?c.dataset.on?'talking':'listening':mood,s=Math.min(1,dt/1000),want=moods[feel]||moods.off,ease=Math.min(1,s*4);
       if(feel!==feelWas){gpu.kick();feelWas=feel;}
       now=mix(now,want,ease);grey+=((feel==='muted'||feel==='failed'?1:0)-grey)*ease;clock+=s;
-      if(stand){
+      if(one){
+        now=[one.spin,one.loud,one.glow];grey=one.grey;
+        if(one.id&&one.id!==stand?.id){const next=stageOf(one.id);if(next){stand=next;gpu.setStage(stand);}}
+      }else if(stand){
         phaseAge+=s;
         if(opts.hold?.()){if(plan[phaseIdx][0]===1){phaseIdx=(phaseIdx+1)%plan.length;phaseAge=0;}else phaseAge=Math.min(phaseAge,plan[phaseIdx][1]-1.2);}
         if(phaseAge>=plan[phaseIdx][1]){
@@ -341,7 +411,7 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
       // (prefers-reduced-motion) are toggled off for sim-racing FPS (P105-02, P105-26, P107-04). Voice orbs remain rotating spheres.
       const target=stand?plan[phaseIdx][0]:0;
       if(gpu.at.form<=0)gpu.at.back=0;else if(gpu.at.form>=1)gpu.at.back=1;
-      const f=Math.max(0,Math.min(1,gpu.at.form+Math.sign(target-gpu.at.form)*Math.min(s/(target?2.2:2.6),Math.abs(target-gpu.at.form))));
+      const f=one?stand&&stand.id===one.id?one.form:0:Math.max(0,Math.min(1,gpu.at.form+Math.sign(target-gpu.at.form)*Math.min(s/(target?2.2:2.6),Math.abs(target-gpu.at.form))));
       const e=f*f*(3-2*f),aspect=c.clientWidth/Math.max(1,c.clientHeight);
       // Fit: the sphere fills the short side; a circuit lies flatter, so on a wide stage it may come closer.
       gpu.at.form=f;gpu.at.dist=3.5-e*.7;gpu.at.focus=2.65-e*.15;gpu.at.tilt=.28+e*.40;
@@ -352,8 +422,9 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
       gpu.at.turn+=s*Math.max(now[0]-e*.08,.16*e);gpu.at.level=Math.min(1,now[1]/.12);gpu.at.grey=grey;gpu.at.strong=.75+.65*now[2]; // turntable floor ~0.16 rad/s while morphed (W50)
       if(f>0)gpu.at.run+=s*.011; // one lap in about a minute and a half
       gpu.at.grain=.55+.45*Math.min(1,now[1]/.12);gpu.step(s); // calm at idle, full grain only as talking energy rises
+      if(one)Object.assign(gpu.at,{t:one.t,turn:one.turn,back:one.back,run:one.run,kick:one.kick});
       const drew=gpu.draw();
-      if(drew&&opts.watch)opts.watch({id:stand?.id||null,form:f,forming:target===1,size:[c.clientWidth,c.clientHeight],spot:at=>stand?gpu.project(stand.spot(at)):null});
+      if(drew&&opts.watch)opts.watch({id:stand?.id||null,form:f,forming:one?one.out:target===1,size:[c.clientWidth,c.clientHeight],spot:at=>stand?gpu.project(stand.spot(at)):null});
       return drew;
     }};
     return item;
@@ -362,37 +433,44 @@ void main(){float r=length(gl_PointCoord-.5)*2.; float a=ink.a*(1.-smoothstep(1.
   function halt(){
     looping=false;
     if(raf){cancelAnimationFrame(raf);raf=0;}
-    for(const a of things)a.stop?.();
+    for(const a of things){if(driving&&!hidden)a.still?.();a.stop?.();}
   }
   function kick(){
     if(idle()||looping)return;
     looping=true;last=0;raf=requestAnimationFrame(frame);
+    if(source){held=clock();askNow();}
   }
   function frame(at){
     if(idle()){halt();return;}
     raf=requestAnimationFrame(frame);
-    if(at-last<16)return;last=at;
+    if(at-last<(live?1:16))return;last=at;
+    if(source&&clock()-askedAt>CHECK)askNow();
     for(const a of things){
       // Only garbage-collect a canvas after it has mounted at least once (avoids dropping async voice cards built before attachment).
       if(a.canvas.isConnected)a.seen=true;
       else if(a.seen){a.stop?.();things.delete(a);continue;}
       else continue;
       // Keep the 3D orbs fluid even when Windows desktop animations are toggled off; background dot field stays quiet under reduced motion.
-      const due=a.orb?a.every:(still.matches?1e9:a.every);
+      // In the app James is drawn each time the screen is, whatever its rate, as he is on the desktop. Elsewhere thirty a second will do.
+      const due=a.orb?(live&&a.main&&a.live?.()?0:a.every):(still.matches?1e9:a.every);
       if(a.at&&at-a.at<due&&!a.stale(a.canvas))continue;
       if(!a.canvas.clientWidth)continue;
       const drew=a.draw(Math.min(200,at-(a.at||at)));
       if(drew!==false){a.at=at;a.mood=mood;a.on=a.canvas.dataset.on;}
     }
   }
-  function rest(on){hidden=!!on;if(idle())halt();else kick();}
+  // Looking again while on track, after the window was away or on another page: draw him once more, then rest.
+  function glance(){droveAt=clock();if(idle())halt();else kick();}
+  function rest(on){if(hidden&&!on)droveAt=clock();hidden=!!on;if(idle())halt();else kick();}
   if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>rest(document.hidden));
   if(typeof document!=='undefined'&&document.hidden)rest(true);else kick();
   const add=(c,made)=>{made.canvas=c;made.seen=!!c.isConnected;made.stale=x=>Math.abs(x.width/Math.min(2,devicePixelRatio||1)-x.clientWidth)>1||made.orb&&(made.mood!==mood||made.on!==x.dataset.on);things.add(made);return c;};
   const canvas=name=>{const c=document.createElement('canvas');c.className=name;c.setAttribute('aria-hidden','true');return c;};
-  return {field:()=>{const c=canvas('field');return add(c,field(c));},orb:(own,opts)=>{const c=canvas('orb');return add(c,orb(c,own,opts));},feel:(m,d)=>{mood=m;driving=!!d;if(idle())halt();else kick();},
+  return {field:()=>{const c=canvas('field');return add(c,field(c));},orb:(own,opts)=>{const c=canvas('orb');return add(c,orb(c,own,opts));},feel:(m,d)=>{mood=m;if(d&&!driving)droveAt=clock();driving=!!d;if(idle())halt();else kick();},
     // Active track morphs repeat that circuit; null (or an unknown name) cycles every supported circuit, Nordschleife first.
     setTrack:name=>{activeTrack=name==null||name===''?null:resolveTrack(name);return activeTrack;},
     track:()=>activeTrack,
+    // The app only: where James's shared state is kept, and each new shot of it. pose() is him now, or null while he keeps his own time.
+    glance,join,follow,pose:()=>live?pose():null,
     rest,state:()=>({hidden,driving,looping,gpu:[...things].some(a=>a.live?.())})};
 })();
