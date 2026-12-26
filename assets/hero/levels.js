@@ -1,5 +1,5 @@
 // Made by Tools/studio3d/levels.py in the app repository: the loudness of each recording of James, twelve a second, 0 to z.
-const LEVELS={'james-en':'128zuqapg31111go8321111111crtwpk28mtvxn6qkjh5po81228l24p35vqtp58ulmg722111113zxw8tnanunqm81111jxif33tq4ssnb14om423sdzr7imb821111dzzwtng9lrm34hyq921',
+const LEVELS={'james-en':'jszr43vxf2kfcxf3jpmx8fd3lspqzi22gj6nh3vtmrm24himf8300',
 'james-es':'0jzti6117zfxbpnguxdxyzsrk8xzylbndqgoemh822222114zuyxulo8yxtpxxoah71koe5utzwjwnxuboc511',
 'james-pt':'ikqxbu7tc7511aismei421111pp5vp8krv8sfpgpfhlombtvbmkoo4pzp3iqommqkoeatk751iopsf6rhuo5hzwhltvi875jbek9iobzjgmc4btupkinne8tzk2eckrrtzzjfakajmqk3ie200',
 'james-fr':'etun4zq397129w4vie3111115kqst2okpilljhp4pnsfvfrnmolqinbtztsnjfj2cqk2iknchj8223444531tjwqspkatotuphqq6plsp6zzwtzrjppkrouwnjp3tj5fuuvj2pxzpy4dqgvle4111',

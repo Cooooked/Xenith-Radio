@@ -96,9 +96,10 @@ const hero=(()=>{
   const clip=$id('clip'),hear=$id('hear'),ptt=$id('ptt'),listen=$id('listen'),brief=$id('fuel-short'),whole=$id('fuel-full');if(!clip||!hear)return;
   const src=()=>{
     const f=personaPref==='female'?'jamie':'james';
+    if(f==='james'&&langPref==='en')return 'assets/james-fuel.wav?v=ripple1';
     return langPref==='en'?`assets/${f}-fuel.mp3`:langPref==='es'?`assets/${f}-es.mp3`:`assets/hero/${f}-${langPref}.mp3`;
   };
-  let from=null;
+  let from=null,take=0;
   const paint=()=>{
     const on=!!from;hear.setAttribute('aria-pressed',on);hear.textContent=tr(on?'stopLbl':'hearLbl');
     if(ptt){ptt.setAttribute('aria-pressed',on);ptt.title=tr(on?'stopLbl':'hearLbl');ptt.setAttribute('aria-label',ptt.title);}
@@ -107,15 +108,18 @@ const hero=(()=>{
     if(listen){listen.setAttribute('aria-pressed',on);listen.querySelector('span').textContent=tr(on?'stopLbl':'wkPlay');listen.closest('.call').classList.toggle('playing',on);}
   };
   const fail=btn=>{let n=btn.parentElement.querySelector('.'+ERR);if(!n){n=document.createElement('p');n.className=ERR;n.setAttribute('role','alert');btn.after(n);}n.textContent=tr('heroErrLoad');};
-  const quiet=()=>{from=null;paint();dash?.speak(null);hero?.talk(false);};
+  const quiet=()=>{take++;from=null;paint();dash?.speak(null);hero?.talk(false);};
   async function press(btn){
     if(from){clip.pause();clip.currentTime=0;quiet();return;}
     document.querySelectorAll('.'+ERR).forEach(n=>n.remove());
+    document.dispatchEvent(new Event('xenith:engineer-play'));
+    const id=++take;
     from=btn;clip.src=src();paint();dash?.speak({clip,levels:typeof LEVELS==='undefined'?'':LEVELS[`${personaPref==='female'?'jamie':'james'}-${langPref}`]||''});if(btn!==listen)hero?.talk(true);
-    try{await clip.play();}catch(e){if(e.name==='AbortError')return;quiet();fail(btn===ptt?hear:btn);}
+    try{await clip.play();}catch(e){if(id!==take||e.name==='AbortError')return;quiet();fail(btn===ptt?hear:btn);}
   }
   hear.onclick=()=>press(hear);if(ptt)ptt.onclick=()=>press(ptt);if(listen)listen.onclick=()=>press(listen);
   clip.addEventListener('ended',quiet);
+  document.addEventListener('xenith:spotter-play',()=>{if(from){clip.pause();quiet();}});
   document.addEventListener('xenith:applied',()=>{if(from){clip.pause();quiet();}else paint();});paint();
 })();
 
@@ -168,7 +172,7 @@ const hero=(()=>{
 (()=>{
   const said=$id('meet-said'),clip=$id('meet-clip'),btns=[...document.querySelectorAll('[data-line]')];if(!btns.length||!clip)return;
   const WORDS={left:'meetLblLeft',clear:'meetLblClear',green:'meetLblGreen',radio:'meetQuoteRadio'};
-  let last=null,failed=false;
+  let last=null,failed=false,take=0;
   // The picture beside the lines: a pressed call plays out in it. Left alone it shows a car coming alongside and dropping back, without a sound.
   const scene=$id('spotter'),heard=$id('heard');let act='',next=0,seen=false,ours=0;
   const put=k=>{if(!scene)return;act=k;scene.dataset.now=k;heard.textContent=k?tr(WORDS[k]):'';};
@@ -179,7 +183,7 @@ const hero=(()=>{
   }
   const play=k=>{clearTimeout(next);clearTimeout(ours);ours=1;put(k);};
   const settle=()=>{if(!scene)return;clearTimeout(ours);ours=setTimeout(()=>{ours=0;idle();},2600);};
-  const release=()=>{for(const b of btns)b.setAttribute('aria-pressed','false');settle();};
+  const release=()=>{take++;for(const b of btns)b.setAttribute('aria-pressed','false');settle();};
   const write=()=>{
     if(!last)return;said.classList.toggle('bad',failed);
     if(failed){said.textContent=tr('meetErr');return;}
@@ -187,12 +191,16 @@ const hero=(()=>{
   };
   const fail=()=>{failed=true;release();write();};
   for(const b of btns)b.onclick=()=>{
+    document.dispatchEvent(new Event('xenith:spotter-play'));
+    const id=++take;
     failed=false;last=b.dataset.clip;for(const x of btns)x.setAttribute('aria-pressed',x===b);
     write();play(last);
-    clip.src=`assets/spotter/${personaPref==='female'?'pauline':'paul'}-${langPref}-${last}.wav`;
-    clip.play().catch(e=>{if(e.name!=='AbortError')fail();});
+    const suffix=personaPref==='male'&&langPref==='en'?'?v=ripple1':'';
+    clip.src=`assets/spotter/${personaPref==='female'?'pauline':'paul'}-${langPref}-${last}.wav${suffix}`;
+    clip.play().catch(e=>{if(id===take&&e.name!=='AbortError')fail();});
   };
   clip.addEventListener('ended',release);
+  document.addEventListener('xenith:engineer-play',()=>{if(last){clip.pause();release();}});
   document.addEventListener('xenith:applied',()=>{if(act)put(act);if(last){clip.pause();release();write();}});
 })();
 
