@@ -129,12 +129,12 @@
     const activeMeter = a.stage === 'trialing' || a.stage === 'active';
     $('acct-meter-box').hidden = !activeMeter;
     if (activeMeter) {
-      const pct = Math.min(100, Math.max(0, Number(a.used || 0)));
-      $('acct-used-label').textContent = T('acctUsedPct', { pct });
+      const pct = 100 - Math.min(100, Math.max(0, Number(a.used || 0)));
+      $('acct-used-label').textContent = T('acctLeftPct', { pct });
       $('acct-reset-label').textContent = a.resets ? T('acctReset', { date: fmtDateTime(a.resets) }) : '';
       $('acct-meter-bar').setAttribute('aria-valuenow', String(pct));
       $('acct-meter-fill').style.width = pct + '%';
-      $('acct-meter-bar').classList.toggle('warn', pct >= 85);
+      $('acct-meter-bar').classList.toggle('warn', pct <= 15);
       $('acct-text-budget').textContent = a.textUsed != null
         ? T('acctTextBudget', { used: a.textUsed, remaining: 100 - a.textUsed })
         : '';

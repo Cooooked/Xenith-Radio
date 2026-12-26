@@ -128,17 +128,17 @@ const hero=(()=>{
 // ---- The three screens of the app, and a picture on its own. The whole picture first, then real size where it was touched. On a phone it opens at real size, from its first corner, because the whole window would be too small to read. ----
 (()=>{
   const tabs=[...document.querySelectorAll('[role=tab]')],shot=$id('shot'),shown=$id('shown');if(!tabs.length||!shot)return;
-  const picture=shot.querySelector('img'),active=()=>tabs.find(t=>t.getAttribute('aria-selected')==='true');
+  const picture=shot.querySelector('img'),narrow=shot.querySelector('source'),small=t=>t.dataset.src.replace('.webp','-phone.webp'),active=()=>tabs.find(t=>t.getAttribute('aria-selected')==='true');
   const show=t=>{
     for(const x of tabs){x.setAttribute('aria-selected',x===t);x.tabIndex=x===t?0:-1;}
-    shot.setAttribute('aria-labelledby',t.id);if(!picture.src.endsWith(t.dataset.src))picture.src=t.dataset.src;picture.alt=t.dataset.alt;shown.textContent=t.querySelector('span').textContent;
+    shot.setAttribute('aria-labelledby',t.id);if(!picture.src.endsWith(t.dataset.src)){narrow.srcset=small(t);picture.src=t.dataset.src;}picture.alt=t.dataset.alt;shown.textContent=t.querySelector('span').textContent;
   };
   tabs.forEach((t,i)=>{
     t.onclick=()=>show(t);
     t.onkeydown=e=>{const side=document.documentElement.dir==='rtl'?-1:1,by={ArrowDown:1,ArrowRight:side,ArrowUp:-1,ArrowLeft:-side}[e.key];if(!by)return;e.preventDefault();const to=tabs[(i+by+tabs.length)%tabs.length];show(to);to.focus();};
   });
   document.addEventListener('xenith:applied',()=>show(active()));show(active());
-  addEventListener('load',()=>tabs.forEach(t=>{new Image().src=t.dataset.src;}));
+  addEventListener('load',()=>tabs.forEach(t=>{new Image().src=innerWidth>680?t.dataset.src:small(t);}));
   const viewer=$id('viewer'),pan=$id('pan'),big=$id('vimg'),real=$id('vsize'),open=$id('open');if(!viewer)return;
   const sized=(on,x=.5,y=.5)=>{pan.classList.toggle('real',on);real.setAttribute('aria-pressed',on);pan.scrollLeft=pan.scrollWidth*x-pan.clientWidth/2;pan.scrollTop=pan.scrollHeight*y-pan.clientHeight/2;};
   open.onclick=()=>{const t=active();big.src=t.dataset.src;big.alt=t.dataset.alt;$id('vname').textContent=t.querySelector('b').textContent;document.body.style.overflow='hidden';viewer.showModal();sized(innerWidth<900,0,0);};

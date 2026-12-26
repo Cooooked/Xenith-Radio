@@ -107,7 +107,8 @@ canvas.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer
 .vr{padding-top:0}
 .vr-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);padding:clamp(40px,6vw,84px) clamp(24px,5.4vw,76px);border-radius:18px;background:var(--night);color:#fff}
 .vr h2 span:not(.lead-ink){color:#b9b2dc}
-.vr .lead{color:#d9d4ee}.vr .small{margin-top:40px;max-width:26em;color:#a49dc6}
+.vr .lead{color:#d9d4ee}.vr .small{align-self:end;max-width:26em;color:#a49dc6}
+.vr-in{grid-template-rows:1fr auto;row-gap:0}.vr .spoken{grid-area:1/2/3/3}
 .spoken{display:grid;align-content:center}
 .spoken div{padding:24px 0;border-top:1px solid #ffffff24}
 .spoken div:first-child{padding-top:0;border-top:0}.spoken div:last-child{padding-bottom:0}
@@ -159,7 +160,9 @@ canvas.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer
 .tabs span{display:block;margin-top:4px;font-size:15.5px;line-height:1.5}
 .shot img{display:block;width:100%;height:auto;border-radius:10px}
 .shot button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;background:none;cursor:zoom-in}
-.shot button span{position:absolute;inset-inline-end:12px;bottom:12px;padding:8px 14px;border-radius:999px;background:#242424e6;color:#fff;font:600 14px/1.2 var(--face)}
+.shot{margin-bottom:56px}
+.shot button span{position:absolute;inset-inline-end:0;top:calc(100% + clamp(8px,1.1vw,14px) + 14px);padding:9px 16px;border:1px solid var(--edge);border-radius:999px;background:var(--panel);color:var(--ink);font:600 14px/1.2 var(--face)}
+.shot button:hover span{background:#f7f7f7}
 .now-shown{display:none}
 
 /* ---- sims ---- */
@@ -196,22 +199,24 @@ canvas.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer
 .frontier .lead{margin-inline:auto}
 
 /* ---- pricing ---- */
-.plans{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:20px;margin:48px 0 28px}
-.plan{padding:34px 36px 38px;border-radius:14px;background:var(--panel)}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;margin:48px 0 20px}
+/* The two cards share their rows, so what you get starts on the same line in both. */
+.plan{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start;padding:34px 36px 38px;border-radius:14px;background:var(--panel)}
 .plan h3{font-size:22px}
 .amount{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:14px;color:var(--faint);font-size:18px}
 .amount b{color:var(--ink);font-size:clamp(38px,4vw,52px);line-height:1.05;letter-spacing:-.035em}
 .plan .first{margin-top:10px;color:var(--violet);font-weight:600}
-.plan ul{display:grid;gap:12px;margin:26px 0 0;padding:0;list-style:none;color:var(--soft)}
+.plan ul{display:grid;align-content:start;grid-row:4;gap:12px;margin:26px 0 0;padding:0;list-style:none;color:var(--soft)}
 .plan li{position:relative;padding-inline-start:30px}
 .plan li::before{content:"";position:absolute;inset-inline-start:3px;top:.42em;width:13px;height:7px;border:solid var(--accent);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
-.plan .small{margin-top:24px}
+.plan .small{grid-row:5;margin-top:24px}
 .plan.main{box-shadow:inset 0 0 0 2px var(--accent)}
-.alpha{margin-top:20px;padding:16px 18px;border-radius:10px;background:var(--wash);color:var(--soft);font-size:16px}
+.alpha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-bottom:28px;padding:24px 36px;border-radius:14px;background:var(--wash);color:var(--soft)}
 .alpha b{display:block;color:var(--ink)}
 
 /* ---- data and questions ---- */
-.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);background:var(--panel)}
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(36px,6vw,96px);background:var(--panel)}
+.more>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
 .more h2{font-size:clamp(28px,2.7vw,36px)}
 .more .faq-list{margin-top:30px}
 .more .small{margin-top:24px}
@@ -320,7 +325,7 @@ legend{padding:0;font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.12
 .price-line{color:var(--violet)!important;font-weight:600}
 .entry #acct-home{max-width:760px;margin:0 auto;padding:34px 40px 38px}
 .entry #acct-home h1{font-size:clamp(28px,3.4vw,40px)}
-.entry-more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(36px,6vw,96px);max-width:1240px;margin:72px auto 0;border-top:1px solid var(--line)}
+.entry-more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 48px;max-width:760px;margin:64px auto 0;border-top:1px solid var(--line)}
 .entry .entry-more{padding-top:40px}
 .entry-more h2{font-size:22px;line-height:1.3;letter-spacing:-.014em}
 .entry-more p{margin-top:10px;color:var(--soft)}
@@ -390,7 +395,8 @@ legend{padding:0;font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.12
   .entry-in:has(#step-auth[hidden]) :is(.lead,.ticked,.small){display:none}
   .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding-block:36px 76px}
   .vr-in,.meet-in,.made,.more,.plans{grid-template-columns:minmax(0,1fr)}
-  .vr-in,.meet-in,.more{gap:44px}
+  .vr-in,.meet-in,.more{gap:44px}.vr .spoken{grid-area:auto}.vr .small{margin-top:-14px}
+  .plan,.more>div{display:block;grid-row:auto}.plans{gap:14px}
   .show{grid-template-columns:minmax(0,1fr);gap:28px}
   .tabs{grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--line)}
   .tabs button{min-height:52px;margin-bottom:-2px;padding:0;border:0;border-bottom:3px solid transparent;text-align:center}
@@ -422,18 +428,17 @@ legend{padding:0;font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.12
   .parts button{min-height:50px;margin-bottom:-2px;padding:0 2px;border:0;border-bottom:3px solid transparent}
   .parts b{font-size:16.5px}.parts span{display:none}
   .part-now{display:block;min-height:4.7em;margin:16px 0 18px;color:var(--soft)}
-  .laps .stage,.shot{margin:0 -8px}
+  .laps .stage{margin:0 -8px}.shot{margin:0 -8px 56px}
   .reel{aspect-ratio:4/5}
   .laps>.small{margin-top:22px}
   .spot{margin:0 -8px;padding:12px}
   .sample-btn{padding:8px 12px;font-size:15.5px}
   /* A phone shows the part of the window that matters, big enough to read. */
-  .shot img{aspect-ratio:4/5;object-fit:cover;object-position:0 100%}
-  .shot[aria-labelledby=t2] img{object-position:46% 0}.shot[aria-labelledby=t3] img{object-position:58% 0}
+  .shot img{aspect-ratio:4/5;object-fit:cover}
   .grid4{margin-top:32px;font-size:15px}
   .grid4 th,.grid4 td{padding:14px 5px}.grid4 thead th{font-size:14px}
   .grid4 tr>:first-child{width:41%;padding-inline-start:16px}.grid4 tr>:last-child{padding-inline-end:12px}
-  .plan{padding:28px 22px 30px}.plans{gap:14px;margin-top:32px}
+  .plan{padding:28px 22px 30px}.plans{margin-top:32px}.alpha{padding:22px}.alpha .pill{width:100%}
   .reviews-row{margin-top:18px}.review-card{flex-basis:min(300px,84vw)}
   .review-empty{padding:24px 20px}
   .frontier h2{font-size:clamp(28px,8.4vw,40px)}
