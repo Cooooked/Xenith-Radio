@@ -89,17 +89,15 @@ canvas.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer
 .said .you{justify-self:end;padding:8px 15px;border-radius:999px;background:#ffffff1f;font-size:15px}
 .said .from{color:#ffffffb3;font-size:14px}
 
-/* The wheel in front of the picture: its display follows the car round the circuit above it, and its radio button is a real button. */
-.seat{position:relative;margin-bottom:96px;container-type:inline-size}
-/* The words always end above the wheel, whatever its size: its height, less the part that hangs below the frame. */
-.seat .live{height:clamp(560px,calc(100vh - 250px),700px);padding-bottom:calc(min(88cqw,560px)*.5614 - 106px)}
-.seat .said{position:relative;min-height:150px;padding-bottom:22px}
+/* The words end the panel. The wheel is its own thing underneath, as it is on a rig: its display follows the car round the circuit above, and its radio button is a real button. */
+.cockpit .live{height:clamp(364px,calc(100vh - 486px),560px)}
+.cockpit .said{position:relative;min-height:150px;padding-bottom:26px}
 /* The circuit may use the room behind the words. It grows down from the same corner, so the pins still land on it. */
-.seat .track .orb{height:calc(100% + 90px)}
-.wheel{position:absolute;left:50%;bottom:-104px;width:min(88%,560px);aspect-ratio:1352/759;transform:translateX(-50%);filter:drop-shadow(0 26px 30px #1b0f3a66)}
+.cockpit .track .orb{height:calc(100% + 60px)}
+.wheel{position:relative;z-index:1;width:min(90%,600px,60vh);aspect-ratio:1522/866;margin:-8px auto 0;filter:drop-shadow(0 22px 24px #1b0f3a59)}
 .wheel img{display:block;width:100%;height:100%}
-.wheel canvas{position:absolute;left:32.26%;top:15%;width:35.35%;height:38.78%}
-.wheel button{position:absolute;left:20.06%;top:18.4%;width:8.98%;height:16%;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.wheel canvas{position:absolute;left:31.99%;top:14.67%;width:35.88%;height:38.96%}
+.wheel button{position:absolute;left:19.4%;top:17.85%;width:9.51%;height:16.72%;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .wheel button::before{content:"";position:absolute;inset:-9px}
 .wheel button::after{content:"";position:absolute;inset:-1px;border-radius:50%;box-shadow:0 0 0 2px #b79bff,0 0 22px 5px #8251eecc;opacity:0;transition:opacity .2s}
 .wheel button:hover::after,.wheel button[aria-pressed=true]::after{opacity:1}
@@ -493,7 +491,7 @@ legend{padding:0;font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.12
   .tabs button{min-height:52px;margin-bottom:-2px;padding:0;border:0;border-bottom:3px solid transparent;text-align:center}
   .tabs b{font-size:18px}.tabs span{display:none}
   .now-shown{display:block;color:var(--soft)}
-  .live,.seat .live{height:auto;grid-template-rows:auto auto}.track{height:min(62vw,460px)}
+  .live,.cockpit .live{height:auto;grid-template-rows:auto auto}.track{height:min(62vw,460px)}
   .corner{margin-inline:0;display:flex;flex-direction:column-reverse;padding-top:80px}.beside{position:static;width:auto;transform:none}.exchange{max-width:560px}
   .model{left:0;width:min(100%,640px);margin:min(-9vw,-40px) auto 0}
   .model .you{left:25%;top:57.2%}.model .best{left:43.5%;top:50.5%}
@@ -515,8 +513,8 @@ legend{padding:0;font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.12
   .stage{padding:8px;border-radius:16px;box-shadow:0 18px 44px -14px #a87cf28c}
   .track{height:min(88vw,400px)}
   .where{inset-inline-start:18px;top:16px}
-  .said,.seat .said{min-height:206px;padding:0 18px 18px}.said p{font-size:17px}
-  .seat{margin-bottom:58px!important}.seat .live{padding-bottom:calc(94cqw*.5614 - 44px)}.wheel{width:94%;bottom:-54px}.wheel button::before{inset:-12px}
+  .said,.cockpit .said{min-height:206px;padding:0 18px 18px}.said p{font-size:17px}
+  .wheel{width:100%;margin-top:-4px}.wheel button::before{inset:-12px}
   .radio{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:34px}
   .call{padding:22px 20px 24px}.shows{width:calc(100% + 40px);margin:-22px -20px 20px}.reply{font-size:19px}
   .vr{padding-inline:12px}.vr-in{padding:44px 22px 46px}

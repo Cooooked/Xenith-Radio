@@ -36,7 +36,7 @@ const dash=(()=>{
   const bar=(x,y,w,h,f,color)=>{g.fillStyle='#ffffff1f';g.beginPath();g.roundRect(x,y,w,h,h/2);g.fill();if(f>.02){g.fillStyle=color;g.beginPath();g.roundRect(x,y,Math.max(h,w*f),h,h/2);g.fill();}};
   function draw(now){
     if(!size())return null;
-    const W=c.width,H=c.height,led=(f,color)=>{for(let i=0;i<12;i++){if(i>=f*12)break;const x=W*(.0502+i*.0818);g.fillStyle=color(i);g.shadowColor=color(i);g.shadowBlur=W*.03;g.beginPath();g.arc(x,H*.082,W*.0165,0,7);g.fill();}g.shadowBlur=0;};
+    const W=c.width,H=c.height,led=(f,color)=>{for(let i=0;i<12;i++){if(i>=f*12)break;const x=W*(.0502+i*.0818);g.fillStyle=color(i);g.shadowColor=color(i);g.shadowBlur=W*.03;g.beginPath();g.roundRect(x-W*.029,H*.059,W*.058,H*.046,W*.008);g.fill();}g.shadowBlur=0;};
     g.clearRect(0,0,W,H);const top=H*.195,h=H-top,pad=W*.06;
     if(voice){
       const {levels,clip}=voice,n=Math.floor(clip.currentTime*12),bars=21,w=(W-pad*2)/bars;
