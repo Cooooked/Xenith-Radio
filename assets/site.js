@@ -127,6 +127,18 @@ async function offerGoogle(API,row){
   const title=row.parentElement.querySelector('h2');title.dataset.i18n='navSignIn';title.textContent=tr('navSignIn');
   row.querySelector('button').onclick=()=>{location.href=API+'/signin/web/begin?return='+encodeURIComponent(location.origin+location.pathname);};
 }
+// The Discord card. The counts are Discord's own, asked for once the card is nearly on screen, with no cookies and no word of where from.
+// If Discord doesn't answer, the card is just the invitation.
+for(const card of document.querySelectorAll('.discord')){
+  const line=card.querySelector('.discord-count'),[on,all]=line.children;let seen=null;
+  const write=()=>{if(!seen)return;const n=x=>x.toLocaleString(langPref==='en'?'en-AU':langPref);on.textContent=trFill('dcOnline',{n:n(seen[0])});all.textContent=trFill('dcMembers',{n:n(seen[1])});line.hidden=false;};
+  document.addEventListener('xenith:applied',write);
+  new IntersectionObserver((hits,eye)=>{
+    if(!hits.some(h=>h.isIntersecting))return;eye.disconnect();
+    fetch('https://discord.com/api/v10/invites/'+new URL(card.querySelector('a').href).pathname.slice(1)+'?with_counts=true',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)})
+      .then(r=>r.ok?r.json():null).then(d=>{const v=[d?.approximate_presence_count,d?.approximate_member_count];if(v.every(Number.isInteger)){seen=v;write();}}).catch(()=>{});
+  },{rootMargin:'200px'}).observe(card);
+}
 // The installer our server is offering, the same answer the app gets, or null while there is none. No address is ever made up here,
 // and one that isn't https on a host the server named is refused, like the app does.
 async function offeredInstaller(API){
@@ -137,7 +149,10 @@ async function offeredInstaller(API){
   if(u.protocol!=='https:'||u.username||u.password||u.hash||!hosts.includes(u.hostname)||!Number.isInteger(a.size)||a.size<1||a.size>2e9||!/^[a-f0-9]{64}$/i.test(a.sha256))throw new Error();
   return {href:u.href,preview:a.preview,size:a.size};
 }
+// Without an installer it stays a button that is switched off: no address, nothing to press.
 function linkInstaller(link,app){
+  if(app)link.removeAttribute('role');else link.setAttribute('role','link');
+  link.setAttribute('aria-disabled',String(!app));
   if(app){link.href=app.href;link.download='';link.dataset.release=app.preview;return;}
   link.removeAttribute('href');link.removeAttribute('download');delete link.dataset.release;
 }

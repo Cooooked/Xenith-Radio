@@ -88,7 +88,8 @@
   async function loadInstaller() {
     release = await offeredInstaller(API).catch(() => null);
     linkInstaller($('dl-link'), release);
-    $('dl-app').hidden = !release;
+    $('dl-held').hidden = !!release;
+    $('dl-unsigned').hidden = !release;
     $('dl-size').textContent = installerSize(release);
   }
 

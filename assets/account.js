@@ -63,12 +63,12 @@
 
   // accountLoad numbers each look at the account, so an answer that comes after a refresh or a sign-out is dropped.
   let accountLoad = 0, release = null;
-  // Nothing about getting the app is shown unless there is one to get, or the check failed.
+  // The button is always there. It only works while the server offers an installer.
   function showDownload(app, failed = false) {
     release = app;
     linkInstaller($('acct-download'), app);
-    $('acct-app').hidden = !app && !failed;
-    $('acct-download-ready').hidden = $('acct-unsigned').hidden = !app;
+    $('acct-unsigned').hidden = !app;
+    $('acct-download-held').hidden = !!app || failed;
     $('acct-download-error').hidden = !failed;
     $('acct-download-size').textContent = installerSize(app);
   }
