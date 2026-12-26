@@ -374,22 +374,6 @@
     }
   };
 
-  // Privacy-preserving download click beacon (P107-05)
-  (() => {
-    const qs = new URLSearchParams(location.search);
-    if (qs.get('qa') === '1') try { localStorage.setItem('xenith_qa_test', '1'); } catch {}
-    const isQa = () => { try { return qs.get('qa') === '1' || localStorage.getItem('xenith_qa_test') === '1'; } catch { return qs.get('qa') === '1'; } };
-    const vid = () => { try { let id = localStorage.getItem('xenith_dl_vid'); if (!id) { id = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('xenith_dl_vid', id); } return id; } catch { return ''; } };
-    let lastAt = 0;
-    for (const a of document.querySelectorAll('a[download],a[href*="Xenith-Radio-Setup.exe"]')) {
-      a.addEventListener('click', () => {
-        try { if (localStorage.getItem('xenith_cookie_consent') === 'rejected') return; } catch {}
-        const now = Date.now(); if (now - lastAt < 1500) return; lastAt = now;
-        try { fetch(API + '/v1/events/download', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitorId: vid(), release: '0.8.0-preview.109', page: location.pathname || '/account.html', qaTest: isQa() }), keepalive: true }).catch(() => {}); } catch {}
-      });
-    }
-  })();
-
   // Language/persona switches handled in assets/site.js re-render only [data-i18n] copy, so
   // re-render this page's dynamic strings once site.js has stored the new prefs (deferred
   // past its own change handlers, which also write localStorage).

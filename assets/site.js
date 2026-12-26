@@ -164,11 +164,44 @@ document.querySelectorAll('[data-persona-btn]').forEach(b=>b.onclick=()=>{
   try{localStorage.setItem('xenith_persona',personaPref);}catch{}
   applyPrefs();
 });
+// Optional first-party counting: page visits and installer clicks. Nothing is made, kept or sent before someone presses Accept,
+// and Reject throws the random ID away again. A page is named by its path alone and the site that led here by its host alone.
+// Our own testing (?qa=1, automated browsers, anything but the live address) is marked, so it is never counted as a visitor.
+let storageChoice=null;
+try{storageChoice=localStorage.getItem('xenith_cookie_consent');}catch{}
+const measure=(()=>{
+  const API='https://xenith-radio-beta.azurewebsites.net',KEY='xenith_dl_vid',QA='xenith_qa_test',qs=new URLSearchParams(location.search);
+  try{if(qs.get('qa')==='1')localStorage.setItem(QA,'1');else if(qs.get('qa')==='0')localStorage.removeItem(QA);}catch{}
+  const allowed=()=>storageChoice==='accepted';
+  const ours=()=>{try{if(localStorage.getItem(QA)==='1')return true;}catch{}return qs.get('qa')==='1'||!!navigator.webdriver||!/^(www\.)?xenithradio\.com$/.test(location.hostname);};
+  const visitor=()=>{try{
+    let id=localStorage.getItem(KEY);
+    if(!id){id=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(KEY,id);}
+    return id;
+  }catch{return '';}};
+  const from=()=>{try{const h=new URL(document.referrer).hostname;return h===location.hostname?'':h.slice(0,100);}catch{return '';}};
+  const send=(what,more)=>{
+    if(!allowed())return;
+    try{fetch(API+'/v1/events/'+what,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+      body:JSON.stringify({visitorId:visitor(),page:location.pathname||'/',qaTest:ours(),...more})}).catch(()=>{});}catch{}
+  };
+  let seen=false,lastAt=0;
+  const visit=()=>{if(seen||!allowed())return;seen=true;send('visit',{from:from(),campaign:(qs.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40),language:langPref});};
+  // No download links are published while the public installer hold is on, so for now this waits for one.
+  document.addEventListener('click',e=>{
+    const a=e.target.closest?.('a[download],a[href*="Xenith-Radio-Setup.exe"]');
+    if(!a||Date.now()-lastAt<1500)return;
+    lastAt=Date.now();send('download',{release:a.dataset.release||''});
+  });
+  return {visit,changed(){if(allowed())visit();else try{localStorage.removeItem(KEY);}catch{}}};
+})();
 // The storage choice. It stays until someone chooses, and Cookie Settings in the footer opens it again.
 // Content blockers hide elements called "cookie banner" on sight, which made this one flash and vanish before anyone could answer it.
 // It carries no tracker, so it is named for what it is.
 function setStorageChoice(v){
+  storageChoice=v;
   try{localStorage.setItem('xenith_cookie_consent',v);}catch{}
+  measure.changed();
   if(noteBox)noteBox.hidden=true;
   noteFrom?.focus({preventScroll:true});noteFrom=null;
 }
@@ -186,10 +219,9 @@ function ensureNote(){
   return box;
 }
 document.querySelectorAll('[data-cookie-settings]').forEach(btn=>btn.addEventListener('click',()=>{ensureNote();applyPrefs();noteFrom=btn;noteBox.hidden=false;noteEls.title.focus();}));
-let storageChoice=null;
-try{storageChoice=localStorage.getItem('xenith_cookie_consent');}catch{}
 if(storageChoice!=='accepted'&&storageChoice!=='rejected')ensureNote().hidden=false;
 applyPrefs();
+measure.visit();
 // Page scripts that render account text asynchronously re-dispatch this so a stored
 // Jamie/Pauline persona (and language labels) also lands on their dynamic strings.
 document.addEventListener('xenith:prefs',applyPrefs);
@@ -200,34 +232,3 @@ function nameAccountLink(){
   if(accountLink){accountLink.dataset.i18n=inside?'navAccount':'navSignIn';accountLink.textContent=tr(accountLink.dataset.i18n);}
 }
 document.addEventListener('xenith:session',nameAccountLink);nameAccountLink();
-
-// Privacy-preserving download CTA click tracking (P107-05): non-blocking, anonymous first-party browser ID, isolated QA path (?qa=1).
-// Honours a rejected cookie choice, and no download links ship while the public download hold is active (DOWNLOAD_LINKS = 0).
-(()=>{
-  const API='https://xenith-radio-beta.azurewebsites.net';
-  const RELEASE='0.8.0-preview.109';
-  const qs=new URLSearchParams(location.search);
-  if(qs.get('qa')==='1')try{localStorage.setItem('xenith_qa_test','1');}catch{}
-  else if(qs.get('qa')==='0')try{localStorage.removeItem('xenith_qa_test');}catch{}
-  const isQa=()=>{try{return qs.get('qa')==='1'||localStorage.getItem('xenith_qa_test')==='1';}catch{return qs.get('qa')==='1';}};
-  const optedOut=()=>{try{return localStorage.getItem('xenith_cookie_consent')==='rejected';}catch{return false;}};
-  const visitor=()=>{
-    if(optedOut())return '';
-    try{
-      let id=localStorage.getItem('xenith_dl_vid');
-      if(!id){id=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));localStorage.setItem('xenith_dl_vid',id);}
-      return id;
-    }catch{return '';}
-  };
-  let lastAt=0;
-  for(const a of document.querySelectorAll('a[download],a[href*="Xenith-Radio-Setup.exe"]')){
-    a.addEventListener('click',()=>{
-      if(optedOut())return;
-      const now=Date.now();
-      if(now-lastAt<1500)return;
-      lastAt=now;
-      const body=JSON.stringify({visitorId:visitor(),release:RELEASE,page:location.pathname||'/',qaTest:isQa()});
-      try{fetch(API+'/v1/events/download',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true}).catch(()=>{});}catch{}
-    });
-  }
-})();
