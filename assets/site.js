@@ -171,6 +171,15 @@ let storageChoice=readChoice();
 const measure=(()=>{
   const API='https://xenith-radio-beta.azurewebsites.net',KEY='xenith_dl_vid',QA='xenith_qa_test',qs=new URLSearchParams(location.search);
   const allowed=()=>storageChoice===acceptValue&&readChoice()===acceptValue;
+  // Preserve an explicit QA visit through internal navigation before a
+  // storage decision. Carry only the flag, never the incoming query.
+  if(qs.get('qa')==='1')document.addEventListener('click',e=>{
+    const a=e.target.closest?.('a[href]');
+    if(!a||a.hasAttribute('download')||allowed()||a.getAttribute('href').startsWith('#'))return;
+    let u;try{u=new URL(a.href);}catch{return;}
+    if(u.origin!==location.origin||!/(?:\/|\.html)$/.test(u.pathname)||u.searchParams.has('qa'))return;
+    u.searchParams.set('qa','1');a.href=u.href;
+  },true);
   const ours=()=>{
     try{
       if(qs.get('qa')==='1')localStorage.setItem(QA,'1');
