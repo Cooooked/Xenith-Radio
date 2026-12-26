@@ -151,7 +151,7 @@
     <div class="tabs" role="tablist" aria-label="Screens of the app" aria-orientation="vertical" data-i18n-attr="aria-label:appTabsAria">
       <button role="tab" id="t1" aria-controls="shot" aria-selected="true" data-src="assets/app-james.webp" data-alt="The James page: a question about losing time, his answer about Ascari, and the driver's best lap at Monza" data-i18n-alt="appTab1Alt"><b data-i18n="appTab1H">Talk</b><span data-i18n="appTab1P">Press Start and speak normally. Type instead whenever you like.</span></button>
       <button role="tab" id="t2" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-sessions.webp" data-alt="The Sessions page: best lap, typical lap, clean laps, and the three corners that cost the most time" data-i18n-alt="appTab2Alt"><b data-i18n="appTab2H">Look back</b><span data-i18n="appTab2P">Every session you’ve driven, with the corners that cost you most.</span></button>
-      <button role="tab" id="t3" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-control.webp" data-alt="Settings: switches for live iRacing data and recorded laps, each saying what leaves the PC" data-i18n-alt="appTab3Alt"><b data-i18n="appTab3H">Decide</b><span data-i18n="appTab3P">A switch for each thing James can use, and what leaves your PC.</span></button>
+      <button role="tab" id="t3" aria-controls="shot" aria-selected="false" tabindex="-1" data-src="assets/app-control.webp" data-alt="Settings: switches for live telemetry and recorded laps, each saying what leaves the PC" data-i18n-alt="appTab3Alt"><b data-i18n="appTab3H">Decide</b><span data-i18n="appTab3P">A switch for each thing James can use, and what leaves your PC.</span></button>
     </div>
     <p class="now-shown" id="shown">Press Start and speak normally. Type instead whenever you like.</p>
     <div class="stage shot" id="shot" role="tabpanel" aria-labelledby="t1"><button type="button" id="open" aria-label="Open this picture full size" data-i18n-attr="aria-label:openAria"><picture><source media="(max-width:680px)" srcset="assets/app-james-phone.webp" width="1040" height="1300"><img src="assets/app-james.webp" width="2048" height="1280" alt="The James page: a question about losing time, his answer about Ascari, and the driver's best lap at Monza"></picture><span data-i18n="appFullSize">Full size</span></button></div>
@@ -216,10 +216,10 @@
   <div>
     <h2><span class="lead-ink" data-i18n="dataH1a">Your data.</span> <span data-i18n="dataH1b">What’s used, and where it goes.</span></h2>
     <div class="faq-list">
-      <details class="faq-item"><summary data-i18n="dataRow1H">Your voice</summary><p data-i18n="dataRow1P1">James hears you from Start until Stop, and a light shows when he’s listening.</p><p data-i18n="dataRow1P2">What you say goes to OpenAI, because his voice and thinking run there.</p></details>
-      <details class="faq-item"><summary data-i18n="dataRow2H">Live sim data</summary><p data-i18n="dataRow2P1">Answers about the car and the race.</p><p data-i18n="dataRow2P2">It goes to OpenAI while you’re talking to James.</p></details>
-      <details class="faq-item"><summary data-i18n="dataRow3H">Your recorded laps</summary><p data-i18n="dataRow3P1">Speed, throttle, brake, steering, tyres and fuel. The recordings hold no voice, screen or video.</p><p data-i18n="dataRow3P2">The recordings stay on your PC. When you ask about them, the figures he reads go to OpenAI with your question.</p></details>
-      <details class="faq-item"><summary data-i18n="dataRow4H">Past conversations</summary><p data-i18n="dataRow4P1">Lets you carry on where you left off. You can turn it off.</p><p data-i18n="dataRow4P2">The words are kept on your PC. The parts that matter go to OpenAI when you talk.</p></details>
+      <details class="faq-item"><summary data-i18n="dataRow1H">Your voice</summary><p data-i18n="dataRow1P1">James hears you from Start until Stop, and a light shows when he’s listening.</p><p data-i18n="dataRow1P2">What you say goes to OpenAI or Microsoft Azure, because his voice and thinking run there.</p></details>
+      <details class="faq-item"><summary data-i18n="dataRow2H">Live sim data</summary><p data-i18n="dataRow2P1">Answers about the car and the race.</p><p data-i18n="dataRow2P2">It goes to OpenAI or Microsoft Azure while you’re talking to James.</p></details>
+      <details class="faq-item"><summary data-i18n="dataRow3H">Your recorded laps</summary><p data-i18n="dataRow3P1">Speed, throttle, brake, steering, tyres and fuel. The recordings hold no voice, screen or video.</p><p data-i18n="dataRow3P2">The recordings stay on your PC. When you ask about them, the figures he reads go to OpenAI or Microsoft Azure with your question.</p></details>
+      <details class="faq-item"><summary data-i18n="dataRow4H">Past conversations</summary><p data-i18n="dataRow4P1">Lets you carry on where you left off. You can turn it off.</p><p data-i18n="dataRow4P2">The words are kept on your PC. The parts that matter go to OpenAI or Microsoft Azure when you talk.</p></details>
     </div>
     <p class="small"><span data-i18n="dataNotePre">See our full</span> <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a><span data-i18n="dataNotePost">.</span></p>
   </div>
@@ -284,7 +284,7 @@
 </footer>
 <script src="assets/circuit.js?v=p120"></script>
 <script src="assets/look.js?v=d1227"></script>
-<script src="assets/i18n.js?v=a1227"></script>
+<script src="assets/i18n.js?v=b1227"></script>
 <script src="assets/site.js?v=a1227"></script>
 <script src="assets/hero/levels.js?v=l1227"></script>
 <script src="assets/home.js?v=f1227"></script>
