@@ -98,6 +98,45 @@ function backFromStripe(){
   const u=new URL(location.href),how=u.searchParams.get('checkout');if(!how)return null;
   u.searchParams.delete('checkout');history.replaceState(null,'',u.pathname+u.search+u.hash);return how;
 }
+// An access word lasts 15 minutes, shorter than some people take on Stripe's page. The refresh word gets the next pair and works once,
+// so calls that run out together share one renewal. Null means our server has ended the session; a server that can't answer throws instead.
+let renewing=null;
+const renewSession=(API,refresh)=>renewing??=(async()=>{
+  const r=await fetch(API+'/v1/auth/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh})}).catch(()=>{throw new Error(tr('acctErrNetwork'));});
+  if(r.status===401)return null;
+  if(!r.ok)throw new Error(trFill('acctErrRequest',{status:r.status}));
+  return r.json();
+})().finally(()=>{renewing=null;});
+// One call to our server. session() is whoever is signed in now, or left out for calls that need nobody.
+async function callServer(API,path,body,session,save){
+  const send=access=>fetch(API+path,{method:body!==undefined?'POST':'GET',headers:{...(body!==undefined&&{'Content-Type':'application/json'}),...(access&&{Authorization:'Bearer '+access})},
+    body:body!==undefined?JSON.stringify(body):undefined}).catch(()=>{throw new Error(tr('acctErrNetwork'));});
+  const used=session?.()?.access;let r=await send(used);
+  if(r.status===401&&used){
+    if(session()?.access===used&&session().refresh){const t=await renewSession(API,session().refresh);if(t&&session()?.access===used)save({...session(),access:t.access,refresh:t.refresh});}
+    const now=session()?.access;if(now&&now!==used)r=await send(now);
+  }
+  let data=null;try{data=await r.json();}catch{}
+  if(!r.ok)throw Object.assign(new Error(data?.error?.message||trFill('acctErrRequest',{status:r.status})),{status:r.status});
+  return data;
+}
+// Continue with Google: shown only when our server offers it. It comes back to the same page with its answer after '#',
+// which no server sees. The answer is read once and taken out of the address.
+async function offerGoogle(API,row){
+  const on=await callServer(API,'/v1/auth/providers').then(d=>d?.google===true,()=>false);row.hidden=!on;if(!on)return;
+  const title=row.parentElement.querySelector('h2');title.dataset.i18n='navSignIn';title.textContent=tr('navSignIn');
+  row.querySelector('button').onclick=()=>{location.href=API+'/signin/web/begin?return='+encodeURIComponent(location.origin+location.pathname);};
+}
+function backFromGoogle(says){
+  const h=new URLSearchParams(location.hash.slice(1)),code=h.get('web_code'),error=h.get('signin_error');if(!code&&!error)return null;
+  history.replaceState(null,'',location.pathname+location.search);
+  if(error){
+    // Follows a change of language for as long as it is the message on show.
+    const key=error==='private_sign_in'?'googlePrivate':'googleStopped';let shown=says.textContent=tr(key);
+    document.addEventListener('xenith:applied',()=>{if(says.textContent===shown)shown=says.textContent=tr(key);});
+  }
+  return code;
+}
 const textCanon=new WeakMap(),attrCanon=new WeakMap();
 function canonFor(current,snap){
   if(snap!=null&&(current===snap||current===femText(snap)))return snap;
@@ -214,17 +253,16 @@ const measure=(()=>{
     if(!/^[0-9a-f-]{36}$/i.test(id||'')){id=crypto.randomUUID();localStorage.setItem(KEY,id);}
     return id;
   }catch{return '';}}
-  const page=()=>({
-    '/':'home','/index.html':'home','/try.html':'try','/account.html':'account','/pricing.html':'pricing',
-    '/privacy.html':'privacy','/terms.html':'terms','/docs/':'support','/docs/index.html':'support'
-  })[location.pathname]||'other';
+  // The host answers with and without .html.
+  const page=()=>({'/':'home','/try':'try','/account':'account','/privacy':'privacy','/terms':'terms','/docs/':'support'})[location.pathname.replace(/index(\.html)?$|\.html$/,'')]||'other';
   function source(){
     if(!document.referrer)return 'direct';
     try{
       const h=new URL(document.referrer).hostname;
-      if(h===location.hostname)return 'internal';
-      if(/(^|\.)(google\.com|bing\.com|duckduckgo\.com)$/.test(h))return 'search';
-      if(/(^|\.)(reddit\.com|facebook\.com|instagram\.com|youtube\.com|x\.com)$/.test(h))return 'social';
+      // Back from signing in with Google or paying with Stripe is the same visit, not a new arrival.
+      if(h===location.hostname||h===new URL(API).hostname||h==='accounts.google.com'||/(^|\.)stripe\.com$/.test(h))return 'internal';
+      if(/^(www\.)?google\.[a-z.]+$|(^|\.)(bing|duckduckgo|baidu|naver)\.com$|(^|\.)ecosia\.org$|(^|\.)search\.yahoo\./.test(h))return 'search';
+      if(/(^|\.)(reddit\.com|facebook\.com|instagram\.com|youtube\.com|x\.com|discord\.com|tiktok\.com|twitch\.tv)$|^(t\.co|youtu\.be)$/.test(h))return 'social';
       return 'referral';
     }catch{return 'other';}
   }

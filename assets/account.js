@@ -40,22 +40,8 @@
   const fmtDateTime = ms => ms ? new Date(ms).toLocaleString(dateLoc(), { weekday: 'short', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
 
   async function api(path, body, auth = false) {
-    const headers = {};
-    if (body !== undefined) headers['Content-Type'] = 'application/json';
-    if (auth && session?.access) headers['Authorization'] = 'Bearer ' + session.access;
-    let r;
-    try {
-      r = await fetch(API + path, { method: body !== undefined ? 'POST' : 'GET', headers, body: body !== undefined ? JSON.stringify(body) : undefined });
-    } catch {
-      throw new Error(T('acctErrNetwork'));
-    }
-    let data = null;
-    try { data = await r.json(); } catch {}
-    if (!r.ok) {
-      if (r.status === 401 && auth) { saveSession(null); showAuth(); }
-      throw new Error(data?.error?.message || T('acctErrRequest', { status: r.status }));
-    }
-    return data;
+    try { return await callServer(API, path, body, auth ? () => session : undefined, saveSession); }
+    catch (e) { if (e.status === 401 && auth) { saveSession(null); showAuth(); } throw e; }
   }
 
   // Only a signed-in driver can post, so only a signed-in driver gets the form.
@@ -303,40 +289,16 @@
     showAuth();
   };
 
-  // Continue with Google (W49): ask the server which providers are configured. Enabled -> redirect to the web
-  // sign-in begin endpoint; not yet configured -> the button isn't shown.
-  let googleEnabled = false;
-  async function loadGoogleProvider() {
-    try {
-      const d = await api('/v1/auth/providers');
-      googleEnabled = d?.google === true || d?.google?.enabled === true
-        || (Array.isArray(d?.providers) && d.providers.includes('google'))
-        || d?.providers?.google === true || d?.providers?.google?.enabled === true
-        || (Array.isArray(d) && d.includes('google'));
-    } catch { googleEnabled = false; }
-    // Offered only once the server can do it.
-    $('google-row').hidden = !googleEnabled;
-  }
-  const googleBtn = $('google-signin');
-  if (googleBtn) googleBtn.onclick = () => {
-    if (googleEnabled) location.href = API + '/signin/web/begin?return=' + encodeURIComponent(location.origin + location.pathname);
-  };
-  loadGoogleProvider();
+  offerGoogle(API, $('google-row'));
 
-  // Google web return (W49): #web_code=... in the URL fragment -> exchange it for a bearer
-  // session, then clear the hash so the one-time code never lingers in the address bar.
   async function exchangeWebCode() {
-    let code = null;
-    try { code = new URLSearchParams(location.hash.replace(/^#/, '')).get('web_code'); } catch {}
-    if (!code) return false;
-    history.replaceState(null, '', location.pathname + location.search);
+    const code = backFromGoogle($('auth-err'));
+    if (!code) return;
     try {
       const tok = await api('/v1/auth/web-exchange', { code });
-      saveSession({ access: tok.access || tok.token, refresh: tok.refresh || null, email: tok.email || tok.account?.email || '' });
-      return true;
+      saveSession({ access: tok.access, refresh: tok.refresh, email: tok.email || '' });
     } catch (err) {
-      $('auth-err').textContent = err.message || T('acctErrLinkExpired');
-      return false;
+      $('auth-err').textContent = err.status === 401 ? T('acctErrLinkExpired') : err.message;
     }
   }
 
@@ -413,7 +375,11 @@
     await exchangeWebCode();
     if (session?.access) {
       if (paid) next = 'acctConfirming';
-      loadAccount().then(() => paid && confirmed()).catch(() => { saveSession(null); showAuth(); });
+      // Only our server can end a session. Anything else that goes wrong is said, and a reload picks up where this left off.
+      loadAccount().then(() => paid && confirmed()).catch(e => {
+        if (session && currentAccount) { if (paid) next = 'acctConfirmSlow'; renderAccount(currentAccount, currentOffer); $('acct-err').textContent = e.message; }
+        else { showAuth(); $('auth-err').textContent = e.message; }
+      });
     } else {
       showAuth();
     }

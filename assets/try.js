@@ -3,14 +3,10 @@
 (() => {
   const $ = id => document.getElementById(id);
   const main = $('main');
-  const apiOverride = new URLSearchParams(location.search).get('api');
-  const isSafeApi = u => {
-    try {
-      const a = new URL(u);
-      return a.protocol === 'https:' || (a.protocol === 'http:' && (a.hostname === '127.0.0.1' || a.hostname === 'localhost'));
-    } catch { return false; }
-  };
-  const API = (apiOverride && isSafeApi(apiOverride) ? apiOverride : main.dataset.api).replace(/\/+$/, '');
+  // Another server can be named for testing, but only by a copy of this page running on the same PC.
+  const local = u => { try { return /^(127\.0\.0\.1|localhost)$/.test(new URL(u).hostname); } catch { return false; } };
+  const other = new URLSearchParams(location.search).get('api');
+  const API = (local(location.href) && local(other) ? other : main.dataset.api).replace(/\/+$/, '');
   const KEY = 'xenith-web-session-v1';
   const say = (key, vars = {}) => Object.entries(vars).reduce((s, [k, v]) => s.split(`{${k}}`).join(String(v ?? '')), tr(key));
   // Text that is one entry of the dictionary keeps its key, so a change of language reaches it by itself.
@@ -38,22 +34,8 @@
   }
 
   async function api(path, body, auth = false) {
-    const headers = {};
-    if (body !== undefined) headers['Content-Type'] = 'application/json';
-    if (auth && session?.access) headers['Authorization'] = 'Bearer ' + session.access;
-    let r;
-    try {
-      r = await fetch(API + path, { method: body !== undefined ? 'POST' : 'GET', headers, body: body !== undefined ? JSON.stringify(body) : undefined });
-    } catch {
-      throw new Error(say('acctErrNetwork'));
-    }
-    let data = null;
-    try { data = await r.json(); } catch {}
-    if (!r.ok) {
-      if (r.status === 401 && auth) { saveSession(null); setStep(1); }
-      throw new Error(data?.error?.message || say('acctErrRequest', { status: r.status }));
-    }
-    return data;
+    try { return await callServer(API, path, body, auth ? () => session : undefined, saveSession); }
+    catch (e) { if (e.status === 401 && auth) { saveSession(null); setStep(1); } throw e; }
   }
 
   // A button that is waiting says so, and gets its own words back whatever happens.
@@ -189,5 +171,14 @@
     $('send-code').disabled = false; put($('try-lead'), 'tpLead');
     await enterSignedIn();
   };
-  if (session?.access) settle().catch(() => { saveSession(null); setStep(1); });
+  offerGoogle(API, $('google-row'));
+  (async () => {
+    const code = backFromGoogle($('auth-err'));
+    if (code) try {
+      const tok = await api('/v1/auth/web-exchange', { code });
+      saveSession({ access: tok.access, refresh: tok.refresh, email: tok.email || '' });
+    } catch (e) { $('auth-err').textContent = e.status === 401 ? say('acctErrLinkExpired') : e.message; }
+    // Only our server can end a session. Anything else that goes wrong is said, and a reload picks up where this left off.
+    if (session?.access) await settle().catch(e => { setStep(1); $('send-code').disabled = false; put($('try-lead'), 'tpLead'); $('auth-err').textContent = e.message; });
+  })();
 })();
