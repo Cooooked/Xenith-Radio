@@ -2,7 +2,7 @@
 // The home page: the circuit and the corner James is talking about, the radio recordings, the film, the crew chief and the reviews.
 // Shared chrome, language and persona live in site.js, which runs first and fires xenith:applied whenever either changes.
 const $id=id=>document.getElementById(id),ERR='wrong-note';
-const small=matchMedia('(max-width:680px)');
+const small=matchMedia('(max-width:680px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
 
 // ---- the circuits, and the corner each answer is about. `at` is the corner's place in the survey, 0 to 1. ----
 const PLACES={
@@ -11,8 +11,55 @@ const PLACES={
   silverstone:{name:'Silverstone',at:251/1200},road_america:{name:'Road America',at:775/1200},interlagos:{name:'Interlagos',at:828/1200},
   red_bull_ring:{name:'Red Bull Ring',at:1192/1200},imola:{name:'Imola',at:421/1200},brands_hatch:{name:'Brands Hatch',at:244/1200},
 };
+// The surveys of these two run against the direction of travel, the same as in look.js.
+const BACKWARDS={bathurst:1,laguna_seca:1};
+
+// ---- the wheel's display. Speed and braking are the survey's own figures for the place the car has reached; while James talks it shows how loud his recording is at that moment. ----
+const dash=(()=>{
+  const c=$id('dash');if(!c)return null;
+  const g=c.getContext('2d'),N=1200,laps={};
+  let id='monza',from=0,voice=null;
+  const lap=k=>laps[k]??=(()=>{
+    const q=circuit.points(N,k),dir=BACKWARDS[k]?-1:1,t=[0],at=i=>((i%N)+N)%N;
+    for(let i=0;i<N;i++){const a=at(dir*i),b=at(dir*(i+1));t.push(t[i]+Math.hypot(q.x[b]-q.x[a],q.z[b]-q.z[a])/Math.max(45,q.s[a]));}
+    return {q,dir,t,top:Math.max(...q.s),low:Math.min(...q.s)};
+  })();
+  // Eleven seconds that arrive at the corner two thirds of the way through.
+  const place=now=>{
+    const L=lap(id),n=L.dir>0?PLACES[id].at*N:(1-PLACES[id].at)*N,step=L.t[N]/30,mid=L.t[Math.floor(((n%N)+N)%N)];
+    let want=mid+((now-from)/1000-7)*step;want=((want%L.t[N])+L.t[N])%L.t[N];
+    let a=0,b=N;while(b-a>1){const m=a+b>>1;if(L.t[m]<=want)a=m;else b=m;}
+    return {L,i:L.dir>0?a%N:(N-a)%N};
+  };
+  function size(){const r=Math.min(3,devicePixelRatio||1),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(w&&(c.width!==w||c.height!==h)){c.width=w;c.height=h;}return w>0;}
+  const text=(t,x,y,px,color,align='left')=>{g.font=`600 ${px}px Inter,"Segoe UI",sans-serif`;g.fillStyle=color;g.textAlign=align;g.textBaseline='alphabetic';g.fillText(t,x,y);};
+  const bar=(x,y,w,h,f,color)=>{g.fillStyle='#ffffff1f';g.beginPath();g.roundRect(x,y,w,h,h/2);g.fill();if(f>.02){g.fillStyle=color;g.beginPath();g.roundRect(x,y,Math.max(h,w*f),h,h/2);g.fill();}};
+  function draw(now){
+    if(!size())return null;
+    const W=c.width,H=c.height,led=(f,color)=>{for(let i=0;i<12;i++){if(i>=f*12)break;const x=W*(.0502+i*.0818);g.fillStyle=color(i);g.shadowColor=color(i);g.shadowBlur=W*.03;g.beginPath();g.arc(x,H*.082,W*.0165,0,7);g.fill();}g.shadowBlur=0;};
+    g.clearRect(0,0,W,H);const top=H*.195,h=H-top,pad=W*.06;
+    if(voice){
+      const {levels,clip}=voice,n=Math.floor(clip.currentTime*12),bars=21,w=(W-pad*2)/bars;
+      text(NAMES[personaPref].engineer.toUpperCase(),pad,top+h*.27,h*.155,'#ffffff');g.fillStyle='#ffb38a';g.beginPath();g.arc(W-pad-h*.05,top+h*.215,h*.05,0,7);g.fill();
+      for(let i=0;i<bars;i++){const v=parseInt(levels[n-(bars-1-i)]||'0',36)/35,b=Math.max(h*.035,v*h*.5);g.fillStyle=i>bars-4?'#ffb38a':'#a98bf5';g.beginPath();g.roundRect(pad+i*w+w*.2,top+h*.62-b/2,w*.6,b,w*.3);g.fill();}
+      led(parseInt(levels[n]||'0',36)/35,()=>'#a98bf5');return null;
+    }
+    const {L,i}=place(now),v=L.q.s[i],b=Math.min(1,L.q.b[i]),f=(v-L.low)/(L.top-L.low),gear=Math.max(1,Math.min(6,Math.ceil(.35+f*5.65))),rev=Math.min(1,.35+.65*((.35+f*5.65)%1||1));
+    text(String(gear),W*.5,top+h*.62,h*.6,'#ffffff','center');
+    text(String(Math.round(v)),pad,top+h*.4,h*.25,'#ffffff');text('km/h',pad,top+h*.58,h*.12,'#ffffffa6');
+    bar(pad,top+h*.79,W*.5-pad*1.5,h*.085,b,'#ff9d6c');bar(W*.5+pad*.5,top+h*.79,W*.5-pad*1.5,h*.085,b>.03?0:Math.min(1,.35+f),'#8f63f4');
+    // Where on the lap it is, as the circuit itself.
+    const P=L.map??=(()=>{let {x,z}=L.q;const wide=a=>Math.max(...a)-Math.min(...a);if(wide(z)>wide(x))[x,z]=[z,x.map(v=>-v)];return {x,z,x0:Math.min(...x),z0:Math.min(...z),w:wide(x),h:wide(z)};})(),k=Math.min(W*.27/P.w,h*.52/P.h),ox=W-pad-W*.135-P.w*k/2,oy=top+h*.38-P.h*k/2,X=j=>ox+(P.x[j]-P.x0)*k,Y=j=>oy+(P.z[j]-P.z0)*k;
+    g.strokeStyle='#ffffff8c';g.lineWidth=Math.max(1,W*.008);g.lineJoin='round';g.beginPath();for(let j=0;j<N;j+=6)g.lineTo(X(j),Y(j));g.closePath();g.stroke();
+    g.fillStyle='#ffb38a';g.beginPath();g.arc(X(i),Y(i),W*.017,0,7);g.fill();
+    led(b>.03?.2:rev,j=>j<6?'#8f63f4':j<10?'#ffb38a':'#ffffff');
+    return i/N;
+  }
+  document.fonts?.ready.then(()=>draw(performance.now()));
+  return {draw,go(k){id=k;from=performance.now();},speak(v){voice=v;draw(performance.now());}};
+})();
 const hero=(()=>{
-  const said=$id('said'),where=$id('where'),pin=$id('pin'),stage=$id('james');
+  const said=$id('said'),where=$id('where'),pin=$id('pin'),car=$id('car'),stage=$id('james');
   if(!said||!stage)return null;
   let shown='monza',talking=false,swap=0,frameAt=0;
   const line=(key,cls)=>{const p=document.createElement('p');p.textContent=tr(key);p.dataset.i18n=key;if(cls)p.className=cls;return p;};
@@ -24,9 +71,11 @@ const hero=(()=>{
   const turn=()=>{said.classList.add('turning');clearTimeout(swap);swap=setTimeout(()=>{write();said.classList.remove('turning');},360);};
   // The words change while the next circuit is forming, so the answer on screen always belongs to the circuit beside it.
   function watch(f){
-    if(talking||!PLACES[f.id]){pin.classList.remove('on');return;}
-    if(f.forming&&f.id!==shown&&f.form>.2){shown=f.id;turn();}
+    const at=dash?.draw(performance.now());
+    if(talking||!PLACES[f.id]){pin.classList.remove('on');car?.classList.remove('on');return;}
+    if(f.forming&&f.id!==shown&&f.form>.2){shown=f.id;dash?.go(shown);turn();}
     const on=f.forming&&f.form>.96&&f.id===shown;
+    if(car&&at!=null&&!still.matches){car.hidden=false;car.classList.toggle('on',on);if(on){const p=f.spot(at);if(p)car.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;}}
     pin.hidden=false;pin.classList.toggle('on',on);
     if(on||f.form>.8){const p=f.spot(PLACES[f.id].at);if(p)pin.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;}
   }
@@ -39,12 +88,12 @@ const hero=(()=>{
     document.addEventListener('visibilitychange',()=>look.rest(!near||document.hidden));
   }
   document.addEventListener('xenith:applied',write);write();
-  return {talk(on){if(on===talking)return;talking=on;pin.classList.remove('on');if(typeof look!=='undefined')look.feel(on?'talking':'off',false);turn();}};
+  return {talk(on){if(on===talking)return;talking=on;pin.classList.remove('on');car?.classList.remove('on');if(typeof look!=='undefined')look.feel(on?'talking':'off',false);turn();}};
 })();
 
-// ---- James's own recorded voice. One player, two places to press it. Real recordings only. ----
+// ---- James's own recorded voice. One player, three places to press it: the button on the wheel, "Hear James" and the race card. Real recordings only. ----
 (()=>{
-  const clip=$id('clip'),hear=$id('hear'),listen=$id('listen');if(!clip||!hear)return;
+  const clip=$id('clip'),hear=$id('hear'),ptt=$id('ptt'),listen=$id('listen'),brief=$id('fuel-short'),whole=$id('fuel-full');if(!clip||!hear)return;
   const src=()=>{
     const f=personaPref==='female'?'jamie':'james';
     return langPref==='en'?`assets/${f}-fuel.mp3`:langPref==='es'?`assets/${f}-es.mp3`:`assets/hero/${f}-${langPref}.mp3`;
@@ -52,26 +101,38 @@ const hero=(()=>{
   let from=null;
   const paint=()=>{
     const on=!!from;hear.setAttribute('aria-pressed',on);hear.textContent=tr(on?'stopLbl':'hearLbl');
+    if(ptt){ptt.setAttribute('aria-pressed',on);ptt.title=tr(on?'stopLbl':'hearLbl');ptt.setAttribute('aria-label',ptt.title);}
+    // The card carries the short of it, and every word while he is saying them.
+    if(brief&&whole){brief.hidden=from===listen&&on;whole.hidden=!brief.hidden;}
     if(listen){listen.setAttribute('aria-pressed',on);listen.querySelector('span').textContent=tr(on?'stopLbl':'wkPlay');listen.closest('.call').classList.toggle('playing',on);}
   };
   const fail=btn=>{let n=btn.parentElement.querySelector('.'+ERR);if(!n){n=document.createElement('p');n.className=ERR;n.setAttribute('role','alert');btn.after(n);}n.textContent=tr('heroErrLoad');};
-  const quiet=()=>{from=null;paint();hero?.talk(false);};
+  const quiet=()=>{from=null;paint();dash?.speak(null);hero?.talk(false);};
   async function press(btn){
     if(from){clip.pause();clip.currentTime=0;quiet();return;}
     document.querySelectorAll('.'+ERR).forEach(n=>n.remove());
-    from=btn;clip.src=src();paint();if(btn===hear)hero?.talk(true);
-    try{await clip.play();}catch(e){if(e.name==='AbortError')return;quiet();fail(btn);}
+    from=btn;clip.src=src();paint();dash?.speak({clip,levels:typeof LEVELS==='undefined'?'':LEVELS[`${personaPref==='female'?'jamie':'james'}-${langPref}`]||''});if(btn!==listen)hero?.talk(true);
+    try{await clip.play();}catch(e){if(e.name==='AbortError')return;quiet();fail(btn===ptt?hear:btn);}
   }
-  hear.onclick=()=>press(hear);if(listen)listen.onclick=()=>press(listen);
+  hear.onclick=()=>press(hear);if(ptt)ptt.onclick=()=>press(ptt);if(listen)listen.onclick=()=>press(listen);
   clip.addEventListener('ended',quiet);
   document.addEventListener('xenith:applied',()=>{if(from){clip.pause();quiet();}else paint();});paint();
 })();
 
+// ---- The pictures beside the answers start when they are first seen, rest while they are not, and hold a finished frame when animations are off. ----
+(()=>{
+  const all=[...document.querySelectorAll('.shows')];if(!all.length)return;
+  const hold=v=>{v.classList.add('seen');v.pauseAnimations?.();v.setCurrentTime?.(4.2);};
+  if(still.matches){all.forEach(hold);return;}
+  const io=new IntersectionObserver(e=>{for(const x of e){if(x.isIntersecting){x.target.classList.add('seen');x.target.unpauseAnimations?.();}else x.target.pauseAnimations?.();}},{threshold:.35});
+  for(const v of all){v.pauseAnimations?.();io.observe(v);}
+})();
+
 // ---- The film, in four parts. Each part has its own picture and its own clip, so a press changes the screen at once. ----
 (()=>{
-  const film=$id('film'),still=$id('still'),reel=$id('reel'),run=$id('run'),now=$id('part-now'),note=$id('film-note'),parts=[...document.querySelectorAll('#parts button')];
+  const film=$id('film'),poster=$id('still'),reel=$id('reel'),run=$id('run'),now=$id('part-now'),note=$id('film-note'),parts=[...document.querySelectorAll('#parts button')];
   if(!film||!parts.length)return;
-  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const calm=still.matches;
   let part='compare',near=false,chosen=false,stopped=false;
   const file=(p,ext)=>`assets/film/${p}${small.matches?'-phone':''}.${ext}`;
   const words=()=>{now.textContent=parts.find(b=>b.dataset.at===part).querySelector('span').textContent;};
@@ -79,7 +140,7 @@ const hero=(()=>{
   function show(p,go){
     part=p;for(const b of parts)b.setAttribute('aria-pressed',b.dataset.at===p);words();
     reel.classList.remove('rolling','cut');void reel.offsetWidth;reel.classList.add('cut');
-    still.src=file(p,'webp');run.style.transform='scaleX(0)';note.textContent=tr('lapsNote');note.classList.remove(ERR);
+    poster.src=file(p,'webp');run.style.transform='scaleX(0)';note.textContent=tr('lapsNote');note.classList.remove(ERR);
     film.src=file(p,'mp4');if(go)play();
   }
   film.addEventListener('timeupdate',()=>{if(film.currentTime>.05)reel.classList.add('rolling');run.style.transform=`scaleX(${film.duration?film.currentTime/film.duration:0})`;});
@@ -100,7 +161,7 @@ const hero=(()=>{
     near=e.at(-1).isIntersecting;
     if(!near)film.pause();else if(!stopped&&(chosen||!calm)){if(!film.getAttribute('src'))show(part,true);else play();}
   },{threshold:.5}).observe(reel);
-  still.src=file(part,'webp');document.addEventListener('xenith:applied',()=>{words();if(!note.classList.contains(ERR))note.textContent=tr('lapsNote');});words();
+  poster.src=file(part,'webp');document.addEventListener('xenith:applied',()=>{words();if(!note.classList.contains(ERR))note.textContent=tr('lapsNote');});words();
 })();
 
 // ---- Crew chief: real recorded calls in the chosen language. ----
@@ -108,7 +169,17 @@ const hero=(()=>{
   const said=$id('meet-said'),clip=$id('meet-clip'),btns=[...document.querySelectorAll('[data-line]')];if(!btns.length||!clip)return;
   const WORDS={left:'meetLblLeft',clear:'meetLblClear',green:'meetLblGreen',radio:'meetQuoteRadio'};
   let last=null,failed=false;
-  const release=()=>{for(const b of btns)b.setAttribute('aria-pressed','false');};
+  // The picture beside the lines: a pressed call plays out in it. Left alone it shows a car coming alongside and dropping back, without a sound.
+  const scene=$id('spotter'),heard=$id('heard');let act='',next=0,seen=false,ours=0;
+  const put=k=>{if(!scene)return;act=k;scene.dataset.now=k;heard.textContent=k?tr(WORDS[k]):'';};
+  const idle=()=>{clearTimeout(next);if(!scene||still.matches||!seen||document.hidden)return;next=setTimeout(()=>{put(act==='left'?'clear':act?'':'left');idle();},act==='left'?3400:act?2600:1500);};
+  if(scene){
+    new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;scene.classList.toggle('still',!seen);if(!ours)idle();},{threshold:.3}).observe(scene);
+    document.addEventListener('visibilitychange',()=>{if(!ours)idle();});if(still.matches)put('left');
+  }
+  const play=k=>{clearTimeout(next);clearTimeout(ours);ours=1;put(k);};
+  const settle=()=>{if(!scene)return;clearTimeout(ours);ours=setTimeout(()=>{ours=0;idle();},2600);};
+  const release=()=>{for(const b of btns)b.setAttribute('aria-pressed','false');settle();};
   const write=()=>{
     if(!last)return;said.classList.toggle('bad',failed);
     if(failed){said.textContent=tr('meetErr');return;}
@@ -117,12 +188,12 @@ const hero=(()=>{
   const fail=()=>{failed=true;release();write();};
   for(const b of btns)b.onclick=()=>{
     failed=false;last=b.dataset.clip;for(const x of btns)x.setAttribute('aria-pressed',x===b);
-    write();
+    write();play(last);
     clip.src=`assets/spotter/${personaPref==='female'?'pauline':'paul'}-${langPref}-${last}.wav`;
     clip.play().catch(e=>{if(e.name!=='AbortError')fail();});
   };
   clip.addEventListener('ended',release);
-  document.addEventListener('xenith:applied',()=>{if(last){clip.pause();release();write();}});
+  document.addEventListener('xenith:applied',()=>{if(act)put(act);if(last){clip.pause();release();write();}});
 })();
 
 // ---- The three screens of the app, and a picture on its own. The whole picture first, then real size where it was touched. On a phone it opens at real size, from its first corner, because the whole window would be too small to read. ----
