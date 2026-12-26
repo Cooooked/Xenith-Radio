@@ -164,36 +164,62 @@ document.querySelectorAll('[data-persona-btn]').forEach(b=>b.onclick=()=>{
   try{localStorage.setItem('xenith_persona',personaPref);}catch{}
   applyPrefs();
 });
-// Optional first-party counting: page visits and installer clicks. Nothing is made, kept or sent before someone presses Accept,
-// and Reject throws the random ID away again. A page is named by its path alone and the site that led here by its host alone.
-// Our own testing (?qa=1, automated browsers, anything but the live address) is marked, so it is never counted as a visitor.
-let storageChoice=null;
-try{storageChoice=localStorage.getItem('xenith_cookie_consent');}catch{}
+// Reconfirm old choices made before visit measurement was offered.
+const preference='xenith_cookie_consent',acceptValue='accepted-counts-v1';
+function readChoice(){try{return localStorage.getItem(preference);}catch{return null;}}
+let storageChoice=readChoice();
 const measure=(()=>{
   const API='https://xenith-radio-beta.azurewebsites.net',KEY='xenith_dl_vid',QA='xenith_qa_test',qs=new URLSearchParams(location.search);
-  try{if(qs.get('qa')==='1')localStorage.setItem(QA,'1');else if(qs.get('qa')==='0')localStorage.removeItem(QA);}catch{}
-  const allowed=()=>storageChoice==='accepted';
-  const ours=()=>{try{if(localStorage.getItem(QA)==='1')return true;}catch{}return qs.get('qa')==='1'||!!navigator.webdriver||!/^(www\.)?xenithradio\.com$/.test(location.hostname);};
+  const allowed=()=>storageChoice===acceptValue&&readChoice()===acceptValue;
+  const ours=()=>{
+    try{
+      if(qs.get('qa')==='1')localStorage.setItem(QA,'1');
+      else if(qs.get('qa')==='0')localStorage.removeItem(QA);
+      if(localStorage.getItem(QA)==='1')return true;
+    }catch{}
+    return qs.get('qa')==='1'||!!navigator.webdriver||!/^(www\.)?xenithradio\.com$/.test(location.hostname);
+  };
   const visitor=()=>{try{
     let id=localStorage.getItem(KEY);
-    if(!id){id=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(KEY,id);}
+    if(!/^[0-9a-f-]{36}$/i.test(id||'')){id=crypto.randomUUID();localStorage.setItem(KEY,id);}
     return id;
-  }catch{return '';}};
-  const from=()=>{try{const h=new URL(document.referrer).hostname;return h===location.hostname?'':h.slice(0,100);}catch{return '';}};
-  const send=(what,more)=>{
+  }catch{return '';}}
+  const page=()=>({
+    '/':'home','/index.html':'home','/try.html':'try','/account.html':'account','/pricing.html':'pricing',
+    '/privacy.html':'privacy','/terms.html':'terms','/docs/':'support','/docs/index.html':'support'
+  })[location.pathname]||'other';
+  function source(){
+    if(!document.referrer)return 'direct';
+    try{
+      const h=new URL(document.referrer).hostname;
+      if(h===location.hostname)return 'internal';
+      if(/(^|\.)(google\.com|bing\.com|duckduckgo\.com)$/.test(h))return 'search';
+      if(/(^|\.)(reddit\.com|facebook\.com|instagram\.com|youtube\.com|x\.com)$/.test(h))return 'social';
+      return 'referral';
+    }catch{return 'other';}
+  }
+  function send(what,more){
     if(!allowed())return;
     try{fetch(API+'/v1/events/'+what,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
-      body:JSON.stringify({visitorId:visitor(),page:location.pathname||'/',qaTest:ours(),...more})}).catch(()=>{});}catch{}
-  };
+      referrerPolicy:'no-referrer',credentials:'omit',
+      body:JSON.stringify({consent:true,visitorId:visitor(),page:page(),qaTest:ours(),...more})}).catch(()=>{});}catch{}
+  }
   let seen=false,lastAt=0;
-  const visit=()=>{if(seen||!allowed())return;seen=true;send('visit',{from:from(),campaign:(qs.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40),language:langPref});};
-  // No download links are published while the public installer hold is on, so for now this waits for one.
+  const visit=()=>{if(seen||!allowed())return;seen=true;send('pageview',{source:source()});};
   document.addEventListener('click',e=>{
     const a=e.target.closest?.('a[download],a[href*="Xenith-Radio-Setup.exe"]');
-    if(!a||Date.now()-lastAt<1500)return;
-    lastAt=Date.now();send('download',{release:a.dataset.release||''});
+    if(!a||!allowed()||Date.now()-lastAt<1500)return;
+    const v=a.dataset.release||'';
+    lastAt=Date.now();send('download',{release:/^(P\d{1,5}|\d+(\.\d+){1,3}(-preview\.\d+)?)$/.test(v)?v:'other'});
   });
-  return {visit,changed(){if(allowed())visit();else try{localStorage.removeItem(KEY);}catch{}}};
+  function changed(){
+    if(allowed())visit();
+    else try{localStorage.removeItem(KEY);localStorage.removeItem(QA);}catch{}
+  }
+  window.addEventListener('storage',e=>{
+    if(e.key===preference||e.key===null){storageChoice=readChoice();if(!allowed())changed();}
+  });
+  return {changed};
 })();
 // The storage choice. It stays until someone chooses, and Cookie Settings in the footer opens it again.
 // Content blockers hide elements called "cookie banner" on sight, which made this one flash and vanish before anyone could answer it.
@@ -213,15 +239,15 @@ function ensureNote(){
   const p=el('p'),text1=document.createTextNode(''),link=el('a');link.href=BASE+'cookies.html';
   p.append(text1,link,document.createTextNode('.'));
   const actions=el('div','device-actions'),reject=el('button','pill quiet'),accept=el('button','pill');
-  reject.type=accept.type='button';reject.onclick=()=>setStorageChoice('rejected');accept.onclick=()=>setStorageChoice('accepted');
+  reject.type=accept.type='button';reject.onclick=()=>setStorageChoice('rejected');accept.onclick=()=>setStorageChoice(acceptValue);
   actions.append(reject,accept);box.append(title,p,actions);box.hidden=true;document.body.append(box);
   noteBox=box;noteEls={title,text1,link,accept,reject};
   return box;
 }
 document.querySelectorAll('[data-cookie-settings]').forEach(btn=>btn.addEventListener('click',()=>{ensureNote();applyPrefs();noteFrom=btn;noteBox.hidden=false;noteEls.title.focus();}));
-if(storageChoice!=='accepted'&&storageChoice!=='rejected')ensureNote().hidden=false;
+if(storageChoice!==acceptValue&&storageChoice!=='rejected')ensureNote().hidden=false;
 applyPrefs();
-measure.visit();
+measure.changed();
 // Page scripts that render account text asynchronously re-dispatch this so a stored
 // Jamie/Pauline persona (and language labels) also lands on their dynamic strings.
 document.addEventListener('xenith:prefs',applyPrefs);
