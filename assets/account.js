@@ -349,9 +349,21 @@
     }
     if (!rating || rating < 1 || rating > 5) { $('review-err').textContent = T('acctReviewChooseRating'); $('review-rating').focus(); return; }
     if (!text) { $('review-err').textContent = T('acctReviewWriteWords'); $('review-text').focus(); return; }
+    if (text.length < 10 || text.length > 600) {
+      $('review-text').reportValidity();
+      $('review-text').focus();
+      return;
+    }
     $('review-submit').disabled = true; $('review-submit').textContent = T('acctPosting');
     try {
-      await api('/v1/reviews', { rating, text, tag: tag || undefined }, true);
+      // The same single optional field serves both "sim · car" and a car name alone.
+      const parts = tag.split(/\s*[·/]\s*/);
+      const sims = {iracing:'iRacing',acc:'ACC',lmu:'Le Mans Ultimate','le mans ultimate':'Le Mans Ultimate',
+        evo:'Assetto Corsa EVO','ac evo':'Assetto Corsa EVO','assetto corsa evo':'Assetto Corsa EVO'};
+      const key = parts[0].toLowerCase();
+      const sim = Object.hasOwn(sims,key) ? sims[key] : undefined;
+      const car = sim ? parts.slice(1).join(' · ') : tag;
+      await api('/v1/reviews', { rating, body:text, author:'Xenith Radio driver', sim, car:car || undefined }, true);
       reviewForm.reset();
       $('review-done').textContent = T('acctReviewThanks');
     } catch (err) {
