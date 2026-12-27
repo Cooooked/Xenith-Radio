@@ -88,14 +88,15 @@ const look=(()=>{
     return {every:90,draw(dt){
       const [g,w,h]=fit(c);if(!g||!w||!h)return false;
       const cols=Math.ceil(w/GAP),rows=Math.ceil(h/GAP),fade=y=>Math.min(1,Math.max(0,(h-y)/(h*.45)));
+      const night=document.documentElement.dataset?.theme==='dark',dot=night?'168,168,184':'97,97,97',warm=night?'155,123,242':'100,63,178';
       g.clearRect(0,0,w,h);
-      for(let y=0;y<rows;y++){g.fillStyle=`rgba(97,97,97,${(.2*fade(y*GAP)).toFixed(3)})`;for(let x=0;x<cols;x++)g.fillRect(x*GAP+8.25,y*GAP+8.25,1.5,1.5);}
+      for(let y=0;y<rows;y++){g.fillStyle=`rgba(${dot},${(.2*fade(y*GAP)).toFixed(3)})`;for(let x=0;x<cols;x++)g.fillRect(x*GAP+8.25,y*GAP+8.25,1.5,1.5);}
       for(const p of patches){
         p.at+=dt/1000;
         if(p.at<0)continue;
         if(!p.dots||p.at>p.life)move(p,cols,rows);
         const a=Math.sin(Math.PI*p.at/p.life);
-        for(const [x,y,s] of p.dots){g.fillStyle=`rgba(100,63,178,${(a*s*.75*fade((p.y+y)*GAP)).toFixed(3)})`;g.beginPath();g.arc((p.x+x)*GAP+9,(p.y+y)*GAP+9,1.35,0,7);g.fill();}
+        for(const [x,y,s] of p.dots){g.fillStyle=`rgba(${warm},${(a*s*.75*fade((p.y+y)*GAP)).toFixed(3)})`;g.beginPath();g.arc((p.x+x)*GAP+9,(p.y+y)*GAP+9,1.35,0,7);g.fill();}
       }
       return true;
     }};

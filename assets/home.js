@@ -3,6 +3,8 @@
 // Shared chrome, language and persona live in site.js, which runs first and fires xenith:applied whenever either changes.
 const $id=id=>document.getElementById(id),ERR='wrong-note';
 const small=matchMedia('(max-width:680px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+// The app's own pictures and films were taken in both themes; the page shows the ones that match it.
+const night=()=>document.documentElement.dataset.theme==='dark';
 
 // ---- the circuits, and the corner each answer is about. `at` is the corner's place in the survey, 0 to 1. ----
 const PLACES={
@@ -138,7 +140,7 @@ const hero=(()=>{
   if(!film||!parts.length)return;
   const calm=still.matches;
   let part='compare',near=false,chosen=false,stopped=false;
-  const file=(p,ext)=>`assets/film/${p}${small.matches?'-phone':''}.${ext}`;
+  const file=(p,ext)=>`assets/film/${night()?'dark/':''}${p}${small.matches?'-phone':''}.${ext}`;
   const words=()=>{now.textContent=parts.find(b=>b.dataset.at===part).querySelector('span').textContent;};
   const play=()=>film.play().catch(e=>{if(e.name==='NotAllowedError')stopped=true;});
   function show(p,go){
@@ -161,6 +163,11 @@ const hero=(()=>{
     if(film.paused){stopped=false;play();}else{stopped=true;film.pause();}
   };
   small.addEventListener('change',()=>show(part,near&&!stopped&&!calm));
+  // The other theme's film carries on from the same moment.
+  document.addEventListener('xenith:theme',()=>{
+    if(!film.getAttribute('src')){poster.src=file(part,'webp');return;}
+    const at=film.currentTime;show(part,near&&!stopped&&(chosen||!calm));film.addEventListener('loadedmetadata',()=>{film.currentTime=at;},{once:true});
+  });
   new IntersectionObserver(e=>{
     near=e.at(-1).isIntersecting;
     if(!near)film.pause();else if(!stopped&&(chosen||!calm)){if(!film.getAttribute('src'))show(part,true);else play();}
@@ -207,20 +214,20 @@ const hero=(()=>{
 // ---- The three screens of the app, and a picture on its own. The whole picture first, then real size where it was touched. On a phone it opens at real size, from its first corner, because the whole window would be too small to read. ----
 (()=>{
   const tabs=[...document.querySelectorAll('[role=tab]')],shot=$id('shot'),shown=$id('shown');if(!tabs.length||!shot)return;
-  const picture=shot.querySelector('img'),narrow=shot.querySelector('source'),small=t=>t.dataset.src.replace('.webp','-phone.webp'),active=()=>tabs.find(t=>t.getAttribute('aria-selected')==='true');
+  const picture=shot.querySelector('img'),narrow=shot.querySelector('source'),file=t=>night()?t.dataset.src.replace('.webp','-dark.webp'):t.dataset.src,small=t=>file(t).replace('.webp','-phone.webp'),active=()=>tabs.find(t=>t.getAttribute('aria-selected')==='true');
   const show=t=>{
     for(const x of tabs){x.setAttribute('aria-selected',x===t);x.tabIndex=x===t?0:-1;}
-    shot.setAttribute('aria-labelledby',t.id);if(!picture.src.endsWith(t.dataset.src)){narrow.srcset=small(t);picture.src=t.dataset.src;}picture.alt=t.dataset.alt;shown.textContent=t.querySelector('span').textContent;
+    shot.setAttribute('aria-labelledby',t.id);if(!picture.src.endsWith(file(t))){narrow.srcset=small(t);picture.src=file(t);}picture.alt=t.dataset.alt;shown.textContent=t.querySelector('span').textContent;
   };
   tabs.forEach((t,i)=>{
     t.onclick=()=>show(t);
     t.onkeydown=e=>{const side=document.documentElement.dir==='rtl'?-1:1,by={ArrowDown:1,ArrowRight:side,ArrowUp:-1,ArrowLeft:-side}[e.key];if(!by)return;e.preventDefault();const to=tabs[(i+by+tabs.length)%tabs.length];show(to);to.focus();};
   });
-  document.addEventListener('xenith:applied',()=>show(active()));show(active());
-  addEventListener('load',()=>tabs.forEach(t=>{new Image().src=innerWidth>680?t.dataset.src:small(t);}));
+  document.addEventListener('xenith:applied',()=>show(active()));document.addEventListener('xenith:theme',()=>show(active()));show(active());
+  addEventListener('load',()=>tabs.forEach(t=>{new Image().src=innerWidth>680?file(t):small(t);}));
   const viewer=$id('viewer'),pan=$id('pan'),big=$id('vimg'),real=$id('vsize'),open=$id('open');if(!viewer)return;
   const sized=(on,x=.5,y=.5)=>{pan.classList.toggle('real',on);real.setAttribute('aria-pressed',on);pan.scrollLeft=pan.scrollWidth*x-pan.clientWidth/2;pan.scrollTop=pan.scrollHeight*y-pan.clientHeight/2;};
-  open.onclick=()=>{const t=active();big.src=t.dataset.src;big.alt=t.dataset.alt;$id('vname').textContent=t.querySelector('b').textContent;document.body.style.overflow='hidden';viewer.showModal();sized(innerWidth<900,0,0);};
+  open.onclick=()=>{const t=active();big.src=file(t);big.alt=t.dataset.alt;$id('vname').textContent=t.querySelector('b').textContent;document.body.style.overflow='hidden';viewer.showModal();sized(innerWidth<900,0,0);};
   real.onclick=()=>sized(!pan.classList.contains('real'));
   big.onclick=e=>{const r=big.getBoundingClientRect();sized(!pan.classList.contains('real'),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);};
   $id('vclose').onclick=()=>viewer.close();
