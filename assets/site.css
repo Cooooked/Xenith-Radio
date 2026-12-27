@@ -5,7 +5,7 @@
   --violet:#643fb2;--violet-hover:#553695;--press:#38255e;--accent:#8251ee;--wash:#f1eafd;
   --peach-violet:linear-gradient(135deg,#fab99a,#d9a0bd 34%,#b98ae0 68%,#a87cf2);
   --night:radial-gradient(120% 90% at 72% 0,#2a2270 0,#0d0a2e 46%,#04030f 100%);
-  --side:max(24px,calc((100vw - 1240px)/2));
+  --wide:1240px;--side:max(24px,calc((100vw - var(--wide))/2));
   --face:"Inter","Segoe UI",system-ui,"Hiragino Sans","Yu Gothic UI","Malgun Gothic","Microsoft YaHei",sans-serif;
   font:17px/1.55 var(--face)}
 *{box-sizing:border-box;min-width:0}
@@ -56,7 +56,8 @@ header .mark{margin-inline-end:auto}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid transparent;border-radius:999px;background:var(--violet);color:#fff;font:600 16px/1.2 var(--face);text-align:center;text-decoration:none;cursor:pointer;transition:background .1s}
 .pill:hover{background:var(--violet-hover)}.pill:active{background:var(--press)}
 .pill.quiet{background:var(--panel);border-color:var(--edge);color:var(--ink)}.pill.quiet:hover{background:#f7f7f7}
-header .pill{min-height:38px;padding:0 18px;font-size:14.5px;white-space:nowrap}
+header .pill{min-height:38px;padding:0 18px;border-color:var(--edge);background:var(--panel);color:var(--ink);font-size:14.5px;white-space:nowrap}
+header .pill:is(:hover,:active){background:#f7f7f7}
 button:disabled{opacity:.55;cursor:default}
 .pill[aria-disabled=true]{opacity:.55;cursor:default}.pill[aria-disabled=true]:is(:hover,:active){background:var(--violet)}
 
@@ -73,7 +74,8 @@ section{padding:112px var(--side)}
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);align-items:center;gap:clamp(36px,5vw,76px);padding:44px var(--side) 104px}
 canvas.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 .eyebrow{margin:0 0 20px;color:var(--violet);font-size:14.5px;font-weight:600}
-.hero .small{margin-top:22px;max-width:30em}
+.stage-now{margin-top:24px;max-width:34em;color:var(--soft);font-size:16px;font-weight:600;line-height:1.45;text-wrap:balance}
+.hero .small{margin-top:8px;max-width:34em}
 .live{display:grid;grid-template-rows:minmax(0,1fr) auto;height:clamp(560px,calc(100vh - 170px),700px)}
 .track{position:relative;min-height:0}
 .track .orb{position:absolute;inset:0;width:100%;height:100%}
@@ -274,9 +276,6 @@ canvas.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer
 .review-meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px}
 .review-meta b{color:var(--ink)}
 .review-tag{display:block;margin-top:2px;color:var(--faint)}
-.review-empty{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:22px;padding:28px 30px;border-radius:14px;background:var(--panel)}
-.review-empty p:not(.go){margin-top:6px;color:var(--soft)}
-.review-empty .go{margin:0}
 
 /* ---- smarter ---- */
 .frontier{text-align:center}
@@ -331,6 +330,14 @@ canvas.field{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer
 .discord-count span::before{content:"";width:9px;height:9px;border-radius:50%;background:#a3a3a8}
 .discord-count span:first-child::before{background:#23a55a}
 .flow-card .discord{margin-top:8px;background:var(--ground)}
+/* the last thing on the page: three steps in the order they happen, then the one button */
+.ways{counter-reset:way;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1040px;margin:44px auto 0;padding:0;list-style:none;text-align:start}
+.ways li{counter-increment:way;padding:24px 26px 26px;border-radius:14px;background:var(--ground)}
+.ways li::before{content:counter(way);display:grid;place-items:center;width:30px;height:30px;margin-bottom:16px;border-radius:50%;background:var(--wash);color:var(--violet);font-size:15px;font-weight:600}
+.ways p{margin-top:6px;color:var(--soft);font-size:16px;line-height:1.5}
+.join-in{display:grid;justify-items:center;gap:14px;margin-top:34px}
+.join-in .pill{gap:11px;padding-inline:24px 28px}.join-in .pill svg{width:21px;height:21px;fill:currentColor}
+:root:not([data-theme=dark]) .by-night{display:none}
 .follow{padding-block:12px 40px}.follow .discord{padding:26px 32px;gap:6px 24px}
 .more+.follow{padding-block:0 72px;background:var(--panel)}.more+.follow .discord{background:var(--ground)}
 .follow,#acct-app,#dl-app{container-type:inline-size}
@@ -528,7 +535,7 @@ legend{padding:0;font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.12
   .mark{font-size:16px}
   .hero{gap:32px;padding-block:22px 64px}
   .eyebrow{margin-bottom:14px;font-size:13.5px}
-  .hero .go{gap:10px;margin-top:22px}.hero .go .pill{flex:1 1 auto;min-height:52px;padding:0 18px;font-size:16px}.hero .small{margin-top:16px}
+  .hero .go{gap:10px;margin-top:22px}.hero .go .pill{flex:1 1 auto;min-height:52px;padding:0 18px;font-size:16px}.stage-now{margin-top:18px;font-size:15px}
   .hero .stage{margin:0 -8px}
   .stage{padding:8px;border-radius:16px;box-shadow:0 18px 44px -14px #a87cf28c}
   .track{height:min(88vw,400px)}
@@ -556,8 +563,8 @@ legend{padding:0;font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.12
   .grid4 th,.grid4 td{padding:14px 5px}.grid4 thead th{font-size:14px}
   .grid4 tr>:first-child{width:41%;padding-inline-start:16px}.grid4 tr>:last-child{padding-inline-end:12px}
   .plan{padding:28px 22px 30px}.top-pic{width:calc(100% + 44px);margin:-28px -22px 24px}.plans{margin-top:32px}.alpha{padding:22px}.alpha .pill{width:100%}
+  .ways{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:30px}.ways li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 16px;padding:20px}.ways li::before{grid-row:1/3;margin:0}.join-in .pill{width:100%}
   .reviews-row{margin-top:18px}.review-card{flex-basis:min(300px,84vw)}
-  .review-empty{padding:24px 20px}
   .frontier h2{font-size:clamp(28px,8.4vw,40px)}
   .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}
   footer li a,footer li button{padding:8px 0}
@@ -567,3 +574,8 @@ legend{padding:0;font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.12
 }
 @media(max-width:350px){.model .flag b{font-size:12px;padding:5px 9px}header .pill{padding:0 13px;font-size:14px}.mark{gap:7px;font-size:15px}.track{height:270px}.sample-btn{font-size:14.5px;gap:8px}.grid4{font-size:13px}.grid4 th,.grid4 td{padding-inline:2px}.grid4 tr>:first-child{padding-inline-start:12px}.grid4 tr>:last-child{padding-inline-end:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.reel.cut img{animation:none}.wheel button::after,.road,.rings i{animation:none!important}.spotter[data-now=radio] .rings i{opacity:.7}.rings i:nth-child(2){transform:scale(1.35)}.rings i:nth-child(3){transform:scale(1.7)}}
+/* Big desks. A 1440p screen or a wide window gets more of the picture and larger headings; the words people read stay a comfortable length.
+   Height is asked for as well, so three screens side by side are not treated as one big one. */
+@media(min-width:1900px) and (min-height:860px){:root{--wide:1480px}h1{font-size:72px}h2{font-size:52px}.lead{font-size:22px}}
+@media(min-width:2300px) and (min-height:1050px){:root{--wide:1720px;font-size:18px}header{height:72px}header nav a{font-size:16px}h1{font-size:84px}h2{font-size:60px}h3{font-size:22px}.lead{font-size:24px}.ways{max-width:1280px}.away{width:min(100%,1320px)}.last h2,.frontier h2{font-size:72px}}
+@media(min-width:3300px) and (min-height:1600px){:root{zoom:1.5;--side:calc((100vw/1.5 - var(--wide))/2)}}

@@ -234,17 +234,13 @@ const hero=(()=>{
   viewer.addEventListener('close',()=>{document.body.style.overflow='';open.focus();});
 })();
 
-// ---- Reviews. Only approved ones from real drivers; with none, an invitation. Never invented stars, counts or people. ----
+// ---- Reviews. Only approved ones from real drivers; with none, the page says nothing about them. Never invented stars, counts or people. ----
 (()=>{
   const wrap=$id('reviews-list'),note=$id('reviews-note');if(!wrap)return;
   let list=[];
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
   function render(){
-    wrap.replaceChildren();note.hidden=!list.length;
-    if(!list.length){
-      const card=el('div','review-empty'),say=el('div'),go=el('p','go'),a=el('a','pill quiet',tr('reviewCta'));a.href='account.html#review';
-      say.append(el('h3',null,tr('beFirstH')),el('p',null,tr('beFirstP')));go.append(a);card.append(say,go);wrap.append(card);return;
-    }
+    wrap.replaceChildren();note.hidden=!list.length;$id('reviews').hidden=!list.length;if(!list.length)return;
     const row=el('div','reviews-row');
     for(const r of list){
       const card=el('article','review-card');

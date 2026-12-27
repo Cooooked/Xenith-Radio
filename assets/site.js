@@ -129,7 +129,7 @@ async function offerGoogle(API,row){
 }
 // The Discord card. The counts are Discord's own, asked for once the card is nearly on screen, with no cookies and no word of where from.
 // If Discord doesn't answer, the card is just the invitation.
-for(const card of document.querySelectorAll('.discord')){
+for(const card of document.querySelectorAll('.discord,[data-discord]')){
   const line=card.querySelector('.discord-count'),[on,all]=line.children;let seen=null;
   const write=()=>{if(!seen)return;const n=x=>x.toLocaleString(langPref==='en'?'en-AU':langPref);on.textContent=trFill('dcOnline',{n:n(seen[0])});all.textContent=trFill('dcMembers',{n:n(seen[1])});line.hidden=false;};
   document.addEventListener('xenith:applied',write);

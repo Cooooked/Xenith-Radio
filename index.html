@@ -12,19 +12,19 @@
 <meta property="og:title" content="You're invited.">
 <meta property="og:description" content="Join the private closed alpha testing for Xenith Radio — your conversational AI race engineer, free standalone crew chief, and personal telemetry desk for iRacing, ACC, Le Mans Ultimate, and Assetto Corsa EVO.">
 <meta property="og:url" content="https://xenithradio.com/">
-<meta property="og:image" content="https://xenithradio.com/assets/og-invite.png">
+<meta property="og:image" content="https://xenithradio.com/assets/share-invite.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Xenith Radio. Your race engineer is always on the radio. Closed Alpha.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="You're invited.">
 <meta name="twitter:description" content="Join the private closed alpha testing for Xenith Radio — your conversational AI race engineer, free standalone crew chief, and personal telemetry desk for iRacing, ACC, Le Mans Ultimate, and Assetto Corsa EVO.">
-<meta name="twitter:image" content="https://xenithradio.com/assets/og-invite.png">
+<meta name="twitter:image" content="https://xenithradio.com/assets/share-invite.jpg">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-600.woff" as="font" type="font/woff" crossorigin>
 <script src="assets/theme.js?v=dark1227"></script>
-<link rel="stylesheet" href="assets/site.css?v=j1227">
-<link rel="stylesheet" href="assets/dark.css?v=dark1227">
+<link rel="stylesheet" href="assets/site.css?v=s1227">
+<link rel="stylesheet" href="assets/dark.css?v=s1227">
 <script src="assets/nav.js?v=d1226" defer></script>
 </head>
 <body>
@@ -59,7 +59,8 @@
     <p class="eyebrow">iRacing · ACC · Le Mans Ultimate · AC EVO</p>
     <h1 data-i18n="heroH1">Your race engineer is always on the radio.</h1>
     <p class="lead" data-i18n="heroLead">Ask James where you’re losing time and how to get it back. Paul, your free crew chief, calls traffic and flags in a clear, natural voice.</p>
-    <p class="go"><a class="pill" href="account.html" data-i18n="ctaAlpha">Closed Alpha access</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
+    <p class="go"><a class="pill" href="https://discord.gg/chuaWBXrzx" rel="noopener" data-i18n="ctaMain">Join the Discord</a><button class="pill quiet" id="hear" type="button" aria-pressed="false">Hear James</button></p>
+    <p class="stage-now" data-i18n="heroStage">Downloads haven’t opened yet. We’ll announce the closed alpha on Discord.</p>
     <p class="small" data-i18n="heroFree">Crew chief and lap telemetry are free forever. James is free for 7 days, then US$14.99 a month. Cancel any time.</p>
   </div>
   <div class="cockpit"><div class="stage"><div class="screen live">
@@ -126,7 +127,7 @@
   <div class="meet-in">
     <div class="meet-say">
       <h2 class="top"><span class="lead-ink" data-i18n="meetH">Meet Paul.</span> <span data-i18n="meetH2b">Your eyes in traffic.</span></h2>
-      <p class="lead" data-i18n="meetLead">Paul keeps you posted on gaps, fuel and pit stops. His spotter calls use high-quality text-to-speech. Free forever. No account or card.</p>
+      <p class="lead" data-i18n="meetLead">Paul keeps you posted on gaps, fuel and pit stops. His spotter calls use high-quality text-to-speech. Free forever. No subscription or card.</p>
       <p class="roles" data-i18n="meetRoles">Paul makes the calls. James is there for the conversation.</p>
     </div>
     <div class="spotter" id="spotter" dir="ltr" aria-hidden="true">
@@ -181,7 +182,7 @@
 <section class="made" id="made">
   <h2><span class="lead-ink" data-i18n="madeH1a">Made by sim racers,</span> <span data-i18n="madeH1b">for sim racers.</span></h2>
   <p class="lead" data-i18n="madeP">We race too. Every part of Xenith Radio was built on a rig, for the moments when you can’t take your hands off the wheel and there’s nobody else to ask.</p>
-  <div class="reviews" id="reviews">
+  <div class="reviews" id="reviews" hidden>
     <h3 data-i18n="reviewsH">What drivers say</h3>
     <div id="reviews-list" data-no-swap aria-live="polite"></div>
     <p class="small" id="reviews-note" data-i18n="reviewsLead" hidden>Published with each driver’s permission.</p>
@@ -197,10 +198,11 @@
   <h2 class="top"><span class="lead-ink" data-i18n="priceH1a">Start free.</span> <span data-i18n="priceH1b">Stay for James.</span></h2>
   <div class="plans">
     <div class="plan">
-      <img class="top-pic" src="assets/studio/pair.webp" width="1600" height="736" alt="" loading="lazy">
+      <img class="top-pic by-day" src="assets/studio/pair.webp" width="1600" height="736" alt="" loading="lazy"><img class="top-pic by-night" src="assets/studio/pair-night.webp" width="1600" height="736" alt="" loading="lazy">
       <h3 data-i18n="prFree">Free forever</h3>
       <p class="amount"><b dir="ltr">US$0</b></p>
-      <ul><li data-i18n="prFree1">Paul, your crew chief and spotter</li><li data-i18n="prFree2">Every lap recorded and compared, corner by corner</li><li data-i18n="prFree3">No account and no card</li></ul>
+      <p class="first" data-i18n="prFree3">No subscription and no card</p>
+      <ul><li data-i18n="prFree1">Paul, your crew chief and spotter</li><li data-i18n="prFree2">Every lap recorded and compared, corner by corner</li></ul>
     </div>
     <div class="plan main">
       <img class="top-pic" src="assets/studio/radio.webp" width="1300" height="598" alt="" loading="lazy">
@@ -211,7 +213,7 @@
       <p class="small" data-i18n="prYear">Or US$149 a year, which works out at US$12.42 a month.</p>
     </div>
   </div>
-  <div class="alpha"><p><b data-i18n="prAlphaH">Closed Alpha drivers</b> <span data-i18n="prAlpha">US$11.99 a month for as long as you stay subscribed.</span></p><a class="pill" href="account.html" data-i18n="ctaAlpha">Closed Alpha access</a></div>
+  <div class="alpha"><p><b data-i18n="prAlphaH">Closed Alpha drivers</b> <span data-i18n="prAlpha">US$11.99 a month for as long as you stay subscribed.</span></p></div>
   <p class="small" data-i18n="needLine">You need Windows 10 or 11, one of the four sims, a microphone, headphones and an internet connection.</p>
 </section>
 
@@ -229,7 +231,7 @@
   <div id="faq">
     <h2 data-i18n="faqH">Questions</h2>
     <div class="faq-list">
-      <details class="faq-item"><summary data-i18n="faq3Q">How do I get started?</summary><p data-i18n="faq3A">Sign in with your email and start your free week with James. Download the app from My Account, and it walks you through the rest: your sim, your headset, your talk button, then you’re on track.</p></details>
+      <details class="faq-item"><summary data-i18n="faq3Q">How do I get started?</summary><p data-i18n="faq3A">Join our Discord. We’ll post the closed alpha dates there, with how to get in. When downloads open, sign in to My Account and get the app. It walks you through the rest: your sim, your headset, your talk button, then you’re on track.</p></details>
       <details class="faq-item"><summary data-i18n="faq2Q">Do I need other telemetry software?</summary><p data-i18n="faq2A">No. Xenith Radio reads your sim directly and records your laps itself. You can bring in Garage 61 laps to compare against.</p></details>
       <details class="faq-item"><summary data-i18n="faq4Q">Does it include a spotter?</summary><p data-i18n="faq4A">Yes. Paul calls cars left and right, flags, the pit limiter and more, free. Already have a spotter you like? Keep it and use James alongside.</p></details>
       <details class="faq-item"><summary data-i18n="faq5Q">Can I bring my own OpenAI API key (BYOK)?</summary><p data-i18n="faq5A">Yes, on the same subscription. Anything your key pays for doesn’t use your James allowance. The key stays encrypted on your PC and never goes to Xenith.</p></details>
@@ -238,23 +240,19 @@
   </div>
 </section>
 
-<section class="follow">
-  <div class="discord">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-    <div>
-      <p class="discord-name" data-i18n="dcTitle">Xenith Radio on Discord</p>
-      <p data-i18n="dcText">Release news, updates and other drivers to talk to.</p>
-      <p class="discord-count" data-no-swap hidden><span></span><span></span></p>
-    </div>
-    <a class="pill" href="https://discord.gg/chuaWBXrzx" rel="noopener" data-i18n="dcJoin">Join the Discord</a>
-  </div>
-</section>
-
 <section class="last" id="try">
   <h2 data-i18n="tryH">Next session, take James with you.</h2>
-  <p class="lead" data-i18n="tryLead">Closed Alpha places are open to drivers in all four sims.</p>
-  <p class="go"><a class="pill" href="account.html" data-i18n="ctaAlpha">Closed Alpha access</a></p>
-  <img class="away" src="assets/studio/away.webp" width="2000" height="1000" alt="" loading="lazy">
+  <p class="lead" data-i18n="tryLead">Downloads haven’t opened yet. Here’s how to be ready when they do.</p>
+  <ol class="ways">
+    <li><h3 data-i18n="step1H">Join our Discord</h3><p data-i18n="step1P">Other drivers, the team and all the release news are there.</p></li>
+    <li><h3 data-i18n="step2H">Watch for the dates</h3><p data-i18n="step2P">We’ll post when the closed alpha opens, and how to get in.</p></li>
+    <li><h3 data-i18n="step3H">Get the app here</h3><p data-i18n="step3P">When downloads open, sign in to My Account on your Windows PC.</p></li>
+  </ol>
+  <div class="join-in" data-discord>
+    <a class="pill" href="https://discord.gg/chuaWBXrzx" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span data-i18n="ctaMain">Join the Discord</span></a>
+    <p class="discord-count" data-no-swap hidden><span></span><span></span></p>
+  </div>
+  <img class="away by-day" src="assets/studio/away.webp" width="2000" height="1000" alt="" loading="lazy"><img class="away by-night" src="assets/studio/away-night.webp" width="2000" height="1000" alt="" loading="lazy">
 </section>
 </main>
 <dialog class="viewer" id="viewer" aria-label="Picture of the app" data-i18n-attr="aria-label:viewerAria">
@@ -282,6 +280,7 @@
       <ul>
         <li><a href="docs/index.html" data-i18n="footHowTo">How-To Docs</a></li>
         <li><a href="account.html" data-i18n="navAccount">My Account</a></li>
+        <li><a href="support/index.html" data-i18n="footSupport">Driver support</a></li>
         <li><a href="mailto:support@xenithradio.com" dir="ltr">support@<wbr>xenithradio.com</a></li>
         <li><a href="https://discord.gg/chuaWBXrzx" rel="noopener">Discord</a></li>
         <li><a href="https://www.youtube.com/@XenithRadio" rel="noopener">YouTube</a></li>
@@ -301,9 +300,10 @@
 </footer>
 <script src="assets/circuit.js?v=p120"></script>
 <script src="assets/look.js?v=dark1227"></script>
-<script src="assets/i18n.js?v=dark1227"></script>
-<script src="assets/site.js?v=j1227"></script>
+<script src="assets/i18n.js?v=s1227"></script>
+<script src="assets/stage.js?v=s1227"></script>
+<script src="assets/site.js?v=s1227"></script>
 <script src="assets/hero/levels.js?v=ripple1"></script>
-<script src="assets/home.js?v=dark1227"></script>
+<script src="assets/home.js?v=s1227"></script>
 </body>
 </html>

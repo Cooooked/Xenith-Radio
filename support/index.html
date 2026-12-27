@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" data-base="../">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://xenith-radio-beta.azurewebsites.net; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0d0c12">
-<title>Driver support | Xenith Radio</title>
+<meta name="theme-color" content="#f0f0f0">
+<title data-i18n-title="supDoc">Driver support | Xenith Radio</title>
 <meta name="description" content="Open a private support ticket with Xenith Radio. Get help with James, Paul, telemetry, installation or your account.">
 <link rel="canonical" href="https://xenithradio.com/support/">
 <meta property="og:title" content="Driver support · Xenith Radio">
@@ -14,57 +14,130 @@
 <meta property="og:url" content="https://xenithradio.com/support/">
 <meta property="og:image" content="https://xenithradio.com/support/radio-check.png">
 <meta property="og:image:alt" content="Xenith Radio. Radio check. A race helmet under pit lane lights.">
-<link rel="icon" href="../assets/mark.svg">
-<link rel="stylesheet" href="desk.css">
-<script src="desk.js" defer></script>
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/inter-600.woff" as="font" type="font/woff" crossorigin>
+<script src="../assets/theme.js?v=dark1227"></script>
+<link rel="stylesheet" href="../assets/site.css?v=s1227">
+<link rel="stylesheet" href="desk.css?v=s1227">
+<link rel="stylesheet" href="../assets/dark.css?v=s1227">
+<script src="../assets/nav.js?v=f1227" defer></script>
 </head>
 <body>
-<header><a class="brand" href="/"><img src="../assets/mark.svg" width="30" height="30" alt="">Xenith Radio</a><a href="/docs/">Driver guide <span aria-hidden="true">↗</span></a></header>
-<main>
-  <section class="intro" aria-labelledby="title">
-    <h1 id="title">Driver support<span>.</span></h1>
-    <p>Tell us what happened. Your ticket goes straight to the Xenith team, away from public chat.</p>
-    <img class="cover" src="radio-check.png" alt="Radio check. A carbon fibre helmet under the pit lane lights." width="1942" height="809">
-    <div class="guide"><h2>Still in the car?</h2>
-    <p>Say “Note that bug” to James. After the stint, review the report in the app and press <strong>Send bug report</strong>.</p>
-    <a href="/docs/#bug-tickets">How in-car reports work <span aria-hidden="true">↗</span></a></div>
+<a class="skip" href="#main" data-i18n="skipLink">Skip to the page</a>
+<svg class="defs" width="0" height="0" aria-hidden="true"><symbol id="mark" viewBox="0 0 20 20"><path d="M2 2h5.2l10.8 16h-5.2z"/><path d="M13.6 2H18l-4.9 6.3-2.2-3.2zM6.9 11.7l2.2 3.2L6.7 18H2z"/></symbol></svg>
+<header>
+  <a class="mark" href="../index.html" aria-label="Xenith Radio home" data-i18n-attr="aria-label:ariaHome"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith Radio</span></a>
+  <div class="tray" id="nav">
+    <nav aria-label="Main" data-i18n-attr="aria-label:ariaMain">
+      <a href="../index.html#work" data-i18n="navWork">On the radio</a>
+      <a href="../index.html#laps" data-i18n="navLaps">Lap analysis</a>
+      <a href="../index.html#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="../docs/index.html" data-i18n="navDocs">Docs</a>
+    </nav>
+    <div class="top-controls">
+      <label class="lang-picker"><span class="visually-hidden" data-i18n="langLbl">Language</span><select id="lang-select" class="lang-select" aria-label="Language" data-i18n-attr="aria-label:langLbl">
+        <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="tr">Türkçe</option>
+      </select></label>
+      <div class="seg" role="group" aria-label="Race engineer persona" data-i18n-attr="aria-label:personaGroupAria">
+        <button type="button" data-persona-btn="male" aria-pressed="true" title="James &amp; Paul">James</button>
+        <button type="button" data-persona-btn="female" aria-pressed="false" title="Jamie &amp; Pauline">Jamie</button>
+      </div>
+      <button type="button" class="theme-switch" aria-label="Switch to the dark theme" title="Switch to the dark theme" data-i18n-attr="aria-label:themeToDark,title:themeToDark"><i></i><svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zM10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M4.3 15.7l1.3-1.3M14.4 5.6l1.3-1.3"/></svg><svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.1A6.7 6.7 0 0 1 7.9 3.8a6.7 6.7 0 1 0 8.3 8.3z"/></svg></button>
+    </div>
+  </div>
+  <a class="pill" href="../account.html" data-i18n="navSignIn">Sign in</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><span data-i18n="menuLbl">Menu</span></button>
+</header>
+<main class="desk" id="main">
+  <section class="desk-say" aria-labelledby="title">
+    <h1 id="title" data-i18n="footSupport">Driver support</h1>
+    <p class="lead" data-i18n="supLead">Tell us what happened. Your ticket goes straight to the Xenith team, away from public chat.</p>
+    <img class="cover" src="radio-check.webp" alt="" width="1456" height="607">
+    <h2 data-i18n="supCarH">Still in the car?</h2>
+    <p data-i18n="supCarP">Ask James to note the bug. After the stint, read the report in the app and send it from there.</p>
+    <p><a href="../docs/index.html#bug-tickets" data-i18n="supCarA">How in-car reports work</a></p>
   </section>
-  <section class="panel" aria-labelledby="ticket-title">
+  <section class="desk-card" aria-labelledby="ticket-title">
     <form id="form" method="post" autocomplete="off">
-      <h2 id="ticket-title">Open a private ticket</h2>
+      <h2 id="ticket-title" data-i18n="supFormH">Open a private ticket</h2>
       <fieldset id="fields">
-        <label for="area">What do you need help with?</label>
+        <div class="field"><label for="area" data-i18n="supArea">What do you need help with?</label>
         <select id="area" required>
-          <option value="" selected disabled>Choose a topic</option>
-          <option>Installation or updates</option><option>James or Paul</option>
-          <option>Audio or microphone</option><option>Telemetry or lap review</option>
-          <option>Sign-in or billing</option><option>Something else</option>
-        </select>
-        <label for="sim">Simulator <span>Optional</span></label>
-        <select id="sim"><option value="">Select if relevant</option><option>iRacing</option>
-          <option>Assetto Corsa Competizione</option><option>Le Mans Ultimate</option><option>Assetto Corsa EVO</option><option>Other</option>
-        </select>
-        <label for="detail">What happened?</label>
-        <textarea id="detail" rows="5" minlength="5" maxlength="3800" required aria-describedby="advice" placeholder="What did you expect, and what did you see or hear instead?"></textarea>
-        <small id="advice">Leave out passwords, keys, payment details and raw logs.</small>
-        <label for="email">Reply email <span>Optional</span></label>
-        <input id="email" type="email" maxlength="254" placeholder="you@example.com" aria-describedby="reply" autocapitalize="none" spellcheck="false">
-        <small id="reply">Include an address if you’d like a reply.</small>
+          <option value="" selected disabled data-i18n="supPick">Choose a topic</option>
+          <option value="Installation or updates" data-i18n="supT1">Installation or updates</option>
+          <option value="James or Paul" data-i18n="supT2">James or Paul</option>
+          <option value="Audio or microphone" data-i18n="supT3">Audio or microphone</option>
+          <option value="Telemetry or lap review" data-i18n="supT4">Telemetry or lap review</option>
+          <option value="Sign-in or billing" data-i18n="supT5">Sign-in or billing</option>
+          <option value="Something else" data-i18n="supT6">Something else</option>
+        </select></div>
+        <div class="field"><label for="sim" data-i18n="supSim">Simulator (optional)</label>
+        <select id="sim"><option value="" data-i18n="supSimPick">Select if relevant</option><option>iRacing</option>
+          <option>Assetto Corsa Competizione</option><option>Le Mans Ultimate</option><option>Assetto Corsa EVO</option><option value="Other" data-i18n="supOther">Other</option>
+        </select></div>
+        <div class="field"><label for="detail" data-i18n="supDetail">What happened?</label>
+        <textarea id="detail" rows="5" minlength="5" maxlength="3800" required aria-describedby="advice" placeholder="What did you expect, and what did you see or hear instead?" data-i18n-attr="placeholder:supHint"></textarea>
+        <small id="advice" data-i18n="supAdvice">Leave out passwords, keys, payment details and raw logs.</small></div>
+        <div class="field"><label for="email" data-i18n="supMail">Reply email (optional)</label>
+        <input id="email" type="email" maxlength="254" placeholder="you@example.com" aria-describedby="reply" autocapitalize="none" spellcheck="false" dir="ltr">
+        <small id="reply" data-i18n="supMailNote">Include an address if you’d like a reply.</small></div>
       </fieldset>
-      <p id="status" role="status" aria-live="polite"></p>
-      <button type="submit" id="send" disabled>Send private ticket <span aria-hidden="true">→</span></button>
+      <p id="status" class="wrong" role="status" aria-live="polite"></p>
+      <button type="submit" id="send" class="pill" data-i18n="supSend" disabled>Send private ticket</button>
       <noscript><p>Enable JavaScript to send a ticket, or use the in-app bug report.</p></noscript>
-      <small>Only your entries and a ticket reference are submitted. No files, telemetry or Discord profile are attached. <a href="/privacy.html">Privacy</a></small>
+      <small><span data-i18n="supOnly">Only what you type and a ticket reference are sent. No files, telemetry or Discord profile are attached.</span> <a href="../privacy.html" data-i18n="footPrivacy">Privacy Policy</a></small>
     </form>
     <div id="receipt" hidden>
-      <h2 tabindex="-1" id="opened">Ticket received.</h2>
-      <p>Keep your reference private. Use it if you follow up with the team.</p>
-      <code id="reference"></code>
-      <button type="button" id="copy">Copy reference</button>
+      <h2 tabindex="-1" id="opened" data-i18n="supDoneH">Ticket received.</h2>
+      <p data-i18n="supDoneP">Keep your reference private. Use it if you follow up with the team.</p>
+      <code id="reference" dir="ltr"></code>
+      <button type="button" id="copy" class="pill" data-i18n="supCopy">Copy reference</button>
       <p role="status" id="feedback"></p>
-      <a href="/">Back to Xenith Radio <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="mark" href="../index.html" aria-label="Xenith Radio home" data-i18n-attr="aria-label:ariaHome"><svg aria-hidden="true"><use href="#mark"/></svg><span>Xenith Radio</span></a>
+      <p data-i18n="footTagline">Free crew chief and lap telemetry forever.</p>
+    </div>
+    <nav aria-label="Product" data-i18n-attr="aria-label:footProduct">
+      <h3 data-i18n="footProduct">Product</h3>
+      <ul>
+        <li><a href="../index.html#work" data-i18n="navWork">On the radio</a></li>
+        <li><a href="../index.html#laps" data-i18n="navLaps">Lap analysis</a></li>
+        <li><a href="../index.html#meet" data-i18n="footMeet">Meet Paul</a></li>
+        <li><a href="../index.html#sims" data-i18n="footSims">Supported Sims</a></li>
+        <li><a href="../index.html#pricing" data-i18n="navPricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Help" data-i18n-attr="aria-label:footHelp">
+      <h3 data-i18n="footHelp">Help</h3>
+      <ul>
+        <li><a href="../docs/index.html" data-i18n="footHowTo">How-To Docs</a></li>
+        <li><a href="../account.html" data-i18n="navAccount">My Account</a></li>
+        <li><a href="../support/index.html" data-i18n="footSupport">Driver support</a></li>
+        <li><a href="mailto:support@xenithradio.com" dir="ltr">support@<wbr>xenithradio.com</a></li>
+        <li><a href="https://discord.gg/chuaWBXrzx" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@XenithRadio" rel="noopener">YouTube</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Legal" data-i18n-attr="aria-label:footTerms">
+      <h3>Xenith Radio</h3>
+      <ul>
+        <li><a href="../privacy.html" data-i18n="footPrivacy">Privacy Policy</a></li>
+        <li><a href="../terms.html" data-i18n="footTerms">Terms of Service</a></li>
+        <li><a href="../cookies.html" data-i18n="footCookies">Cookie Policy</a></li>
+        <li><button type="button" data-cookie-settings data-i18n="footSettings">Cookie Settings</button></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="footer-fine">© 2026 <span data-i18n="footFine1">Xenith Radio is made in Australia. James is an AI and can be wrong. Independent software. Not affiliated with or endorsed by iRacing, Microsoft, OpenAI or any car maker or circuit named here. Set in</span> <a href="../assets/inter-LICENSE.txt">Inter</a><span data-i18n="footFine2">. Essential storage only, no ad trackers.</span></p>
+</footer>
+<script src="../assets/i18n.js?v=s1227"></script>
+<script src="words.js?v=s1227"></script>
+<script src="../assets/site.js?v=s1227"></script>
+<script src="desk.js?v=s1227"></script>
 </body>
 </html>

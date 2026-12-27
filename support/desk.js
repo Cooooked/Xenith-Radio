@@ -7,7 +7,7 @@
   let pending = null;
   const ready = () => {
     if (!window.crypto?.randomUUID) {
-      status.textContent = 'Please use a current browser over HTTPS or send a report from the app.';
+      status.textContent = tr('supOld');
       return;
     }
     send.disabled = false;
@@ -18,7 +18,7 @@
     event.preventDefault();
     if (send.disabled || form.hidden) return;
     if (detail.value.trim().length < 5) {
-      detail.setCustomValidity('Please describe the issue in a few words.');
+      detail.setCustomValidity(tr('supShort'));
       detail.reportValidity();
       return;
     }
@@ -29,7 +29,7 @@
       requestId: crypto.randomUUID().replaceAll('-', '')
     };
     send.disabled = fields.disabled = true;
-    status.textContent = 'Sending to Xenith support…';
+    status.textContent = tr('supSending');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 25000);
     try {
@@ -41,8 +41,8 @@
         pending = null;
         fields.disabled = false;
         status.textContent = response.status === 429
-          ? 'Too many requests. Wait ten minutes and try again.'
-          : 'Check the reply email and description, then try again.';
+          ? tr('supMany')
+          : tr('supCheck');
         return;
       }
       const receipt = await response.json();
@@ -55,8 +55,8 @@
       byId('receipt').hidden = false;
       byId('opened').focus();
     } catch {
-      status.textContent = 'We couldn’t confirm receipt. Retry here with the same details to avoid opening a second ticket.';
-      send.textContent = 'Retry this ticket';
+      status.textContent = tr('supUnsure');
+      send.dataset.i18n = 'supRetry'; send.textContent = tr('supRetry');
     } finally {
       clearTimeout(timeout);
       if (!form.hidden) send.disabled = false;
@@ -65,9 +65,9 @@
   byId('copy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(byId('reference').textContent);
-      byId('feedback').textContent = 'Reference copied.';
+      byId('feedback').textContent = tr('supCopied');
     } catch {
-      byId('feedback').textContent = 'Select the reference above to copy it.';
+      byId('feedback').textContent = tr('supCopyBy');
     }
   });
 })();
