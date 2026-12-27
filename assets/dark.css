@@ -1,12 +1,17 @@
 /* The dark theme. The light one is site.css and docs.css on their own; nothing in here touches it apart from the button.
    Every colour is chosen for a dark ground and measured there, not turned round: violet words are lighter, violet buttons keep white words. */
-.theme-switch{display:none;place-items:center;flex:none;width:36px;height:36px;padding:0;border:1px solid var(--edge);border-radius:50%;background:var(--panel);color:var(--soft);cursor:pointer}
+.theme-switch{--k:28px;display:none;position:relative;grid-template-columns:repeat(2,var(--k));align-items:center;justify-items:center;flex:none;width:auto;height:auto;min-height:0;padding:2px;border:1px solid var(--edge);border-radius:999px;background:var(--panel);color:var(--faint);cursor:pointer;direction:ltr}
 .js .theme-switch{display:grid}
+.theme-switch i{position:absolute;top:2px;left:2px;width:var(--k);height:var(--k);border-radius:50%;background:var(--violet);transition:transform .22s ease}
+[data-theme=dark] .theme-switch i{background:var(--fill)}
+[data-theme=dark] .theme-switch i{transform:translateX(100%)}
 .theme-switch:hover{border-color:var(--faint);color:var(--ink)}
-.theme-switch svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.theme-switch .sun,[data-theme=dark] .theme-switch .moon{display:none}
-[data-theme=dark] .theme-switch .sun{display:block}
-@media(max-width:1140px){.theme-switch{width:46px;height:46px}.theme-switch svg{width:21px;height:21px}}
+.theme-switch svg{position:relative;width:16px;height:var(--k);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=light] .theme-switch .sun,[data-theme=dark] .theme-switch .moon{color:#fff}
+@media(prefers-reduced-motion:reduce){.theme-switch i{transition:none}}
+@media(max-width:1140px){.theme-switch{--k:40px}.theme-switch svg{width:20px}}
+/* on a phone the language takes a row of its own, so nothing is squeezed */
+@media(max-width:480px){.tray .top-controls{flex-wrap:wrap;justify-content:space-between}.tray .lang-picker{flex:1 0 100%}.tray .lang-picker select{width:100%}}
 
 [data-theme=dark]{color-scheme:dark;
   --ground:#111114;--panel:#1b1b1f;--line:#2c2c33;--edge:#43434c;--ink:#ececf0;--soft:#c2c2ca;--faint:#9696a1;
